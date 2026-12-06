@@ -2421,7 +2421,7 @@ const GR_MAIN=["from-dust","unmarked-mile","ear-tag"];
 const GR_OTHER=["old-growth","roamku","solo-exhibition","go-find-it","the-vault","tiny-torches","typographic-workbook","maui-gothic","stirton-cattle"];
 const GR_Q={"unmarked-mile":"How do a few grains of powder reach every small town in America, and who do they take?","from-dust":"What had to happen, from the first second of the universe, for one person in Atchison, Kansas, to exist?","ear-tag":"What if an ear tag carried an animal's whole story, not just a number?"};
 const GR_ROWS=[GR_MAIN,GR_OTHER];
-const GR_LIGHT=new Set([]),GR_BAKED=new Set(["unmarked-mile","go-find-it","maui-gothic","tiny-torches"]);
+const GR_LIGHT=new Set([]),GR_BAKED=new Set(["go-find-it","maui-gothic","tiny-torches"]),GR_IMG={"unmarked-mile":"background-image:var(--i-umbreath);background-size:auto 240%;background-position:center 54%"};
 function pvList(){const byId=Object.fromEntries(P.map(p=>[p.id,p]));return GR_MAIN.concat(GR_OTHER).map(id=>byId[id]).filter(Boolean)}
 let grView="tiles";
 function renderArchive(){
@@ -2429,7 +2429,7 @@ function renderArchive(){
   document.querySelectorAll("[data-grv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.grv===grView));
   if(grView==="list"){$("#pg-main").innerHTML=`<ol class="gr-list">${pvList().map((p,i)=>`<li><a href="#p-${p.id}"><span class="gr-lth" style="background-image:var(--${p.tone})"></span><span class="gr-lm"><b>${p.t}</b><span>${line(p)}</span></span><span class="gr-lk">${p.disc}</span><span class="gr-ly">${p.yr}</span><span class="gr-la" aria-hidden="true">→</span></a></li>`).join("")}</ol>`;return}
   const main=GR_MAIN.map(id=>byId[id]).filter(Boolean),other=GR_OTHER.map(id=>byId[id]).filter(Boolean);
-  const big=(p,n)=>{const img=isI(p.tone),wip=/progress/i.test(p.yr||"");return `<a class="sw sw-${n===0?"lead":"half"}${img?"":" sw-type"}" href="#p-${p.id}">${img?`<span class="sw-img" style="background-image:var(--${p.tone})"></span>`:""}<span class="sw-txt"><span class="sw-k">${String(n+1).padStart(2,"0")} · ${p.disc}${wip?` · <i>In progress</i>`:` · ${p.yr}`}</span>${img&&GR_BAKED.has(p.id)?`<b class="sr">${p.t}</b>`:`<b>${p.t}</b>`}<span class="sw-q">${GR_Q[p.id]||line(p)}</span><span class="sw-btn">${wip?"Follow along":"Read the case study"} →</span></span></a>`};
+  const big=(p,n)=>{const img=isI(p.tone),wip=/progress/i.test(p.yr||"");return `<a class="sw sw-${n===0?"lead":"half"}${img?"":" sw-type"}" href="#p-${p.id}">${img?`<span class="sw-img" style="${GR_IMG[p.id]||`background-image:var(--${p.tone})`}"></span>`:""}<span class="sw-txt"><span class="sw-k">${String(n+1).padStart(2,"0")} · ${p.disc}${wip?` · <i>In progress</i>`:` · ${p.yr}`}</span>${img&&GR_BAKED.has(p.id)?`<b class="sr">${p.t}</b>`:`<b>${p.t}</b>`}<span class="sw-q">${GR_Q[p.id]||line(p)}</span><span class="sw-btn">${wip?"Follow along":"Read the case study"} →</span></span></a>`};
   const small=p=>`<a class="ow" href="#p-${p.id}"><span class="ow-img" style="background-image:var(--${p.tone})"></span><b>${p.t}</b><span>${p.disc}</span></a>`;
   $("#pg-main").innerHTML=`<div class="sw-label">Selected work</div><div class="sw-grid">${main.map(big).join("")}</div>
     <div class="ow-head"><div class="sw-label">Other work</div><p>Smaller projects, studio exercises, and work for clients.</p></div><div class="ow-grid">${other.map(small).join("")}</div>`;
