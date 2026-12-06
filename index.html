@@ -1988,6 +1988,39 @@ body[data-view="archive"],body[data-view="archive"]::before,#v-archive{backgroun
 .gr-n3 .gr-half{aspect-ratio:4/3}
 .gr-n3 .gr-d{display:none}
 @media (max-width:760px){.gr-n3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== work page v6: three selected case studies, then a quiet archive ===== */
+#pg-main.gr{display:block!important}
+.sw-label{font:600 .7rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#A9A292;margin:8px 0 14px}
+.sw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sw{position:relative;display:block;overflow:hidden;min-height:340px;text-decoration:none;color:#F4F0E7;background:#141210}
+.sw-lead{grid-column:1/-1;height:calc(100vh - 230px);min-height:460px}
+.sw-half{aspect-ratio:4/3}
+.sw-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sw:hover .sw-img,.sw:focus-visible .sw-img{transform:scale(1.03)}
+.sw:not(.sw-type)::after{content:"";position:absolute;inset:auto 0 0;height:65%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.sw-type{background:#2A2620;border:1px solid rgba(237,232,220,.14)}
+.sw-txt{position:absolute;left:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);z-index:1;display:grid;gap:10px;justify-items:start}
+.sw-type .sw-txt{top:clamp(20px,3vw,36px);align-content:end}
+.sw-k{font:600 .66rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:#E2DCCF}
+.sw-k i{font-style:normal;color:var(--red)}
+.sw b{font-family:var(--f-display);font-weight:300;font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.05}
+.sw-lead b{font-size:clamp(2.2rem,4.4vw,3.8rem)}
+.sw-q{max-width:42ch;font-family:var(--f-display);font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.45;color:#E8E2D6}
+.sw-btn{margin-top:6px;padding:8px 18px;border:1px solid rgba(244,240,231,.85);border-radius:99px;font:500 .84rem var(--f-body);transition:background .2s,color .2s}
+.sw:hover .sw-btn,.sw:focus-visible .sw-btn{background:#F4F0E7;color:#1F1D19}
+.sw:focus-visible{outline:2px solid #F4F0E7;outline-offset:-6px}
+.ow-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:clamp(56px,7vw,96px);padding-top:18px;border-top:1px solid rgba(237,232,220,.16)}
+.ow-head .sw-label{margin:0}
+.ow-head p{margin:0;font-size:.86rem;color:#A9A292}
+.ow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 18px;margin-top:20px}
+.ow{display:grid;gap:5px;text-decoration:none;color:#EDE8DC}
+.ow-img{display:block;aspect-ratio:4/3;background-size:cover;background-position:center;background-color:#141210;margin-bottom:6px;transition:opacity .2s}
+.ow b{font-family:var(--f-display);font-weight:400;font-size:1.05rem}
+.ow span:last-child{font-size:.8rem;color:#A9A292}
+.ow:hover .ow-img{opacity:.85}
+.ow:hover b,.ow:focus-visible b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:760px){.sw-grid{grid-template-columns:minmax(0,1fr)}.sw-lead{height:auto;aspect-ratio:4/5;min-height:0}.sw-half{aspect-ratio:4/5}.ow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <header class="top" id="topbar">
@@ -2040,7 +2073,7 @@ body[data-view="archive"],body[data-view="archive"]::before,#v-archive{backgroun
 <!-- ARCHIVE -->
 <section class="view" id="v-archive" hidden>
   <h1 class="sr">Projects</h1>
-  <div class="gr-top"><p>Every project here started with a person and a question I couldn't let go of.</p><div class="gr-now"><span><span class="dot"></span>On my desk now</span><a href="#p-ear-tag">FLINT <em>In progress →</em></a><a href="#p-from-dust">The Universe Looking Back <em>In progress →</em></a></div></div>
+  <div class="gr-top"><p>Every project here started with a person and a question I couldn't let go of.</p></div>
   <div class="gr-bar"><div class="gr-seg" role="group" aria-label="View"><button type="button" data-grv="tiles" aria-pressed="true">Gallery</button><button type="button" data-grv="list" aria-pressed="false">List</button></div></div>
   <div class="gr" id="pg-main"></div>
 </section>
@@ -2382,17 +2415,22 @@ const PG_MAIN=["unmarked-mile","old-growth","solo-exhibition","the-vault","roamk
 const PG_LINE={"unmarked-mile":"How fentanyl reaches small towns in America, what it does, and who it takes.","old-growth":"A conference held entirely in the redwoods, for people who need a reason to stay.","solo-exhibition":"A solo photography exhibition in the KU Student Union Gallery.","the-vault":"A Grand Slam tennis archive and concierge for members who keep their journey.","roamku":"Helping students find their people through what they already love."};
 const PG_SKIP=new Set(["ear-tag","wandering","from-dust"]);
 const PG_SPAN={"unmarked-mile":12,"old-growth":6,"solo-exhibition":6,"the-vault":6,"roamku":6};
-const GR_ROWS=[["unmarked-mile"],["old-growth","solo-exhibition"],["go-find-it"],["roamku","tiny-torches"],["the-vault"],["maui-gothic","typographic-workbook","stirton-cattle"]];
+const GR_MAIN=["unmarked-mile","from-dust","ear-tag"];
+const GR_OTHER=["old-growth","roamku","solo-exhibition","go-find-it","the-vault","tiny-torches","typographic-workbook","maui-gothic","stirton-cattle"];
+const GR_Q={"unmarked-mile":"How do a few grains of powder reach every small town in America, and who do they take?","from-dust":"What had to happen, from the first second of the universe, for one person in Atchison, Kansas, to exist?","ear-tag":"What if an ear tag carried an animal's whole story, not just a number?"};
+const GR_ROWS=[GR_MAIN,GR_OTHER];
 const GR_LIGHT=new Set([]),GR_BAKED=new Set(["unmarked-mile","go-find-it","maui-gothic","tiny-torches"]);
-function pvList(){const byId=Object.fromEntries(P.map(p=>[p.id,p]));return GR_ROWS.flat().map(id=>byId[id]).filter(Boolean)}
+function pvList(){const byId=Object.fromEntries(P.map(p=>[p.id,p]));return GR_MAIN.concat(GR_OTHER).map(id=>byId[id]).filter(Boolean)}
 let grView="tiles";
 function renderArchive(){
   const byId=Object.fromEntries(P.map(p=>[p.id,p])),line=p=>PG_LINE[p.id]||p.why;
   document.querySelectorAll("[data-grv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.grv===grView));
   if(grView==="list"){$("#pg-main").innerHTML=`<ol class="gr-list">${pvList().map((p,i)=>`<li><a href="#p-${p.id}"><span class="gr-lth" style="background-image:var(--${p.tone})"></span><span class="gr-lm"><b>${p.t}</b><span>${line(p)}</span></span><span class="gr-lk">${p.disc}</span><span class="gr-ly">${p.yr}</span><span class="gr-la" aria-hidden="true">→</span></a></li>`).join("")}</ol>`;return}
-  const tile=(p,kind)=>`<a class="gr-t gr-${kind}${GR_LIGHT.has(p.id)?" is-light":""}" href="#p-${p.id}"><span class="gr-img" style="background-image:var(--${p.tone})"></span><span class="gr-txt"><span class="gr-k">${p.disc} · ${p.yr}</span>${GR_BAKED.has(p.id)?`<b class="sr">${p.t}</b>`:`<b>${p.t}</b>`}<span class="gr-d">${line(p)}</span><span class="gr-btn">View project</span></span></a>`;
-  $("#pg-main").innerHTML=GR_ROWS.map((r,i)=>{const ps=r.map(id=>byId[id]).filter(Boolean);if(!ps.length)return "";
-    return `<div class="gr-row gr-n${ps.length}">${ps.map(p=>tile(p,i===0?"hero":ps.length===1?"wide":"half")).join("")}</div>`}).join("");
+  const main=GR_MAIN.map(id=>byId[id]).filter(Boolean),other=GR_OTHER.map(id=>byId[id]).filter(Boolean);
+  const big=(p,n)=>{const img=isI(p.tone),wip=/progress/i.test(p.yr||"");return `<a class="sw sw-${n===0?"lead":"half"}${img?"":" sw-type"}" href="#p-${p.id}">${img?`<span class="sw-img" style="background-image:var(--${p.tone})"></span>`:""}<span class="sw-txt"><span class="sw-k">${String(n+1).padStart(2,"0")} · ${p.disc}${wip?` · <i>In progress</i>`:` · ${p.yr}`}</span>${img&&GR_BAKED.has(p.id)?`<b class="sr">${p.t}</b>`:`<b>${p.t}</b>`}<span class="sw-q">${GR_Q[p.id]||line(p)}</span><span class="sw-btn">${wip?"Follow along":"Read the case study"} →</span></span></a>`};
+  const small=p=>`<a class="ow" href="#p-${p.id}"><span class="ow-img" style="background-image:var(--${p.tone})"></span><b>${p.t}</b><span>${p.disc}</span></a>`;
+  $("#pg-main").innerHTML=`<div class="sw-label">Selected work</div><div class="sw-grid">${main.map(big).join("")}</div>
+    <div class="ow-head"><div class="sw-label">Other work</div><p>Smaller projects, studio exercises, and work for clients.</p></div><div class="ow-grid">${other.map(small).join("")}</div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-grv]");if(!b)return;grView=b.dataset.grv;renderArchive()});
 $("#mat")?.addEventListener("click",e=>{const b=e.target.closest("[data-read]");if(b)openReader(b.dataset.read)});
