@@ -2071,6 +2071,47 @@ body[data-view="home"],body[data-view="home"]::before,#v-home{background:#141311
 .s3-desk .s3-p{margin:0}
 .s3-desk li>a:hover b{color:#E7B5A8}
 @media (max-width:860px){.s3-about{grid-template-columns:minmax(0,1fr)}.s3-row,.s3-rev{grid-template-columns:minmax(0,1fr)}.s3-txt,.s3-rev .s3-txt{grid-column:1;grid-row:auto}.s3-ims,.s3-rev .s3-ims{grid-column:1;grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr))}.s3-desk li>a,.s3-desk li>div{grid-template-columns:40px minmax(0,1fr)}.s3-desk .s3-p,.s3-desk li>*>.s3-k:last-child{grid-column:2}.s3-hero{height:72vh}}
+/* ===== home v4: intro, eye, a few works ===== */
+#s3{display:none!important}
+body[data-view="home"],body[data-view="home"]::before,#v-home{background:#131211!important}
+body[data-view="home"] .top{background:#131211!important;border-bottom:1px solid #2A2824}
+#s4{--i:#EDE8DC;--mu:#8E877A;--ru:#2C2A26;color:var(--i)}
+.s4-k{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:11px;line-height:1.6;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);margin:0}
+.s4-intro{position:relative;min-height:calc(100vh - 74px);display:flex;flex-direction:column;justify-content:center;padding:64px clamp(20px,4vw,56px) 80px;max-width:1320px;margin:0 auto;box-sizing:border-box}
+.s4-h{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(40px,6vw,88px);line-height:1.04;letter-spacing:-.02em;margin:24px 0 0;max-width:17ch}
+.s4-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);margin-top:48px;padding-top:20px;border-top:1px solid var(--ru);align-items:start}
+.s4-sub{font-family:Newsreader,Georgia,serif;font-size:clamp(19px,1.6vw,22px);line-height:1.5;margin:0;max-width:38ch;color:#CFC8BA}
+.s4-scroll{position:absolute;bottom:24px;right:clamp(20px,4vw,56px)}
+.s4-eye{position:relative;height:220vh;background:#0B0B0B}
+.s4-stick{position:sticky;top:74px;height:calc(100vh - 74px);overflow:hidden}
+.s4-eye-img{position:absolute;inset:0;background:var(--i-ulb-hero) center/cover no-repeat;transform-origin:50% 50%;will-change:transform}
+.s4-blurb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,82vw);text-align:center;color:#F1ECE1;opacity:0;transition:opacity .2s linear}
+.s4-blurb .s4-k{color:#B9B2A4}
+.s4-bt{font-family:Newsreader,Georgia,serif;font-size:clamp(19px,1.8vw,25px);line-height:1.5;margin:14px 0 22px}
+.s4-links{display:flex;gap:26px;justify-content:center;margin:0}
+.s4-links a{color:#F1ECE1;text-decoration:none;font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid #8E877A;padding-bottom:3px}
+.s4-links a:hover{border-color:#E7B5A8;color:#E7B5A8}
+.s4-cap{position:absolute;left:clamp(20px,4vw,56px);bottom:22px;color:#B9B2A4}
+.s4-work{max-width:1320px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(20px,4vw,56px) 40px}
+.s4-wh{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ru);padding-top:12px;margin-bottom:44px}
+.s4-all{font-family:"DM Mono",monospace;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--i);text-decoration:none;border-bottom:1px solid var(--i);padding-bottom:3px}
+.s4-all:hover{color:#E7B5A8;border-color:#E7B5A8}
+.s4-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
+.s4-w{display:flex;flex-direction:column;gap:6px;color:var(--i);text-decoration:none}
+.s4-dn{margin-top:72px}
+.s4-img{display:block;aspect-ratio:4/5;background:#1F1D19 center/cover no-repeat;margin-bottom:8px;transition:opacity .3s}
+.s4-w:hover .s4-img{opacity:.86}
+.s4-w b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:20px;line-height:1.2}
+.s4-w:hover b{color:#E7B5A8}
+.s4-d{font-size:14px;line-height:1.5;color:#B5AE9F}
+.s4-desk{max-width:1320px;margin:0 auto;padding:60px clamp(20px,4vw,56px) 120px}
+.s4-desk ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--ru)}
+.s4-desk li>*{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:14px 0;border-bottom:1px solid var(--ru);color:var(--i);text-decoration:none;align-items:baseline}
+.s4-desk b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:19px}
+.s4-desk span{font-size:15px;color:#B5AE9F}
+.s4-desk a:hover b{color:#E7B5A8}
+@media (max-width:860px){.s4-row{grid-template-columns:minmax(0,1fr)}.s4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s4-dn{margin-top:40px}.s4-desk li>*{grid-template-columns:minmax(0,1fr);gap:4px}.s4-scroll{display:none}.s4-eye{height:180vh}.s4-cap{right:20px}}
+@media (prefers-reduced-motion:reduce){.s4-blurb{opacity:1!important}}
 </style>
 
 <header class="top" id="topbar">
@@ -2089,6 +2130,40 @@ body[data-view="home"],body[data-view="home"]::before,#v-home{background:#141311
 
 <!-- HOME -->
 <section class="view" id="v-home">
+  <div id="s4">
+    <header class="s4-intro">
+      <p class="s4-k">Lauren Wheeler — Lawrence, Kansas</p>
+      <h1 class="s4-h">Hi, I'm Lauren. I start with people, follow the thread, and design whatever the story needs.</h1>
+      <div class="s4-row">
+        <p class="s4-sub">I'm a designer at the University of Kansas working across research, interaction, brand, data, and photography. I love a good question, and I'm so glad you stopped by.</p>
+        <p class="s4-k s4-meta">Research · Interaction · Brand · Data · Photography<br>BFA Design, University of Kansas, 2028<br>Open to summer 2027 internships</p>
+      </div>
+      <p class="s4-k s4-scroll">(Scroll.)</p>
+    </header>
+    <section class="s4-eye" id="s4-eye">
+      <div class="s4-stick">
+        <span class="s4-eye-img" id="s4-eye-img"></span>
+        <div class="s4-blurb" id="s4-blurb">
+          <p class="s4-k">About me</p>
+          <p class="s4-bt">I grew up in Atchison, Kansas, and I've always been the one asking one more question. Whether it's a stack of government reports, a pharmacy count that doesn't add up, or 13.8 billion years of history, I keep pulling the thread until I find the person inside it. Then I design something that helps them feel seen.</p>
+          <p class="s4-links"><a href="#my-story">Read my story</a><a href="#p-from-dust">See this project</a></p>
+        </div>
+        <p class="s4-k s4-cap">The Universe Looking Back at Itself, 2026 · traced from my own left iris</p>
+      </div>
+    </section>
+    <section class="s4-work">
+      <div class="s4-wh"><p class="s4-k">Selected work</p><a class="s4-all" href="#archive">See all my work</a></div>
+      <div class="s4-grid">
+        <a class="s4-w" href="#p-from-dust"><span class="s4-img" style="background-image:var(--i-ulb-wall2)"></span><span class="s4-k">01 · Data visualization</span><b>The Universe Looking Back at Itself</b><span class="s4-d">Everything that had to happen, from the first second of the universe, for one person to exist.</span></a>
+        <a class="s4-w s4-dn" href="#p-unmarked-mile"><span class="s4-img" style="background-image:var(--i-umyours)"></span><span class="s4-k">02 · Scrollytelling</span><b>The Unmarked Mile</b><span class="s4-d">How fentanyl reaches small towns, told through the people inside the numbers.</span></a>
+        <a class="s4-w" href="#p-old-growth"><span class="s4-img" style="background-image:var(--i-og)"></span><span class="s4-k">03 · Brand identity</span><b>Old Growth</b><span class="s4-d">An identity for a conference held entirely in the redwoods.</span></a>
+        <a class="s4-w s4-dn" href="#p-roamku"><span class="s4-img" style="background-image:var(--i-roamku)"></span><span class="s4-k">04 · App design</span><b>roamKU</b><span class="s4-d">Helping students find their people through what they already love.</span></a>
+      </div>
+    </section>
+    <section class="s4-desk"><p class="s4-k">On my desk now</p>
+      <ul><li><a href="#p-ear-tag"><b>FLINT</b><span>A livestock platform for the farm families I come from.</span></a></li><li><div><b>When data misleads</b><span>The same numbers, told dishonestly and then honestly.</span></div></li><li><div><b>Healthcare service design</b><span>Confidential for now, and I'm excited about it.</span></div></li></ul>
+    </section>
+  </div>
   <div id="s3">
     <header class="s3-hero"><span class="s3-hero-img"></span>
       <p class="s3-tag">Investigations into people, systems,<br>and the data in between.</p>
@@ -3260,5 +3335,12 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(rotateSna
 
 
 
+<script>
+(function(){const sec=document.getElementById("s4-eye"),img=document.getElementById("s4-eye-img"),bl=document.getElementById("s4-blurb");if(!sec)return;
+const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function f(){const r=sec.getBoundingClientRect(),h=sec.offsetHeight-innerHeight;let t=Math.min(1,Math.max(0,-r.top/Math.max(1,h)));
+if(!red)img.style.transform="scale("+(1+t*1.6).toFixed(3)+")";bl.style.opacity=red?1:Math.min(1,Math.max(0,(t-.35)/.25)).toFixed(2);img.style.opacity=(1-Math.max(0,t-.35)*0.9).toFixed(2)}
+addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})();
+</script>
 </body>
 </html>
