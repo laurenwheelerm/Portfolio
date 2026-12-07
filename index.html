@@ -20,7 +20,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap">
 <style>
 :root{--i-redwoods:url("img/redwoods.jpg");--i-silos:url("img/silos.jpg");--i-guernica:url("img/guernica.jpg");--i-leaf:url("img/leaf.jpg");--i-prairie:url("img/prairie.jpg");--i-lake:url("img/lake.jpg");--i-barnsil:url("img/barnsil.jpg");--i-camera:url("img/camera.jpg");--i-barnflag:url("img/barnflag.jpg");--i-studio:url("img/studio.jpg");--i-rkscreens:url("img/rkscreens.png");--i-reiemail:url("img/reiemail.png");--i-tw1:url("img/tw1.png");--i-tw2:url("img/tw2.png");--i-tw3:url("img/tw3.png");--i-tw4:url("img/tw4.png");--i-twwall:url("img/twwall.jpg");--i-ogprogram:url("img/ogprogram.jpg");--i-ogthumbs:url("img/ogthumbs.jpg");--i-ttboxes:url("img/ttboxes.jpg");--i-tthand:url("img/tthand.jpg");--i-ttscreen:url("img/ttscreen.jpg");--i-ttboard:url("img/ttboard.jpg");--i-ttcards:url("img/ttcards.jpg");--i-stolen:url("img/stolen.jpg");--i-bench:url("img/bench.jpg");--i-nye:url("img/nye.jpg");--i-desk:url("img/desk.jpg");--i-sketch:url("img/sketch.jpg");--i-sunset:url("img/sunset.jpg");--i-horses:url("img/horses.jpg");--i-og:url("img/og.jpg");--i-tt:url("img/tt.jpg");--i-tw:url("img/tw.jpg");--i-walk:url("img/walk.jpg");--i-field:url("img/field.jpg");--i-um:url("img/um.jpg");}
 :root{--i-roamku:url("img/roamku.jpg");--i-vault:url("img/vault.jpg");--i-carnival:url("img/carnival.jpg");}
@@ -2033,6 +2033,48 @@ body[data-view="connect"],body[data-view="connect"]::before{background:var(--sag
 #cover .snap>.plate{width:100%}
 .cn-links{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin:4px 0 0}
 .cn-links a{color:#F4F0E7;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-bottom:1.5px solid var(--red);padding-bottom:3px}
+/* ===== museum home (v2) ===== */
+body[data-view="home"],body[data-view="home"]::before,#v-home{background:#F4F0E7!important}
+#v-home>#cover,#v-home>.wrap{display:none!important}
+#m2,#m2b{--i:#1F1D19;--mu:#7A7266;--ru:#D3CBBC;color:var(--i);padding:0 clamp(20px,4vw,56px)}
+.m2-mono,.m2-n,.m2-scroll,.m2-meta dt,.m2-d,.m2-band-cap{font-family:"DM Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);font-weight:400}
+.m2-hero{position:relative;min-height:calc(100vh - 74px);display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,8vh,96px) 0 72px;max-width:1240px;margin:0 auto}
+.m2-hero>.m2-mono{margin:0 0 28px}
+.m2-h{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(40px,6.2vw,92px);line-height:1.02;letter-spacing:-.02em;margin:0;max-width:14ch;color:var(--i)}
+.m2-under{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--ru);padding-top:22px}
+.m2-intro{font-size:17px;line-height:1.6;margin:0;max-width:46ch;color:#3E3931}
+.m2-meta{margin:0;display:grid;gap:12px}
+.m2-meta div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-bottom:1px solid var(--ru);padding-bottom:10px}
+.m2-meta dd{margin:0;font-size:14px;color:var(--i)}
+.m2-links{display:flex;gap:28px;margin:36px 0 0}
+.m2-links a,.m2-more{color:var(--i);text-decoration:none;font-family:Newsreader,Georgia,serif;font-size:19px;border-bottom:1px solid var(--i);padding-bottom:2px}
+.m2-links a:hover,.m2-more:hover{color:#A8432F;border-color:#A8432F}
+.m2-scroll{position:absolute;right:0;bottom:28px}
+.m2-sel{max-width:1240px;margin:0 auto;padding:40px 0 120px}
+.m2-c{text-align:center;margin:0}
+.m2-sh{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(22px,2.4vw,30px);letter-spacing:.02em;text-transform:uppercase;text-align:center;margin:8px 0 56px;color:var(--i)}
+.m2-left{text-align:left;margin-bottom:28px}
+.m2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 28px;align-items:start;margin-bottom:72px}
+.m2-w{display:block;color:var(--i);text-decoration:none;margin-top:var(--mt)}
+.m2-n{display:block;margin-bottom:8px}
+.m2-img{display:block;aspect-ratio:4/5;background:#26221C center/cover no-repeat;transition:opacity .3s}
+.m2-w:hover .m2-img{opacity:.86}
+.m2-blank{display:flex;align-items:flex-end;padding:14px}
+.m2-blank i{font-family:"DM Mono",monospace;font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#B8B0A2}
+.m2-t{display:block;font-family:"Public Sans",sans-serif;font-size:14px;margin-top:12px;color:var(--i)}
+.m2-d{display:block;margin-top:4px;text-transform:none;letter-spacing:0;font-family:Newsreader,Georgia,serif;font-size:15px}
+.m2-band{position:relative;display:block;height:min(88vh,860px);background:#0B0B0B;overflow:hidden}
+.m2-band-img{position:absolute;inset:0;background:var(--i-ulb-hero) center/cover no-repeat;transition:transform 1.6s ease}
+.m2-band:hover .m2-band-img{transform:scale(1.02)}
+.m2-band-cap{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:22px;display:flex;justify-content:space-between;gap:16px;color:#D8D2C6;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.m2-desk{max-width:1240px;margin:0 auto;padding:110px 0 120px}
+.m2-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ru)}
+.m2-rows li>a,.m2-rows li>div{display:grid;grid-template-columns:60px minmax(0,1.1fr) minmax(0,2fr) 120px;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--ru);color:var(--i);text-decoration:none}
+.m2-rows b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:24px}
+.m2-rows li>*>span:not(.m2-mono){font-size:15px;color:#4A453C}
+.m2-rows em{font-style:normal;text-align:right}
+.m2-rows li>a:hover b{color:#A8432F}
+@media (max-width:860px){.m2-under{grid-template-columns:minmax(0,1fr)}.m2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}.m2-w{margin-top:calc(var(--mt)/3)}.m2-rows li>a,.m2-rows li>div{grid-template-columns:36px minmax(0,1fr);gap:6px 12px}.m2-rows li>*>span:not(.m2-mono),.m2-rows em{grid-column:2;text-align:left}.m2-band{height:60vh}.m2-band-cap span+span{display:none}.m2-scroll{display:none}.m2-links{flex-wrap:wrap;gap:18px}}
 </style>
 
 <header class="top" id="topbar">
@@ -2051,6 +2093,36 @@ body[data-view="connect"],body[data-view="connect"]::before{background:var(--sag
 
 <!-- HOME -->
 <section class="view" id="v-home">
+  <div id="m2">
+    <header class="m2-hero">
+      <p class="m2-mono">Lauren Wheeler — Lawrence, Kansas</p>
+      <h1 class="m2-h">I find the people inside the data, then design for them.</h1>
+      <div class="m2-under">
+        <p class="m2-intro">I'm an interaction design student at the University of Kansas. I investigate how systems, numbers, and stories reach real lives, and I keep pulling on the thread until the person inside it is clear.</p>
+        <dl class="m2-meta"><div><dt>Practice</dt><dd>Design research, interaction design, data visualization</dd></div><div><dt>Education</dt><dd>BFA, University of Kansas, 2028</dd></div><div><dt>Now</dt><dd>Open to summer 2027 internships</dd></div></dl>
+      </div>
+      <p class="m2-links"><a href="#archive">See the work</a><a href="#my-story">About me</a><a href="#connect">Contact</a></p>
+      <span class="m2-scroll">(Scroll.)</span>
+    </header>
+    <section class="m2-sel">
+      <p class="m2-mono m2-c">[2024 — 2026]</p>
+      <h2 class="m2-sh">( Selected work )</h2>
+      <div class="m2-grid"><a class="m2-w" href="#p-from-dust" style="--mt:0px"><span class="m2-n">[01]</span><span class="m2-img" style="background-image:var(--i-ulb-iris)"></span><span class="m2-t">(The Universe Looking Back at Itself.)</span><span class="m2-d">Data visualization · 2026</span></a><a class="m2-w" href="#p-unmarked-mile" style="--mt:96px"><span class="m2-n">[02]</span><span class="m2-img" style="background-image:var(--i-umyours)"></span><span class="m2-t">(The Unmarked Mile.)</span><span class="m2-d">Scrollytelling · 2025</span></a><a class="m2-w" href="#p-ear-tag" style="--mt:36px"><span class="m2-n">[03]</span><span class="m2-img m2-blank"><i>In progress</i></span><span class="m2-t">(FLINT.)</span><span class="m2-d">Product design · In progress</span></a><a class="m2-w" href="#p-old-growth" style="--mt:150px"><span class="m2-n">[04]</span><span class="m2-img" style="background-image:var(--i-og)"></span><span class="m2-t">(Old Growth.)</span><span class="m2-d">Identity system · 2025</span></a><a class="m2-w" href="#p-roamku" style="--mt:10px"><span class="m2-n">[05]</span><span class="m2-img" style="background-image:var(--i-roamku)"></span><span class="m2-t">(roamKU.)</span><span class="m2-d">App design · 2025</span></a><a class="m2-w" href="#p-the-vault" style="--mt:120px"><span class="m2-n">[06]</span><span class="m2-img" style="background-image:var(--i-vault)"></span><span class="m2-t">(The Vault.)</span><span class="m2-d">Service design · 2025</span></a><a class="m2-w" href="#p-go-find-it" style="--mt:60px"><span class="m2-n">[07]</span><span class="m2-img" style="background-image:var(--i-reigrid)"></span><span class="m2-t">(Camp Unknown.)</span><span class="m2-d">Campaign · 2025</span></a></div>
+      <p class="m2-c"><a class="m2-more" href="#archive">( All projects and studio work )</a></p>
+    </section>
+  </div>
+  <a class="m2-band" href="#p-from-dust" aria-label="The Universe Looking Back at Itself, read the case study"><span class="m2-band-img"></span><span class="m2-band-cap"><span>[01] The Universe Looking Back at Itself, 2026</span><span>Traced from the artist's own left iris · 35 × 48 in.</span></span></a>
+  <div id="m2b">
+    <section class="m2-desk">
+      <h2 class="m2-sh m2-left">( On my desk )</h2>
+      <ol class="m2-rows">
+        <li><a href="#p-ear-tag"><span class="m2-mono">01</span><b>FLINT</b><span>A livestock platform that turns animal identification into a lifelong record.</span><em class="m2-mono">In progress</em></a></li>
+        <li><div><span class="m2-mono">02</span><b>When data misleads</b><span>The same numbers, told dishonestly and then honestly.</span><em class="m2-mono">In progress</em></div></li>
+        <li><div><span class="m2-mono">03</span><b>Healthcare service design</b><span>Confidential until the project wraps.</span><em class="m2-mono">In progress</em></div></li>
+      </ol>
+    </section>
+  </div>
+
   <div id="cover"></div>
   <div class="wrap">
     <div class="now-line">
