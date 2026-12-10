@@ -543,6 +543,23 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .lgd dt,.tl li b,.rs-trail b,.wl b,.sws b{font:var(--h5)}
 #gate p.line #gline{display:block;font:400 clamp(17px,1.4vw,20px)/1.5 var(--serif);letter-spacing:.01em;color:#CFCFCF}
 #gate p.line{max-width:520px}
+
+.wr-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end;margin-bottom:40px}
+.wr-h h2{margin:0!important}
+.wr-h p{margin:0;font:var(--lead);color:var(--ink2)}
+.wlist{list-style:none;margin:0;padding:0;border-top:1px solid #2A2A2A}
+.wlist li{border-bottom:1px solid #2A2A2A}
+.wlist a{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) 150px 70px;gap:28px;align-items:baseline;padding:34px 0;color:var(--ink);text-decoration:none}
+.wlist .n{font:400 13px/1 var(--sans);color:var(--mu);letter-spacing:.04em}
+.wlist .t b{display:block;font:var(--d3);letter-spacing:-.015em;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wlist .t .d{display:block;margin-top:10px;max-width:560px;font:var(--body);color:var(--ink2)}
+.wlist .m{font:400 13px/1.6 var(--sans);color:var(--mu)}
+.wlist .go{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);text-align:right;transition:color .3s}
+.wlist a:hover .t b{transform:translateX(10px)}
+.wlist a:hover .go{color:var(--ink)}
+.wlist .peek{position:absolute;right:110px;top:50%;width:220px;aspect-ratio:4/3;background-size:cover;background-position:center;filter:grayscale(1);transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity .4s,transform .5s;z-index:2}
+.wlist a:hover .peek{opacity:1;transform:translateY(-50%) scale(1)}
+@media (max-width:820px){.wr-h{grid-template-columns:1fr;gap:14px}.wlist a{grid-template-columns:36px minmax(0,1fr);gap:14px}.wlist .m,.wlist .peek{display:none}.wlist .go{grid-column:2;text-align:left;margin-top:6px}}
 </style>
 </head>
 <body>
@@ -755,10 +772,10 @@ const CASES=[
  ]},
 {slug:"healthcare",n:"04",part:"Part Four",disc:"Service design",title:"Healthcare Service Design",locked:true,
  q:"A service design project in healthcare.",
- meta:[["Form","Service design"],["Status","In progress"],["Team","Cross-disciplinary team"],["Availability","Confidential"]],
- ch:[["Question","Confidential, for now.",[
+ meta:[["Form","Service design"],["Status","In progress"],["Team","Cross-disciplinary team"],["Availability","Shared in conversation"]],
+ ch:[["Question","Still in the field.",[
   ["p","This is the kind of problem I care about most: bringing dignity, clarity, and calm to spaces that are often high-anxiety."],
-  ["note","The work is confidential while the project is underway. The full investigation will be published here as soon as it can be shared."]]]]},
+  ["note","This project is still underway, so I'm keeping the details offline for now. I'm happy to walk you through the process in conversation, and the full case study will be published here once it can be shared."]]]]},
 {slug:"when-data-misleads",n:"05",part:"Part Five",disc:"Data visualization exhibit",title:"When Data Misleads",theme:"data",heroPh:"A hero photo for this project",
  brief:{h:"What was asked.",ask:"Design a misleading visualization of a real dataset, then design the honest version.",
   rows:[["Course","IXD 404, University of Kansas"],["Timeline","Ten days"],["Dataset","?Which dataset you used, and where it came from"],["Asked to make","Two visualizations: one misleading, one honest"],["Now","Expanding it into an exhibit"]],
@@ -817,7 +834,7 @@ function panel(c,cls){
  const bg=c.panel||c.hero;
  const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})${bg==="flint-herd"?";background-position:12% 50%":""}`:"";
  return `<a class="pn ${cls}${bg?"":" typ"}${c.panel==="umroads"?" inv":""} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
- <span class="tx"><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
+ <span class="tx"><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Happy to walk you through it</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
 function vHome(){
  const c=CASES;
@@ -830,14 +847,14 @@ function vHome(){
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
- <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Confidential for now":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
+ <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Happy to walk you through it":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
  ${writingList(true)}
  <section class="ab"><div class="ph rv phbox"><b>Placeholder</b><span>New portrait of Lauren</span></div>
   <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
   <p class="s">I study Interaction Design at the University of Kansas and work across research, product, and visual design.</p><a class="btn" href="#/about">More about me</a></div></section>`;
 }
 function writingList(onHome){
- return `<section class="wr"><h2 class="rv">Writings</h2><div class="papers">${PAPERS.map((p,i)=>`<a class="paper rv" href="#/writing/${p.slug}"><span class="sheet"><b>${esc(p.title)}</b><span class="by">Lauren Wheeler<br>University of Kansas</span>${p.imgs?`<span class="thumb" style="background-image:url(${I(p.imgs[0][0])})"></span>`:`<span class="lines"></span>`}</span><span class="d">${esc(p.d)}</span><span class="go">Read the paper →</span></a>`).join("")}</div></section>`;
+ return `<section class="wr"><div class="wr-h rv"><h2>Writings</h2><p>Papers that started with a question and kept going. Each one can be read in full.</p></div><ol class="wlist">${PAPERS.map((p,i)=>`<li class="rv"><a href="#/writing/${p.slug}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(p.title)}</b><span class="d">${esc(p.d)}</span></span><span class="m">${esc(p.type)}<br>${esc(p.yr)}</span><span class="go">Read →</span>${p.imgs?`<span class="peek" style="background-image:url(${I(p.imgs[0][0])})"></span>`:""}</a></li>`).join("")}</ol></section>`;
 }
 function block(b,c){
  const t=b[0];
@@ -952,6 +969,7 @@ function route(){
  else if(a==="about"){html=vAbout();r="about";dark=false}
  else html=vHome();
  app.innerHTML=html;scrollTo(0,0);
+ if(typeof pendingScroll!=="undefined"&&pendingScroll){const id=pendingScroll;pendingScroll="";requestAnimationFrame(()=>{const el=document.getElementById(id);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-60)})}
  document.querySelectorAll(".hd nav a").forEach(x=>x.classList.toggle("cur",x.dataset.r===r&&r!=="home"));
  hd.dataset.over=dark&&!app.querySelector(".t-um")?"1":"";setHd();wire();
  document.title=r==="home"?"Lauren Wheeler · The Work of Understanding":(app.querySelector("h1")?.textContent+" · Lauren Wheeler");
@@ -1014,6 +1032,8 @@ function wire(){
 }
 addEventListener("scroll",()=>onScroll&&onScroll(),{passive:true});
 addEventListener("hashchange",route);
+let pendingScroll="";
+document.querySelector('.hd nav a[data-r="home"]').addEventListener("click",e=>{e.preventDefault();const at=location.hash.replace(/^#\/?/,"");if(at===""||at==="collection"){document.getElementById("collection").scrollIntoView({behavior:"smooth"})}else{pendingScroll="collection";location.hash="#/"}});
 document.querySelector('.hd nav a[data-r="contact"]').addEventListener("click",e=>{e.preventDefault();document.getElementById("contact").scrollIntoView({behavior:"smooth"})});
 /* lightbox */
 const lb=document.getElementById("lb");
