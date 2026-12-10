@@ -518,6 +518,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-flint .ch-h .lab{color:var(--fl-ember)!important}
 .t-flint .chn .bar{background:var(--fl-ember)!important}
 .t-flint .mine{color:var(--fl-ink)}.t-flint .mine blockquote{border-color:var(--fl-ember)}
+.t-flint .lgd div{border-color:#CFC8BB}.t-flint .lgd dt{color:var(--fl-ink)}.t-flint .lgd dd{color:#3E4448}
 .t-flint .sws b{color:var(--fl-ink)}.t-flint .sws i,.t-flint .sws em{color:var(--fl-slate);opacity:1}
 .t-flint .btn{color:var(--fl-ink);border-color:var(--fl-ink)}
 .t-flint .lv-cover .btn{background:var(--fl-ember);border-color:var(--fl-ember);color:var(--fl-ink)}
@@ -607,51 +608,67 @@ const CASES=[
   ["cta"]]]
  ]},
 {slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"Photograph by Lauren Wheeler",
- blurb:"An ear tag holds a number. I designed what it could hold instead: a tool, a record and an app that follow an animal for life, launched like a real product, from the hardware to the inbox.",
+ blurb:"An ear tag holds a number. I designed what it could hold instead: a tool, a record and an app that keep an animal's story from the day it's born to the day it sells, launched like a real product.",
  brief:{h:"What was asked.",ask:"Conceptualize, design and launch a smart product anchored in emerging tech, as a complete ecosystem: the physical object, its companion app, and a marketing engine across web, social and email. Learn to use AI in the workflow, and navigate what's hard about it, both in process and morally.",
-  rows:[["Course","IXD 402, Interaction Design 2, University of Kansas"],["Timeline","Oct 22 to Dec 8, 2026: seven weeks"],["Asked to make","A brand foundation, 3 to 5 AI product renderings, companion app screens, a scroll-driven launch page, an Instagram story kit, a welcome email, a 7-minute keynote and a case study"],["Constraints","Use AI tools for the product renderings, and say early in the case study how AI was used"],["What I made","FLINT Apply (the tool), FLINT Series (the record that stays with the animal), the FLINT App and the full launch"]],
-  first:"Your first reaction to the brief. What did you want to make, and what were you worried about?"},
- tl:[["Kickoff: ideas and moodboards","Oct 22"],["Crit: choosing one","Oct 27"],["One-page pitch","Oct 29"],["Site and app begin","Nov 3"],["Prototyping","Nov 5"],["Near complete","Nov 19"],["VML visit","Dec 1"],["Keynote","Dec 3"]],
+  rows:[["Course","IXD 402, Interaction Design 2, University of Kansas"],["Timeline","Oct 22 to Dec 8, 2026: seven weeks"],["Asked to make","A brand foundation, 3 to 5 AI product renderings, companion app screens, a scroll-driven launch page, an Instagram story kit, a welcome email, a 7-minute keynote and a case study"],["Constraints","Use AI tools for the product renderings, and say early in the case study how AI was used"],["What I made","FLINT Apply (the tool), FLINT Series (the record that stays with the animal), the FLINT App, a launch site, a social kit, a welcome email and a 30-second film"]]},
+ tl:[["Kickoff: three moodboards","Oct 22"],["Crit: choosing one","Oct 27"],["One-page pitch","Oct 29"],["Talking with Leah","Late Oct"],["Site and app begin","Nov 3"],["Prototyping","Nov 5"],["Near complete","Nov 19"],["VML visit","Dec 1"],["Keynote","Dec 3"]],
  q:"What if the squeeze kept the record?",
- meta:[["Year","2026"],["Form","Product launch: tool, record, app and campaign"],["Team","Solo"],["Tools","Figma, Google Flow, AI image tools"]],
+ meta:[["Year","2026"],["Form","Tool, record, app and launch campaign"],["Team","Solo"],["AI tools","Vizcom, Gemini, ChatGPT, Google Flow"]],
  ch:[
- ["Question","Three directions on the table.",[
-  ["p","The kickoff asked for ideas, each with its own moodboard. I came in with three: Horizon, Truce, and a direction about cattle. Two of them lived in the body. The third lived on the land I grew up around."],
-  ["pair",[["fl-hz1","Horizon: materials, anatomy, light"],["fl-hz2","Horizon: the hardware it might become"],["fl-hz4","Horizon: looking closer, at cells and the eye"]]],
-  ["pair",[["fl-hz3","Horizon: how existing injectors are built"],["fl-hzspine","Horizon: anatomy reference"]]],
-  ["pair",[["fl-tr1","Truce: a moodboard about skin"],["fl-tr2","Truce: wearables that sit on the body"]]],
-  ["fig","fl-ag7","The cattle direction: the field, the tools, the tags.","wide"],
+ ["Question","Two worlds I know.",[
+  ["mine","When we were given this project I was a little nervous. We'd never designed a product before. But I was excited, because it was blue sky: designing something you could see being real someday. I immediately started thinking about how it could actually help people's lives."],
+  ["p","I went toward two areas I'd never designed for but know well. Agriculture, because I grew up in a small farming town. Healthcare, because I work in a hospital pharmacy. We were asked for two ideas with a moodboard each. I brought three, because I couldn't decide."],
+  ["p","For the healthcare ideas I used a lens I borrowed from Severance: how Lumon is a huge technology company whose things look simple, quiet and institutional. Most new tech, especially with AI, has screens that feel funky. In healthcare, people don't want to feel watched, or like something is wrong with them. They want it to blend in."],
+  ["legend",[["Horizon","Posture, for people who live on screens. It began as a harness, became an invisible undergarment of technical silk and shape-memory alloy, then tiny pellets placed along the spine. When you slouch, it gently prompts your own muscles to correct, so you still build the strength."],["Truce","Chronic autoimmune flares. A clear, painless second-skin lattice that reads inflammation in real time and quiets pain pathways before a flare surfaces, with a bedside hub and a calm forecast of the next 48 hours, like the weather."],["BioGuard","Cattle. A permanent, rice-sized implant placed at birth with the applicator ranchers already use. Powered by the animal's own body heat, it watches temperature and catches illness before an animal goes down."]]],
+  ["pair",[["fl-hz1","Horizon: materials, anatomy, light"],["fl-hzspine","Horizon: mapping where along the spine it would sit"],["fl-hz4","Horizon: looking closer"]]],
+  ["pair",[["fl-tr1","Truce: a moodboard about skin"],["fl-tr2","Truce: electronics that live on the body"]]],
+  ["fig","fl-ag7","BioGuard, the cattle direction: the field, the tools, the tags.","wide"],
   ["pair",[["fl-ag1","The people who work cattle"],["fl-ag3","Limestone, grass and fence line"],["fl-ag4","Pulp, steel and old hand tools"]]],
-  ["pair",[["fl-ag5","How tags and taggers work"],["fl-ag6","Everything already in the truck"]]],
-  ["todo","What were Horizon and Truce, in one line each? And what did the Oct 27 crit say that made you choose cattle?"]]],
+  ["p","I chose cattle. Ranchers don't adopt gadgets because they're high-tech. They run on razor-thin margins, hotter summers and spreading disease, where one bad season can wipe out the profit. I wanted to push against cold, data-entry tech and design for the problem underneath: a ranch's history, passed between generations."]]],
  ["Observation","Start at the chute.",[
-  ["p","Before drawing anything, I watched the people who'd use it. Kansas Beef's short films of working families became my field notes: the gates, the gloves, the truck, the dog, the way a rancher walks a pasture."],
+  ["p","Early on, around Halloween, I ran the idea by Leah, a coworker at the hospital. She's a health informatics pharmacist who grew up on her family's cattle operation, and she and her partner now raise cattle of their own. She brought up so many things I hadn't thought of."],
+  ["legend",[["Sale day is paperwork","Selling cattle means books and handwritten records, all gathered and carried to the sale. One button to export an animal's record would save hours."],["Where she's been matters","Buyers want to know if an animal was born on the place or came from Wyoming or overseas, what pastures she's been in and what she's eaten."],["A fifth grader to an 80-year-old","Plenty of ranchers have a flip phone, or a phone they rarely use. It has to be simple at the chute, with details on demand for someone like Leah."],["Health is the big one","Sickness, vaccines and boosters are constant work. Anything that helps there matters."]]],
+  ["p","Another coworker told me about the day one of their cows got out at her husband's vet clinic and ended up on the railroad tracks. That's where finding an animal fast stops being a feature and becomes a need."],
+  ["legend",[["Leah","Runs the records and herd health. Thinks in unbroken audit trails, the way a hospital tracks barcoded medications. Needs one-tap export of the whole story for sale day."],["Her dad","Runs the chute. Calls-only phone. If a 4-H kid can't pick it up and run it immediately, it doesn't belong at the chute. Squeezes a couple hundred calves at a time."],["The vet","The stress case. Needs to see fever trends before an animal drops its head, and to find one that's loose, fast."]]],
+  ["p","Then I watched the people I'd be designing for. Kansas Beef's short films of working families became my field notes: the gates, the gloves, the truck, the dog, the way a rancher walks a pasture."],
   ["pair",[["fl-rs-pann","Stills I collected from Kansas Beef's film on Pannbacker Farms"],["fl-rs-ty","Stills from Kansas Beef's film with Ty, Hadley and Hayden"]]],
-  ["p","Then I studied the tools ranchers already trust. Every applicator on the market is some version of pliers and a pin."],
+  ["p","Watching ranchers tag, I learned every operation numbers its tags its own way. One rancher used the birth year's last digit followed by the order the calf was born. So selling my own tags was out. FLINT had to work with whatever tags a ranch already uses. They shouldn't have to learn a new system."],
   ["fig","fl-rs-taggers","Applicators already on the market.","col"],
   ["mine","Allflex UTT3S. Simple and convenient. Little force, and the spare pin lives in the handle. Problems I see: too much hand force, and the animal jerking its head. What do I adapt? Storage for replacement parts built in. A more intuitive head. A safer hand position. Durable, but balanced."],
   ["pair",[["fl-rs-notes","My notes on the Allflex UTT3S"],["fl-rs-allflex","The Allflex applicator, up close"]]],
+  ["p","No matter what companies claimed, you still have to clamp down, and a calf can jerk its head. A one-finger trigger wears out a finger; that's why leaf blowers get tiring. So I looked at four-finger triggers, a D-shaped guard, and grips a gloved hand can wrap. And I kept thinking about the leaf blower I use to clear the tennis courts at work: everyone knows how a battery slides into a power tool."],
   ["pair",[["fl-rs-tools","Grips and triggers across power tools"],["fl-rs-grips","Grip studies"],["fl-rs-chip","The scale of an implanted ID chip"]]],
-  ["p","I also looked at how companies that ranchers already use talk to them, and at apps that pair a phone with a machine: John Deere, CAT, Milwaukee and Apple's Find My, plus Rivian, Tesla and Starlink."],
+  ["p","For the app I looked at how ranchers' tools already talk to them, and at apps that pair a phone to a machine: John Deere, CAT, Milwaukee, Apple's Find My, Rivian, Tesla and Starlink."],
   ["fig","fl-rs-apps","A quick competitive analysis of companion apps.","wide"],
-  ["fig","fl-rs-brands","Brands that already live in the barn.","col"],
-  ["todo","Add the key findings from your FLINT research document (I couldn't open the SharePoint link). Which companies and tagging processes you studied, and the one fact that shaped FLINT most."]]],
- ["Discovery","Name it after something that lasts.",[
-  ["p","By the Oct 29 review I had a one-page pitch and no name. The idea was already clear: tag the animal the way ranchers always have, and let that same squeeze start a record that goes where she goes."],
+  ["fig","fl-rs-brands","Brands that already live in the barn.","col"]]],
+ ["Discovery","One squeeze, one record.",[
+  ["p","At the Oct 29 review I pitched an all-in-one pasture tag and origin ledger: the easiest way to track origin, log vaccines and find lost cattle without paperwork, spreadsheets or tech headlines. Tap the tool to scan the vaccine. Squeeze once: the tag locks like normal while a capsule slips under the skin, and the tool chirps \"Tag 142, VAX OK.\" The app builds the paperwork while you work."],
   ["fig","fl-pitch","The one-page pitch, before it had a name.","wide"],
-  ["p","The Flint Hills are named for the flint, or chert, in their limestone. It forms in layers and lasts millions of years. So should the record."],
-  ["fig","fl-lgref","Researching flint: how it forms, fractures and has been used.","col"],
+  ["p","Then I remembered we were designing for the future. The capsule could do all of it: the tag, the vaccine, the boosters, health tracking, and finding her wherever she is. The tag wasn't the hard part. Keeping the story connected to it was."],
   ["fig","fl-names","One family of names. Apply is the tool. Tag starts the story. Core continues it. Series protects it. App lets you view it.","col"]]],
  ["The tool","Pliers you already know.",[
-  ["p","FLINT Apply had to work like the applicator already in the truck. Same tags, same squeeze. The difference is what happens in that squeeze."],
+  ["p","FLINT Apply had to work like the applicator already in the truck. Same tags, same squeeze. I sketched it, then took the sketches into AI."],
   ["pair",[["fl-pd-sk1","Sketching the frame"],["fl-pd-sk2","Grip, trigger and the cartridge"],["fl-pd-sk3","Jaw studies"]]],
   ["fig","fl-lg2","Breaking the tool into parts before rendering anything.","col"],
-  ["p","Then I rendered with AI, over and over. Scroll through the directions I tried."],
-  ["sc",[["fl-pd-cap","","I started with what goes under the tag: a capsule with the animal's ID and its boosters.","The capsule"],["fl-pd-tagarch","","FLINT Tag and FLINT Core, layer by layer.","The record"],["fl-pd-silver","","A bead-blasted steel direction, with a small READY screen.","Steel"],["fl-pd-apply2","","Concept sheets: a jaw lock, a rear cartridge port, an e-ink display.","Systems"],["fl-pd-green1","","A green and orange direction with a swappable cartridge.","Field color"],["fl-pd-blue","","Testing proportion and color on a workbench.","Proportion"],["fl-pd-cart","","My original cartridge ideas: a steel magazine that slides into the back of the tool, in three sizes, with a window that counts down the capsules left.","Cartridge"],["fl-f-tool","","The final FLINT Apply.","Final"]],{contain:true}],
-  ["pair",[["fl-f-renders","Final renders"],["fl-f-exploded","Exploded view"]]],
-  ["todo","Which AI tool made which render, and what you had to fix or redraw by hand."]]],
+  ["mine","This is where I struggled. Every time I tried to change one part, it would change the whole thing, or something else would change. I used Gemini, Google Flow, ChatGPT and Vizcom, just to see if prompting in one would get me more of what I wanted. I liked certain things I'd make, but it was hard to mesh them together."],
+  ["sc",[["fl-pd-cap","","I started with what goes under the tag: a capsule with the animal's ID and its boosters.","The capsule"],["fl-pd-tagarch","","FLINT Tag and FLINT Core, layer by layer.","The record"],["fl-pd-silver","","A steel direction with a small e-ink screen: capsules left, and a knob to switch between tag and capsule. Then I thought: a screen would be rude. They'd have to look around the tool to read it.","The screen"],["fl-pd-apply2","","So I tried haptics, a chirp and a status light. The status light won.","Feedback"],["fl-pd-green1","","Bright color, because ranchers need to find it in the grass. Every tagger and power tool is bright for a reason.","Visibility"],["fl-pd-blue","","The cartridge started at the rear. Why not slide it in underneath, like a battery?","The cartridge"],["fl-f-tool","","The final FLINT Apply: a four-finger trigger, a grip a glove can wrap, and a cartridge that loads like a battery.","Final"]],{contain:true}],
+  ["fig","fl-pd-cart","The cartridge: 25, 50 or 100 capsules, one for every animal you tag.","col"],
+  ["pair",[["fl-f-renders","Final renders"],["fl-f-exploded","Exploded view"]]]]],
+ ["The brand","Built to look like it lasts.",[
+  ["p","My working name was BioGuard. Then Faraday, but that sounded like a dairy. I wanted it to feel like the work should last. Then I landed on Kansas Beef's films of families out toward the Flint Hills. I'm from northeast Kansas, but the Flint Hills are one of a kind."],
+  ["p","The hills are named for the flint, or chert, in their limestone. It forms in layers and lasts millions of years. So should the record."],
+  ["fig","fl-lgref","Researching flint: how it forms in limestone, how it fractures, and cattle brands.","col"],
+  ["p","I looked at why marks like Carhartt, John Deere, Ford and Milwaukee stick. They aren't complicated. A kid could draw them in the dirt. I wanted a single line that holds the hills' layers, a flint nodule and the ear tag, and feels like heritage and like a tool you'd use for years."],
+  ["pair",[["fl-lg1","First sketches of the wordmark"],["fl-lg4","Hunting for the F"],["fl-lg5","The F, simplified"]]],
+  ["fig","fl-lgvec","From a sketch to the mark.","col"],
+  ["fig","fl-lganat","Anatomy of the mark: tiered like the Flint Hills, with an ear tag, a flint nodule, and a single line like a cattle brand.","wide"],
+  ["p","The color came from the stone too: flint slate, and an oxide orange."],
+  ["pair",[["fl-color","Working out color in my sketchbook"],["fl-pd-pal","Color pulled from the tool, the stone and the Kansas flag"]]],
+  ["sw",[["Anvil Charcoal","#1E2225","The main dark ground"],["Flint Slate","#4A5560","Labels and the tool's grip"],["Limestone Buff","#EDE8DF","The main light ground"],["Spark Ember","#E85D1A","The one thing to look at"]]],
+  ["fig","fl-oldmood","My first brand moodboard. Toward the end I realized it felt way too much like a family cattle brand, and not enough like a tool.","col"]]],
  ["The app","Quiet until it's needed.",[
-  ["p","The app had one rule: stay out of the way at the chute. Large readouts, simple alerts, nothing extra. Most days it should only answer three questions: is anyone missing, who needs care, and who's ready to sell."],
+  ["p","The app had one rule: stay out of the way at the chute. It works offline, and syncs when the tool goes back in the truck. Most days it answers three questions: is anyone missing, who needs care, and who's ready to sell."],
+  ["legend",[["At the chute","Leah's dad never has to open it. The tool chirps, and he moves to the next head."],["In the truck","Leah sees the herd at a glance, like 142 head, 100% vaccinated, and taps any animal for her birth, her mother and every vaccine she's had."],["Sale day","One tap exports a verified one-page record of origin and health for the buyer."],["When one is loose","A compass arrow points to her."]]],
   ["pair",[["fl-ap-sk2","The Today screen, sketched"],["fl-ap-sk1","Finding a missing animal"]]],
   ["fig","fl-ap-sk3","Every screen on paper first: Health, the animal card, details, Herd, Sell and Find.","col"],
   ["fig","fl-ap-early","Early notes: setting up at the chute, and the herd at a glance.","col"],
@@ -659,26 +676,18 @@ const CASES=[
   ["fig","fl-ap-pair","Pairing the tool to a phone, in a few steps.","wide"],
   ["pair",[["fl-ap-insp1","Vehicle apps I learned from"],["fl-ap-insp2","Simple tiles, big numbers"]]],
   ["pair",[["fl-ap-dk1","Moving to a dark interface"],["fl-ap-dk2","Refining the Today screen"]]],
-  ["fig","fl-ap-fin2","The final screens, with the real tool in them.","wide"],
-  ["todo","The decision you're proudest of in the app, and the one you'd change."]]],
- ["The brand","Built to look like it lasts.",[
-  ["p","With a tool and an app, the brand had to make them read as one product, and as something that belongs in the truck."],
-  ["fig","fl-oldmood","My first brand moodboard. I set it aside: it read as cattle-farm family branding, not a tool.","col"],
-  ["pair",[["fl-lg1","First sketches of the wordmark"],["fl-lg4","Hunting for the F"],["fl-lg5","The F, simplified"]]],
-  ["fig","fl-lgvec","From a sketch to the mark.","col"],
-  ["fig","fl-lganat","Anatomy of the mark: tiered like the Flint Hills, with an ear tag, a flint nodule, and a single line like a cattle brand.","wide"],
-  ["pair",[["fl-color","Working out color in my sketchbook"],["fl-pd-pal","Color pulled from the tool, the stone and the Kansas flag"]]],
-  ["sw",[["Anvil Charcoal","#1E2225","The main dark ground"],["Flint Slate","#4A5560","Labels and the tool's grip"],["Limestone Buff","#EDE8DF","The main light ground"],["Spark Ember","#E85D1A","The one thing to look at"]]]]],
+  ["fig","fl-ap-fin2","The final screens, with the real tool in them.","wide"]]],
  ["The launch","Lead with the work, not the product.",[
+  ["p","I wanted the copy to feel like Ford: how some brands stay with you for generations, because it should be something you'd never have to replace."],
   ["fig","fl-st-flows","The first website flows.","wide"],
   ["mine","I was really wanting a Ford type of feel, but I felt like I was leaning too much into it. It felt basic, and overall I hated it and wanted to do more."],
   ["pair",[["fl-st-ford","The version I didn't like"],["fl-st-d29","Getting closer"]]],
-  ["mine","Diving into this sort of feel is what got me where I am now. I was caught up trying to make it look like a power tool brand and Ford. I could keep what I liked from those, like the voice and copy, but mix in what I was truly wanting to do, which was photography."],
-  ["mine","After I found out what the term docustyle was, my whole mindset for the project shifted."],
+  ["mine","After I found out what the term docustyle was, my whole mindset for the project shifted. I could keep what I liked from those brands, like the voice and the copy, and mix in what I was truly wanting to do, which was photography."],
   ["fig","fl-st-d50","Planning the documentary-style site, frame by frame.","wide"],
   ["fig","fl-flow","My Google Flow library.","wide"],
   ["mine","All the Google Flow photos started as screenshots from Kansas Beef's YouTube film on Pannbacker Farms, a real family. I fed those to Google Flow as reference to make my photos. It made way better photos than when I was prompting on my own, but it was also hard: I'd prompt well and still get something I didn't like."],
-  ["todo","How do you feel now about using a real family's film as reference for AI images? This is the moral side the brief asked you to work through."],
+  ["p","I turned the photos into three-second clips, cut them into a 30-second film, and added an AI voiceover tuned to sound like the steady voice in a Ford commercial."],
+  ["vid","flint-site/img/film.mp4","Our story: the 30-second FLINT film."],
   ["mine","Since it needs to be interactive, I want things to flow. The videos shouldn't be harsh. For the cartridge, people should be able to put in how many cattle they have, and it tells them what to buy."],
   ["live","The FLINT Apply launch site","flint-site/index.html","Scroll the launch page without leaving this one."],
   ["pair",[["fl-ig-early","Early Instagram posts"],["fl-ig-grid","Iterating the grid"]]],
@@ -686,10 +695,13 @@ const CASES=[
   ["pair",[["fl-em-early","The first email drafts"],["fl-em-final","The final welcome email"]]],
   ["pair",[["fl-f-photos","Campaign photography"],["fl-f-truck","Built to ride in the truck"]]],
   ["pq","Every animal has a story. Hers starts with a squeeze."]]],
- ["Reflection","What I'd tell myself on Oct 22.",[
-  ["mine","I spent a lot of time on the product, which isn't great, and on other parts, and I almost forgot about the big parts: the stuff I'll get graded for."],
-  ["ph","A photo from the keynote on Dec 3.","","16/9"],
-  ["todo","What you learned about working with AI, what you'd do differently, and what VML or your class said at the end."]]]
+ ["Reflection","A product became a system.",[
+  ["p","FLINT began as an exploration of livestock identification and became a much larger question about continuity. Through an interview, a lot of observation and building the system, I realized the challenge wasn't the tag. It was preserving the story connected to it."],
+  ["p","What started as one physical product became a complete ecosystem: a tool, a record, a digital experience, a brand and a campaign, all from the same idea. Meaningful products rarely exist alone. They live inside systems, behaviors and stories."],
+  ["legend",[["A physical system","Designed a livestock stewardship tool and the capsule it carries."],["An identity","Built a brand rooted in continuity and preservation."],["One ecosystem","Connected product, brand, app and communication around a single record."],["The record as story","Explored how an animal's records can become part of its story, not separate from it."]]],
+  ["mine","I spent a lot of time on the research: the people, the feeling, the psychology, every little detail, especially the product. In the end it still isn't exactly what I think it should be, but at some point I had to turn it in. I go so deep into the user and the meaning that other things get put to the side. I kept coming back to Leah and her dad. That shifted the project entirely."],
+  ["p","Could I have done things differently? A thousand percent. But I really tried with the time I had. The most important lesson from FLINT: the value of a product often lies not in the object itself, but in the stories, systems and relationships it makes possible."],
+  ["ph","A photo from the keynote on Dec 3.","","16/9"]]]
  ]},
 {slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"umroads",
  blurb:"Fentanyl reaches small towns the same way everything else does: down the interstate. With two teammates, I followed it from where it's made to the off-ramp, and to who it takes, in a five-chapter story built from CDC, DEA, and HIDTA data.",
@@ -828,6 +840,7 @@ function block(b,c){
  if(t==="live")return `<div class="live rv"><p class="lab">${esc(b[1])}</p><div class="lv-frame${b[4]?" "+b[4]:""}">${b[2]?`<div class="lv-cover"><button class="btn" type="button" data-live="${esc(b[2])}">Explore it here</button><p>${esc(b[3]||"")}</p></div>`:`<div class="lv-cover ph"><b>Placeholder</b><span>${esc(b[3])}</span></div>`}</div>${b[2]?`<p class="lv-out"><a href="${esc(b[2])}" target="_blank" rel="noopener">Or open it full screen ↗</a></p>`:""}</div>`;
  if(t==="mine")return `<figure class="mine rv"><p class="lab">From my process notes</p><blockquote>${esc(b[1])}</blockquote></figure>`;
  if(t==="sw")return `<div class="sws rv">${b[1].map(x=>`<div><span style="background:${x[1]}"></span><b>${esc(x[0])}</b><i>${x[1]}</i><em>${esc(x[2])}</em></div>`).join("")}</div>`;
+ if(t==="vid")return `<figure class="fg wide rv"><video src="${esc(b[1])}" controls playsinline preload="metadata" style="width:100%;display:block;background:#000"></video><figcaption>${esc(b[2])}</figcaption></figure>`;
  if(t==="todo")return `<div class="todo rv"><b>To write</b>${esc(b[1])}</div>`;
  if(t==="cta")return c.link?`<p class="cta rv"><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></p>`:"";
  return "";
@@ -1004,5 +1017,3 @@ route();
 </script>
 </body>
 </html>
-
-</body></html>
