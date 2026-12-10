@@ -682,6 +682,7 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 .hero .in{max-width:680px}
 .hero h1{font-size:clamp(34px,4.4vw,66px)!important;margin:14px 0 18px!important}
 .hero .sub{font-size:clamp(16px,1.3vw,19px)!important;max-width:520px!important;margin:0 auto 32px!important;color:#CFCFCF}
+.obs-tag .op{font:400 12px/1.4 var(--sans);color:#9A9A9A;margin-top:-2px}
 </style>
 </head>
 <body>
@@ -937,7 +938,7 @@ const FULLTEXT={"on-connection": ["Currently, we are living in one of the loneli
    date: "YYYY-MM-DD" (leave "" if unknown). line: one sentence in Lauren's words.
    place: optional. context: optional (what she was reading, working on, thinking about). */
 const OBS=[
- {img:"wyfog",date:"",place:"Grand Teton National Park, Wyoming",line:"Got there while it was still dark. You wouldn't think the spot was much, but it was one of the most beautiful sunrises I've ever seen.",context:""},
+ {img:"wyfog",date:"2026-12-10",place:"Grand Teton National Park, Wyoming",line:"Got there while it was still dark. You wouldn't think the spot was much, but it was one of the most beautiful sunrises I've ever seen.",context:""},
  {img:"rrsunset",date:"",place:"On the way back from Atchison",line:"The sky on my drive back from Atchison on a Friday.",context:""},
  {img:"rrfrost",date:"",place:"A book page",line:"A reading of Frost's poem that stayed with me: you never get to learn where the other road went.",context:""},
  {img:"rrheron",date:"",place:"My mom's house",line:"A heron print at my mom's. Then, in a home architecture video about a Louisiana plantation, the same heron showed up in a mirror's reflection. I paused it a few times to be sure, and the next time I was at my mom's, I went on a full research deep dive.",context:""},
@@ -1016,7 +1017,7 @@ function vHome(){
   <h1>The work of understanding.</h1>
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
-  <a class="obs-tag" href="#/observations"><span class="lab">${esc(obsLabel(OBS[0],0))}</span><span class="ol">${esc(OBS[0].line)}</span><span class="oa">All observations \u2192</span></a></section>
+  <a class="obs-tag" href="#/observations"><span class="lab">${esc(obsLabel(OBS[0],0))}</span>${OBS[0].place?`<span class="op">${esc(OBS[0].place)}</span>`:""}<span class="ol">${esc(OBS[0].line)}</span><span class="oa">All observations \u2192</span></a></section>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
