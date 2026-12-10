@@ -290,7 +290,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 <main id="app"></main>
 <footer class="ft" id="contact">
   <div class="ft-g">
-    <div><p class="lab">Contact</p><p class="ft-h">Have a question worth investigating? I'd love to hear it.</p></div>
+    <div><p class="lab">Contact</p><p class="ft-h">Let's talk about what you're working on.</p></div>
     <dl class="ft-l">
       <div><dt class="lab">Email</dt><dd><a href="mailto:laurenwheeler224@gmail.com">laurenwheeler224@gmail.com</a></dd></div>
       <div><dt class="lab">Resume</dt><dd><a href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Download PDF</a></dd></div>
@@ -466,14 +466,13 @@ function vHome(){
   <p class="cred">Grand Teton National Park, Wyoming · Photograph by Lauren Wheeler</p><span class="cue"></span></section>
  <div class="band rv"><i aria-hidden="true"></i><p class="lab">Selected work</p></div>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
- <div class="coll-h rv"><h2>Case Studies</h2></div>
- <div class="panels">${panel(c[1],"")}${panel(c[2],"")}</div>
+ <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
  <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><p class="lab">${x.disc}</p><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Confidential for now":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
  ${writingList(true)}
  <section class="ab"><div class="ph rv phbox"><b>Placeholder</b><span>New portrait of Lauren</span></div>
-  <div class="tx rv"><p class="lab">About</p><p class="big">I'm Lauren Wheeler, a designer and researcher studying Interaction Design at the University of Kansas.</p>
-  <p class="s">I'm at my best when a project starts with a question I can't answer yet.</p><a class="btn" href="#/about">More about me</a></div></section>`;
+  <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
+  <p class="s">I study Interaction Design at the University of Kansas and work across research, product, and visual design.</p><a class="btn" href="#/about">More about me</a></div></section>`;
 }
 function writingList(onHome){
  return `<section class="wr"><p class="lab rv">Writing</p><h2 class="rv">Research papers</h2><div class="papers">${PAPERS.map((p,i)=>`<a class="paper rv" href="#/writing/${p.slug}"><span class="sheet"><span class="lab" style="color:#777">${p.type} · ${p.yr}</span><b>${esc(p.title)}</b><span class="by">Lauren Wheeler<br>University of Kansas</span>${p.imgs?`<span class="thumb" style="background-image:url(${I(p.imgs[0][0])})"></span>`:`<span class="lines"></span>`}</span><span class="d">${esc(p.d)}</span><span class="go">Read the paper →</span></a>`).join("")}</div></section>`;
