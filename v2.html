@@ -698,6 +698,12 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 .hero2 .obs-tag .oa{opacity:1;transform:none;text-decoration:none;color:#8A8A8A;margin-top:8px}
 .hero2 .obs-tag .oa:hover{color:#FFFFFF}
 @media (max-width:900px){.hero.hero2{grid-template-columns:1fr;padding-top:110px;gap:48px}}
+
+.wlist a{grid-template-columns:56px minmax(0,1fr) 170px!important;padding:44px 0!important}
+.wlist .t .hk{display:block;margin-top:14px;max-width:620px;font:var(--lead);color:#E6E6E6}
+.wlist .t .m{display:block;margin-top:14px;font:400 13px/1.5 var(--sans);color:var(--mu)}
+.wlist .t .d{display:none}
+@media (max-width:820px){.wlist a{grid-template-columns:36px minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -953,7 +959,7 @@ const FULLTEXT={"on-connection": ["Currently, we are living in one of the loneli
    date: "YYYY-MM-DD" (leave "" if unknown). line: one sentence in Lauren's words.
    place: optional. context: optional (what she was reading, working on, thinking about). */
 const OBS=[
- {img:"wyfog",date:"2026-12-10",place:"Grand Teton National Park, Wyoming",line:"Got there while it was still dark. You wouldn't think the spot was much, but it was one of the most beautiful sunrises I've ever seen.",context:""},
+ {img:"wyfog",date:"2026-12-10",place:"Grand Teton National Park, Wyoming",line:"A spot that didn't look like much in the dark became one of the most beautiful sunrises I've ever seen.",context:""},
  {img:"rrsunset",date:"",place:"On the way back from Atchison",line:"The sky on my drive back from Atchison on a Friday.",context:""},
  {img:"rrfrost",date:"",place:"A book page",line:"A reading of Frost's poem that stayed with me: you never get to learn where the other road went.",context:""},
  {img:"rrheron",date:"",place:"My mom's house",line:"A heron print at my mom's. Then, in a home architecture video about a Louisiana plantation, the same heron showed up in a mirror's reflection. I paused it a few times to be sure, and the next time I was at my mom's, I went on a full research deep dive.",context:""},
@@ -1043,8 +1049,9 @@ function vHome(){
   <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
   <p class="s">I study Interaction Design at the University of Kansas and work across research, product, and visual design.</p><a class="btn" href="#/about">More about me</a></div></section>`;
 }
+function paperMins(p){const t=(typeof FULLTEXT!=="undefined"&&p.fullKey&&FULLTEXT[p.fullKey])||[];const w=(Array.isArray(t)?t.join(" "):String(t)).split(/\s+/).length;return w>200?Math.max(1,Math.round(w/230)):0}
 function writingList(onHome){
- return `<section class="wr"><div class="wr-h rv"><h2>Writings</h2><p>Papers that started with a question and kept going. Each one can be read in full.</p></div><ol class="wlist">${PAPERS.map((p,i)=>`<li class="rv"><a href="#/writing/${p.slug}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(p.title)}</b><span class="d">${esc(p.d)}</span></span><span class="m">${esc(p.type)}<br>${esc(p.yr)}</span><span class="go">Read →</span>${p.imgs?`<span class="peek" style="background-image:url(${I(p.imgs[0][0])})"></span>`:""}</a></li>`).join("")}</ol></section>`;
+ return `<section class="wr"><div class="wr-h rv"><h2>Writings</h2><p>Papers that started with a question and kept going. Each one can be read in full.</p></div><ol class="wlist">${PAPERS.map((p,i)=>{const m=paperMins(p);return `<li class="rv"><a href="#/writing/${p.slug}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(p.title)}</b><span class="hk">${esc(p.q)}</span><span class="m">${esc(p.type)} \u00b7 ${esc(p.yr)}${m?` \u00b7 ${m} min read`:""}</span></span><span class="go">Read the paper \u2192</span>${p.imgs?`<span class="peek" style="background-image:url(${I(p.imgs[0][0])})"></span>`:""}</a></li>`}).join("")}</ol></section>`;
 }
 function block(b,c){
  const t=b[0];
