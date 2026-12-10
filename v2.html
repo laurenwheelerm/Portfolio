@@ -683,6 +683,21 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 .hero h1{font-size:clamp(34px,4.4vw,66px)!important;margin:14px 0 18px!important}
 .hero .sub{font-size:clamp(16px,1.3vw,19px)!important;max-width:520px!important;margin:0 auto 32px!important;color:#CFCFCF}
 .obs-tag .op{font:400 12px/1.4 var(--sans);color:#9A9A9A;margin-top:-2px}
+
+/* home hero: a framed observation on the wall, not a full-bleed photo */
+.hero.hero2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(40px,6vw,110px);min-height:100vh;padding:120px var(--pad) 70px;text-align:left;place-items:center stretch}
+.hero.hero2::after{display:none}
+.hero2 .in{max-width:520px!important;padding:0;margin:0}
+.hero2 .lab.nm{color:var(--mu)!important}
+.hero2 h1{margin:14px 0 18px!important}
+.hero2 .sub{margin:0 0 32px!important;max-width:460px!important}
+.obs-frame{margin:0;display:flex;flex-direction:column;gap:18px}
+.obs-frame img{display:block;width:100%;max-height:68vh;object-fit:cover;filter:grayscale(1);transition:filter 1s ease}
+.obs-frame a:hover img{filter:grayscale(0)}
+.hero2 .obs-tag{position:static;max-width:none;gap:6px}
+.hero2 .obs-tag .oa{opacity:1;transform:none;text-decoration:none;color:#8A8A8A;margin-top:8px}
+.hero2 .obs-tag .oa:hover{color:#FFFFFF}
+@media (max-width:900px){.hero.hero2{grid-template-columns:1fr;padding-top:110px;gap:48px}}
 </style>
 </head>
 <body>
@@ -1012,12 +1027,13 @@ function panel(c,cls){
 }
 function vHome(){
  const c=CASES;
- return `<section class="hero"><span class="bg" style="background-image:url(${I(OBS[0].img)})"></span>
+ return `<section class="hero hero2">
   <div class="in"><p class="lab nm">Lauren Wheeler</p>
   <h1>The work of understanding.</h1>
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
-  <a class="obs-tag" href="#/observations"><span class="lab">${esc(obsLabel(OBS[0],0))}</span>${OBS[0].place?`<span class="op">${esc(OBS[0].place)}</span>`:""}<span class="ol">${esc(OBS[0].line)}</span><span class="oa">All observations \u2192</span></a></section>
+  <figure class="obs-frame"><a href="#/observations" aria-label="All observations"><img src="${I(OBS[0].img)}" alt="${esc(OBS[0].line)}"></a>
+  <figcaption class="obs-tag"><span class="lab">${esc(obsLabel(OBS[0],0))}</span>${OBS[0].place?`<span class="op">${esc(OBS[0].place)}</span>`:""}<span class="ol">${esc(OBS[0].line)}</span><a class="oa" href="#/observations">All observations \u2192</a></figcaption></figure></section>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
@@ -1202,7 +1218,7 @@ function wire(){
  const hin=app.querySelector(".hero .in"),hbg=app.querySelector(".hero .bg"),eye=app.querySelector(".pn.full"),eim=eye&&eye.querySelector(".im"),band=app.querySelector(".band");
  const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const ease=t=>t*t*(3-2*t);
- const film=()=>{if(red||!hin)return;const h=Math.min(1,Math.max(0,scrollY/innerHeight));hin.style.opacity=Math.max(0,1-h*1.6).toFixed(3);hin.style.transform=`translate3d(0,${(-h*60).toFixed(1)}px,0)`;hbg.style.setProperty("--dim",ease(h).toFixed(3));
+ const film=()=>{if(red||!hin)return;const h=Math.min(1,Math.max(0,scrollY/innerHeight));hin.style.opacity=Math.max(0,1-h*1.6).toFixed(3);hin.style.transform=`translate3d(0,${(-h*60).toFixed(1)}px,0)`;if(hbg)hbg.style.setProperty("--dim",ease(h).toFixed(3));
   if(eye){const r=eye.getBoundingClientRect();const p=ease(Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9))));eim.style.transform=`scale(${(1.1-p*.1).toFixed(4)})`;eim.style.opacity=p.toFixed(3);eye.style.setProperty("--tx",Math.min(1,Math.max(0,(p-.45)/.4)).toFixed(3))}
   if(band){const bi=band.querySelector("i").getBoundingClientRect();const f=Math.min(1,Math.max(0,(innerHeight*.98-bi.top)/(bi.height+innerHeight*.25)));band.style.setProperty("--fill",ease(f).toFixed(3));band.style.setProperty("--lab",ease(Math.min(1,Math.max(0,(f-.6)/.4))).toFixed(3))}};
  let raf=0;const tickFilm=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;film()})};
