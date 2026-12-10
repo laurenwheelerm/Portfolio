@@ -663,6 +663,18 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 #gform .ga::after{top:0;bottom:auto!important}
 #gform textarea{padding:16px 4px 8px!important}
 #gform .ph{top:16px!important;transform:none!important}
+
+/* entrance: no drawn line, just a blinking caret that says you can type */
+#gform .ga::after{display:none!important}
+#gform .ph{display:none!important}
+#gform{margin-top:-14px!important}
+#gform textarea{padding:8px 4px!important;cursor:text}
+#gform .cur{position:absolute;left:50%;top:12px;width:1px;height:20px;background:#CFCFCF;opacity:0;pointer-events:none;animation:fade .6s 2.4s ease forwards}
+#gform .cur::after{content:""}
+#gate.ready #gform .cur,#gform .cur{animation:fade .6s 2.4s ease forwards,blink 1.1s 3s steps(1) infinite}
+#gform textarea:focus~.cur,#gform textarea:not(:placeholder-shown)~.cur{display:none}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#gform .cur{opacity:1;animation:none}}
 </style>
 </head>
 <body>
@@ -672,7 +684,7 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
    <input type="hidden" name="form-name" value="entrance">
    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
    <input type="hidden" name="question" id="gq" value="">
-   <label class="ga"><span class="sr">Your answer</span><textarea name="answer" id="gans" rows="1" maxlength="600" placeholder=" "></textarea><span class="ph" aria-hidden="true">Your answer (optional)</span></label>
+   <label class="ga"><span class="sr">Your answer</span><textarea name="answer" id="gans" rows="1" maxlength="600" placeholder=" "></textarea><span class="cur" aria-hidden="true"></span></label>
    <label class="gn"><span class="sr">Your name</span><input name="name" id="gname" maxlength="80" placeholder="Name, or leave blank"></label>
   </form>
   <span class="gbar" aria-hidden="true"><i id="gbar"></i></span>
