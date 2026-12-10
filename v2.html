@@ -240,6 +240,19 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--rule)}
 .facts dd{margin:0;font-size:15px;line-height:1.65;color:var(--ink2)}
 .facts dd b{font-weight:500;color:var(--ink)}
+/* about facts as a click-to-open list */
+.acc details{border-bottom:1px solid var(--rule)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:150px minmax(0,1fr) 20px;gap:20px;align-items:baseline;padding:20px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary em{font-size:15px;line-height:1.5;color:var(--mu);transition:color .3s}
+.acc summary::after{content:"+";font:300 22px/1 var(--sans);color:var(--ink2);text-align:right;transition:transform .35s}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc details[open] summary em{color:transparent}
+.acc summary:hover em,.acc summary:hover .lab{color:var(--ink)}
+.acc details p{position:relative;margin:-43px 0 0;padding:0 40px 22px 170px;font-size:15px;line-height:1.65;color:var(--ink2);animation:accIn .4s ease}
+.acc details p b{font-weight:500;color:var(--ink)}
+@keyframes accIn{from{opacity:0;transform:translateY(-4px)}}
+@media (max-width:900px){.acc summary{grid-template-columns:1fr 20px;gap:6px 12px}.acc summary em{grid-column:1;grid-row:2}.acc summary::after{grid-column:2;grid-row:1}.acc details p{padding:0 0 20px}}
 
 /* paper page */
 .pp{max-width:760px;margin:0 auto;padding:170px 24px 40px;text-align:center}
@@ -596,7 +609,7 @@ const CASES=[
 {slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"Photograph by Lauren Wheeler",
  blurb:"An ear tag holds a number. I designed what it could hold instead: a tool, a record and an app that follow an animal for life, launched like a real product, from the hardware to the inbox.",
  brief:{h:"What was asked.",ask:"Conceptualize, design and launch a smart product anchored in emerging tech, as a complete ecosystem: the physical object, its companion app, and a marketing engine across web, social and email. Learn to use AI in the workflow, and navigate what's hard about it, both in process and morally.",
-  rows:[["Course","?Course name and number"],["Timeline","Oct 22 to Dec 8, 2026: seven weeks"],["Asked to make","A brand foundation, 3 to 5 AI product renderings, companion app screens, a scroll-driven launch page, an Instagram story kit, a welcome email, a 7-minute keynote and a case study"],["Constraints","Use AI tools for the product renderings, and say early in the case study how AI was used"],["What I made","FLINT Apply (the tool), FLINT Series (the record that stays with the animal), the FLINT App and the full launch"]],
+  rows:[["Course","IXD 402, Interaction Design 2, University of Kansas"],["Timeline","Oct 22 to Dec 8, 2026: seven weeks"],["Asked to make","A brand foundation, 3 to 5 AI product renderings, companion app screens, a scroll-driven launch page, an Instagram story kit, a welcome email, a 7-minute keynote and a case study"],["Constraints","Use AI tools for the product renderings, and say early in the case study how AI was used"],["What I made","FLINT Apply (the tool), FLINT Series (the record that stays with the animal), the FLINT App and the full launch"]],
   first:"Your first reaction to the brief. What did you want to make, and what were you worried about?"},
  tl:[["Kickoff: ideas and moodboards","Oct 22"],["Crit: choosing one","Oct 27"],["One-page pitch","Oct 29"],["Site and app begin","Nov 3"],["Prototyping","Nov 5"],["Near complete","Nov 19"],["VML visit","Dec 1"],["Keynote","Dec 3"]],
  q:"What if the squeeze kept the record?",
@@ -628,21 +641,13 @@ const CASES=[
   ["fig","fl-pitch","The one-page pitch, before it had a name.","wide"],
   ["p","The Flint Hills are named for the flint, or chert, in their limestone. It forms in layers and lasts millions of years. So should the record."],
   ["fig","fl-lgref","Researching flint: how it forms, fractures and has been used.","col"],
-  ["pair",[["fl-lg1","First sketches of the wordmark"],["fl-lg4","Hunting for the F"],["fl-lg5","The F, simplified"]]],
-  ["fig","fl-lgvec","From a sketch to the mark.","col"],
-  ["fig","fl-lganat","Anatomy of the mark: tiered like the Flint Hills, with an ear tag, a flint nodule, and a single line like a cattle brand.","wide"],
-  ["fig","fl-names","One family of names. Apply is the tool. Tag starts the story. Core continues it. Series protects it. App lets you view it.","col"],
-  ["sw",[["Anvil Charcoal","#1E2225","The main dark ground"],["Flint Slate","#4A5560","Labels and the tool's grip"],["Limestone Buff","#EDE8DF","The main light ground"],["Spark Ember","#E85D1A","The one thing to look at"]]],
-  ["pair",[["fl-color","Working out color in my sketchbook"],["fl-pd-pal","Color pulled from the tool, the stone and the Kansas flag"]]],
-  ["fig","fl-oldmood","My first brand moodboard. I set it aside: it read as cattle-farm family branding, not a tool.","col"],
-  ["mine","After I found out what the term docustyle was, my whole mindset for the project shifted."]]],
+  ["fig","fl-names","One family of names. Apply is the tool. Tag starts the story. Core continues it. Series protects it. App lets you view it.","col"]]],
  ["The tool","Pliers you already know.",[
   ["p","FLINT Apply had to work like the applicator already in the truck. Same tags, same squeeze. The difference is what happens in that squeeze."],
   ["pair",[["fl-pd-sk1","Sketching the frame"],["fl-pd-sk2","Grip, trigger and the cartridge"],["fl-pd-sk3","Jaw studies"]]],
   ["fig","fl-lg2","Breaking the tool into parts before rendering anything.","col"],
   ["p","Then I rendered with AI, over and over. Scroll through the directions I tried."],
-  ["sc",[["fl-pd-cap","","I started with what goes under the tag: a capsule with the animal's ID and its boosters.","The capsule"],["fl-pd-tagarch","","FLINT Tag and FLINT Core, layer by layer.","The record"],["fl-pd-silver","","A bead-blasted steel direction, with a small READY screen.","Steel"],["fl-pd-apply2","","Concept sheets: a jaw lock, a rear cartridge port, an e-ink display.","Systems"],["fl-pd-green1","","A green and orange direction with a swappable cartridge.","Field color"],["fl-pd-blue","","Testing proportion and color on a workbench.","Proportion"],["fl-f-tool","","The final FLINT Apply.","Final"]],{contain:true}],
-  ["fig","fl-pd-cart","The cartridge: 25, 50 or 100 capsules, one for every animal you tag.","col"],
+  ["sc",[["fl-pd-cap","","I started with what goes under the tag: a capsule with the animal's ID and its boosters.","The capsule"],["fl-pd-tagarch","","FLINT Tag and FLINT Core, layer by layer.","The record"],["fl-pd-silver","","A bead-blasted steel direction, with a small READY screen.","Steel"],["fl-pd-apply2","","Concept sheets: a jaw lock, a rear cartridge port, an e-ink display.","Systems"],["fl-pd-green1","","A green and orange direction with a swappable cartridge.","Field color"],["fl-pd-blue","","Testing proportion and color on a workbench.","Proportion"],["fl-pd-cart","","My original cartridge ideas: a steel magazine that slides into the back of the tool, in three sizes, with a window that counts down the capsules left.","Cartridge"],["fl-f-tool","","The final FLINT Apply.","Final"]],{contain:true}],
   ["pair",[["fl-f-renders","Final renders"],["fl-f-exploded","Exploded view"]]],
   ["todo","Which AI tool made which render, and what you had to fix or redraw by hand."]]],
  ["The app","Quiet until it's needed.",[
@@ -656,11 +661,20 @@ const CASES=[
   ["pair",[["fl-ap-dk1","Moving to a dark interface"],["fl-ap-dk2","Refining the Today screen"]]],
   ["fig","fl-ap-fin2","The final screens, with the real tool in them.","wide"],
   ["todo","The decision you're proudest of in the app, and the one you'd change."]]],
+ ["The brand","Built to look like it lasts.",[
+  ["p","With a tool and an app, the brand had to make them read as one product, and as something that belongs in the truck."],
+  ["fig","fl-oldmood","My first brand moodboard. I set it aside: it read as cattle-farm family branding, not a tool.","col"],
+  ["pair",[["fl-lg1","First sketches of the wordmark"],["fl-lg4","Hunting for the F"],["fl-lg5","The F, simplified"]]],
+  ["fig","fl-lgvec","From a sketch to the mark.","col"],
+  ["fig","fl-lganat","Anatomy of the mark: tiered like the Flint Hills, with an ear tag, a flint nodule, and a single line like a cattle brand.","wide"],
+  ["pair",[["fl-color","Working out color in my sketchbook"],["fl-pd-pal","Color pulled from the tool, the stone and the Kansas flag"]]],
+  ["sw",[["Anvil Charcoal","#1E2225","The main dark ground"],["Flint Slate","#4A5560","Labels and the tool's grip"],["Limestone Buff","#EDE8DF","The main light ground"],["Spark Ember","#E85D1A","The one thing to look at"]]]]],
  ["The launch","Lead with the work, not the product.",[
   ["fig","fl-st-flows","The first website flows.","wide"],
   ["mine","I was really wanting a Ford type of feel, but I felt like I was leaning too much into it. It felt basic, and overall I hated it and wanted to do more."],
   ["pair",[["fl-st-ford","The version I didn't like"],["fl-st-d29","Getting closer"]]],
   ["mine","Diving into this sort of feel is what got me where I am now. I was caught up trying to make it look like a power tool brand and Ford. I could keep what I liked from those, like the voice and copy, but mix in what I was truly wanting to do, which was photography."],
+  ["mine","After I found out what the term docustyle was, my whole mindset for the project shifted."],
   ["fig","fl-st-d50","Planning the documentary-style site, frame by frame.","wide"],
   ["fig","fl-flow","My Google Flow library.","wide"],
   ["mine","All the Google Flow photos started as screenshots from Kansas Beef's YouTube film on Pannbacker Farms, a real family. I fed those to Google Flow as reference to make my photos. It made way better photos than when I was prompting on my own, but it was also hard: I'd prompt well and still get something I didn't like."],
@@ -887,13 +901,13 @@ function vAbout(){
  <div class="rv"><p class="lab">About</p><h1>Lauren Wheeler</h1>
  <p class="lead">I study Interaction Design at the University of Kansas, and I go wherever a good question leads: research, interaction design, service design, data visualization, brand, and print.</p>
  <p class="b">My process starts with people: what they feel, what they need, and what no one has asked them yet. From there I go deep, through reading, history, data, and conversations, then map what I find, make, and test.</p>
- <dl class="facts">
-  <div><dt class="lab">Education</dt><dd><b>BFA in Design, Interaction Design</b><br>University of Kansas · Expected May 2028</dd></div>
-  <div><dt class="lab">Experience</dt><dd><b>Inpatient Pharmacy Technician</b>, Amberwell Health · 2024 to present<br><b>Front Desk Associate</b>, Jayhawk Tennis Center · 2026 to present</dd></div>
-  <div><dt class="lab">Certification</dt><dd>Certified Pharmacy Technician (CPhT, ExCPT)<br>Licensed Pharmacy Technician, State of Kansas</dd></div>
-  <div><dt class="lab">Practice</dt><dd>Design research · Interaction design · Service design · Data visualization · Brand</dd></div>
-  <div><dt class="lab">Tools</dt><dd>Figma · Adobe Illustrator · Adobe InDesign</dd></div>
- </dl>
+ <div class="facts acc">
+  <details><summary><span class="lab">Education</span><em>University of Kansas</em></summary><p><b>BFA in Design, Interaction Design</b><br>University of Kansas · Expected May 2028</p></details>
+  <details><summary><span class="lab">Experience</span><em>Amberwell Health · Jayhawk Tennis Center</em></summary><p><b>Inpatient Pharmacy Technician</b>, Amberwell Health · 2024 to present<br><b>Front Desk Associate</b>, Jayhawk Tennis Center · 2026 to present</p></details>
+  <details><summary><span class="lab">Certification</span><em>Certified Pharmacy Technician</em></summary><p>Certified Pharmacy Technician (CPhT, ExCPT)<br>Licensed Pharmacy Technician, State of Kansas</p></details>
+  <details><summary><span class="lab">Practice</span><em>Research · Interaction · Service · Data · Brand</em></summary><p>Design research · Interaction design · Service design · Data visualization · Brand</p></details>
+  <details><summary><span class="lab">Tools</span><em>Figma · Illustrator · InDesign</em></summary><p>Figma · Adobe Illustrator · Adobe InDesign</p></details>
+ </div>
  <p style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="mailto:laurenwheeler224@gmail.com">Email me</a></p></div></section>`;
 }
 
@@ -990,3 +1004,5 @@ route();
 </script>
 </body>
 </html>
+
+</body></html>
