@@ -71,6 +71,13 @@ a{color:inherit}
 .pn{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;min-height:92vh;padding:60px 28px 64px;overflow:hidden;text-decoration:none;color:#FFFFFF;background:var(--bg2)}
 .pn.full{grid-column:1/-1;min-height:100vh;justify-content:center;padding-bottom:60px}
 .pn.full .im::after{background:rgba(0,0,0,.38)}
+.pn.full .im{top:-18%}
+#collection{padding:0 var(--pad)!important}
+.pn.full{min-height:88vh}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
+.hero .cred,.hero .cue,.hero .in{z-index:2}
+.band{display:flex;flex-direction:column;align-items:center;gap:22px;padding:120px 24px 80px;text-align:center}
+.band i{display:block;width:1px;height:70px;background:linear-gradient(#000,#555)}
 .pn.sm{min-height:62vh}
 .pn .im{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .pn .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72))}
@@ -394,7 +401,7 @@ function panel(c,cls){
  const bg=c.hero||c.panel;
  const style=c.panel==="umbreath"?`background-image:url(${I("umbreath")});background-size:auto 210%;background-position:50% 36%`:bg?`background-image:url(${I(bg)})`:"";
  return `<a class="pn ${cls}${bg?"":" typ"} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
- <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"Follow the investigation":"Enter the investigation"}</span>`}</span></a>`;
+ <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
 function vHome(){
  const c=CASES;
@@ -404,6 +411,7 @@ function vHome(){
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
   <p class="cred">Grand Teton National Park, Wyoming · Photograph by Lauren Wheeler</p><span class="cue"></span></section>
+ <div class="band rv"><i aria-hidden="true"></i><p class="lab">Selected work</p></div>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="coll-h rv"><h2>Case Studies</h2></div>
  <div class="panels">${panel(c[1],"")}${panel(c[2],"")}</div>
