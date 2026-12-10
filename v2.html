@@ -115,6 +115,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .pn .tx{position:relative;max-width:620px}
 .pn h3{font:500 clamp(26px,2.9vw,44px)/1.1 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 16px}
 .pn p.q{font:400 clamp(18px,1.5vw,21px)/1.5 var(--serif);color:#D9D9D9;margin:0 auto 28px;max-width:460px}
+.pn.full p.q{max-width:600px;text-wrap:balance}
 .pn .lab{color:#C4C4C4}
 .pn:hover .btn{background:var(--ink);color:#000;border-color:var(--ink)}
 .pn .lock{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);border:1px solid var(--rule);padding:15px 24px;display:inline-block}
@@ -309,7 +310,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 </footer>
 <div id="lb" hidden><img alt=""><p></p></div>
 <script>
-const DIMS={"wyfog": [1699, 1134], "ulb-hero": [2400, 1350], "ulb-r1": [2000, 900], "ulb-c": [2000, 900], "ulb-trace": [2000, 640], "ulb-key": [1500, 1100], "ulb-d": [2000, 900], "ulb-scale": [2000, 800], "ulb-iris": [1600, 1600], "ulb-wall2": [788, 1400], "ulb-wall": [788, 1400], "ulb-placard": [935, 1210], "ulb-guide": [1440, 900], "ulb-time": [1440, 900], "ulb-explore": [1440, 900], "umbreath": [1700, 861], "umnotes": [984, 757], "umhidta": [441, 504], "umboard": [1070, 1120], "umch2": [1681, 993], "umchina": [1700, 862], "umborder": [1700, 817], "umroads": [1413, 878], "umtown": [1569, 1152], "umminutes": [990, 794], "umstats": [1700, 865], "umdots": [1700, 771], "umyours": [1700, 1111], "umwall": [1128, 1259], "umstory": [1292, 948], "mecar2": [1560, 1135], "guernica": [1400, 1005], "owl": [900, 1230]};
+const DIMS={"wyfog": [1699, 1134], "ulb-hero": [2400, 1350], "ulb-r1": [2000, 900], "ulb-c": [2000, 900], "ulb-trace": [2000, 640], "ulb-key": [1500, 1100], "ulb-d": [2000, 900], "ulb-scale": [2000, 800], "ulb-iris": [1600, 1600], "ulb-wall2": [788, 1400], "ulb-wall": [788, 1400], "ulb-placard": [935, 1210], "ulb-guide": [1440, 900], "ulb-time": [1440, 900], "ulb-explore": [1440, 900], "umbreath": [1700, 861], "umnotes": [984, 757], "umhidta": [441, 504], "umboard": [1070, 1120], "umch2": [1681, 993], "umchina": [1700, 862], "umborder": [1700, 817], "umroads": [1413, 878], "umtown": [1569, 1152], "umminutes": [990, 794], "umstats": [1700, 865], "umdots": [1700, 771], "umyours": [1700, 1111], "umwall": [1128, 1259], "umstory": [1292, 948], "mecar2": [1560, 1135], "guernica": [1400, 1005], "owl": [900, 1230], "flint-herd": [1338, 738]};
 /* Entrance phrases. Lauren will send these; one shows per day, in order. */
 const PHRASES=[["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
 const OLD_PHRASES=[["Placeholder: today\u2019s quote goes here. Lauren will add a new one for each day.","Author name"]];
@@ -358,7 +359,7 @@ const CASES=[
   ["todo","What you learned, what viewers said when they found the eye, and what you would do next with this piece."],
   ["cta"]]]
  ]},
-{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",
+{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd",
  q:"What if an animal's identification carried its whole story, not just a number?",
  meta:[["Form","Livestock stewardship platform"],["Status","In progress"],["Team","Solo"],["Focus","Product and service design"]],
  ch:[
@@ -459,7 +460,7 @@ const PAPERS=[
 /* ---------- views ---------- */
 function panel(c,cls){
  const bg=c.hero||c.panel;
- const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})`:"";
+ const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})${bg==="flint-herd"?";background-position:12% 50%":""}`:"";
  return `<a class="pn ${cls}${bg?"":" typ"}${c.panel==="umroads"?" inv":""} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
  <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }

@@ -115,6 +115,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .pn .tx{position:relative;max-width:620px}
 .pn h3{font:500 clamp(26px,2.9vw,44px)/1.1 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:14px 0 16px}
 .pn p.q{font:400 clamp(18px,1.5vw,21px)/1.5 var(--serif);color:#D9D9D9;margin:0 auto 28px;max-width:460px}
+.pn.full p.q{max-width:600px;text-wrap:balance}
 .pn .lab{color:#C4C4C4}
 .pn:hover .btn{background:var(--ink);color:#000;border-color:var(--ink)}
 .pn .lock{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);border:1px solid var(--rule);padding:15px 24px;display:inline-block}
@@ -358,7 +359,7 @@ const CASES=[
   ["todo","What you learned, what viewers said when they found the eye, and what you would do next with this piece."],
   ["cta"]]]
  ]},
-{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",
+{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd",
  q:"What if an animal's identification carried its whole story, not just a number?",
  meta:[["Form","Livestock stewardship platform"],["Status","In progress"],["Team","Solo"],["Focus","Product and service design"]],
  ch:[
@@ -459,7 +460,7 @@ const PAPERS=[
 /* ---------- views ---------- */
 function panel(c,cls){
  const bg=c.hero||c.panel;
- const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})`:"";
+ const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})${bg==="flint-herd"?";background-position:12% 50%":""}`:"";
  return `<a class="pn ${cls}${bg?"":" typ"}${c.panel==="umroads"?" inv":""} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
  <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
