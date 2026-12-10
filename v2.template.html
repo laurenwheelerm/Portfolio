@@ -417,6 +417,20 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .sheet-full mark.on{background:#C9C9C2}
 .hl-btn{position:absolute;z-index:5;background:#000;color:#FFFFFF;border:0;padding:10px 14px;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:translate(-50%,-120%)}
 @media (max-width:1100px){.rd{grid-template-columns:1fr}.rd .sheet-full,.rd .mg{transform:none!important;opacity:1}.mg-notes{position:static}.mn{position:static;margin-bottom:12px}.mg .lab,.mg-hint{position:static}.mg{order:-1}}
+
+/* the real thing, inside the exhibit */
+.live{max-width:1240px;margin:110px auto;padding:0 var(--pad);text-align:center}
+.live>.lab{margin-bottom:18px}
+.lv-frame{position:relative;aspect-ratio:16/10;background:#0B0B0B;border:1px solid #2A2A2A;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.lv-frame.phone{aspect-ratio:9/19;max-width:380px;margin:0 auto;border-radius:36px}
+.lv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.lv-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+.lv-cover p{margin:0;max-width:420px;font:400 14px/1.55 var(--sans);color:#8A8A8A}
+.lv-cover.ph{border:1px dashed #3A3A3A;margin:14px;color:#8A8A8A;font-size:14px}
+.lv-cover.ph b{font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6A6A6A}
+.lv-out{margin:14px 0 0;font:400 13px/1 var(--sans)}.lv-out a{color:#8A8A8A}
+.t-flint .lv-frame{background:#E8E8E5;border-color:#CFCFCA;box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.t-flint .lv-cover.ph{border-color:#BDBDB8}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#gate p.line,#gate .btn{opacity:1}.pn.full .im{opacity:1}}
 </style>
 </head>
@@ -491,6 +505,7 @@ const CASES=[
   ["p","Humans filled most of the iris, when we are a tiny fraction of time. I answered the critique with more than thirty scale studies: slivers, keyholes, dust, zooms, and specimens. In the slivers, the page is all of time, and the eye rises only as far as its era."],
   ["fig","ulb-scale","Scale studies, from the full eye to the sliver.","wide"],
   ["reveal"],
+  ["live","The website, live","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA","Explore the interactive eye that goes with the print."],
   ["p","I chose the sliver and took every word off the poster, so it is only an iris. Everything the words said lives in the whole eye on the website, where every mark is explained."],
   ["ph2",["A test print or proof pinned on the studio wall.","Installing the print and placard."]],
   ["pair",[["ulb-wall2","The print, 35 × 48 inches, as it hangs."],["ulb-placard","The museum-style placard, with a QR code to the website."]]],
@@ -527,7 +542,8 @@ const CASES=[
   ["p","FLINT is a livestock stewardship platform that transforms animal identification into a lifelong record, helping producers preserve ownership, health, and sale history without changing the tools they already trust."],
   ["sc",[[null,"One animal's record, start to finish.","It starts with the identification producers already use.","Identification"],[null,"Ownership history screen or diagram.","Ownership: who raised the animal, and every hand it passed through.","Ownership"],[null,"Health record screen or diagram.","Health: treatments and records that stay with the animal.","Health"],[null,"Sale history screen or diagram.","Sale: where and when it changed hands.","Sale"]]],
   ["ph","Launch-style hero image of FLINT.","","16/9"],
-  ["ph2",["System diagram: how the record follows the animal.","Interface screens or prototype."]],
+  ["ph2",["System diagram: how the record follows the animal.","Interface screens."]],
+  ["live","The prototype","","Add: your Figma prototype link. Send it and it will play right here.","phone"],
   ["todo","Walk through your design decisions and the reason behind each one."]]],
  ["Reflection","Still underway.",[
   ["note","This investigation is in progress. The research, the prototypes, and what I learn along the way will be added here as the work develops."],
@@ -565,6 +581,7 @@ const CASES=[
  ["Reflection","Told with care.",[
   ["todo","Your role on the team: what you personally researched, designed, and built."],
   ["ph","Feedback from critique or from readers.","col","4/3"],
+  ["live","The Unmarked Mile, live","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr","Scroll the full five-chapter story without leaving this page."],
   ["pq","This one is close to my heart. Behind every number is a person, a family, a hometown. I wanted the story told with that kind of care."],
   ["cta"]]]
  ]},
@@ -591,6 +608,7 @@ const CASES=[
  ["Response","Taking it further.",[
   ["p","I'm expanding it into an exhibit about how people are led to misinterpret what they see, and what it takes to tell the truth with data."],
   ["ph","Exhibit sketches and floor plan.","","16/9"],
+  ["live","The two charts, interactive","","Add: a link to the live misleading and honest versions, or the files, and they'll play right here."],
   ["note","This investigation is in progress. Check back as the exhibit takes shape."]]]
  ]}
 ];
@@ -631,7 +649,7 @@ function panel(c,cls){
  const bg=c.hero||c.panel;
  const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})${bg==="flint-herd"?";background-position:12% 50%":""}`:"";
  return `<a class="pn ${cls}${bg?"":" typ"}${c.panel==="umroads"?" inv":""} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
- <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
+ <span class="tx"><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
 function vHome(){
  const c=CASES;
@@ -644,14 +662,14 @@ function vHome(){
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
- <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><p class="lab">${x.disc}</p><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Confidential for now":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
+ <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Confidential for now":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
  ${writingList(true)}
  <section class="ab"><div class="ph rv phbox"><b>Placeholder</b><span>New portrait of Lauren</span></div>
   <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
   <p class="s">I study Interaction Design at the University of Kansas and work across research, product, and visual design.</p><a class="btn" href="#/about">More about me</a></div></section>`;
 }
 function writingList(onHome){
- return `<section class="wr"><p class="lab rv">Writing</p><h2 class="rv">Research papers</h2><div class="papers">${PAPERS.map((p,i)=>`<a class="paper rv" href="#/writing/${p.slug}"><span class="sheet"><span class="lab" style="color:#777">${p.type} · ${p.yr}</span><b>${esc(p.title)}</b><span class="by">Lauren Wheeler<br>University of Kansas</span>${p.imgs?`<span class="thumb" style="background-image:url(${I(p.imgs[0][0])})"></span>`:`<span class="lines"></span>`}</span><span class="d">${esc(p.d)}</span><span class="go">Read the paper →</span></a>`).join("")}</div></section>`;
+ return `<section class="wr"><p class="lab rv">Writing</p><h2 class="rv">Research papers</h2><div class="papers">${PAPERS.map((p,i)=>`<a class="paper rv" href="#/writing/${p.slug}"><span class="sheet"><b>${esc(p.title)}</b><span class="by">Lauren Wheeler<br>University of Kansas</span>${p.imgs?`<span class="thumb" style="background-image:url(${I(p.imgs[0][0])})"></span>`:`<span class="lines"></span>`}</span><span class="d">${esc(p.d)}</span><span class="go">Read the paper →</span></a>`).join("")}</div></section>`;
 }
 function block(b,c){
  const t=b[0];
@@ -664,6 +682,7 @@ function block(b,c){
  if(t==="ph")return `<div class="phd ${b[2]==="col"?"col-w":""} rv"><div class="box" style="aspect-ratio:${b[3]||"16/9"}"><b>Placeholder</b><span>${esc(b[1])}</span></div></div>`;
  if(t==="ph2")return `<div class="phd pair rv">${b[1].map(x=>`<div class="box" style="aspect-ratio:4/3"><b>Placeholder</b><span>${esc(x)}</span></div>`).join("")}</div>`;
  if(t==="sc")return scrolly(b);
+ if(t==="live")return `<div class="live rv"><p class="lab">${esc(b[1])}</p><div class="lv-frame${b[4]?" "+b[4]:""}">${b[2]?`<div class="lv-cover"><button class="btn" type="button" data-live="${esc(b[2])}">Explore it here</button><p>${esc(b[3]||"")}</p></div>`:`<div class="lv-cover ph"><b>Placeholder</b><span>${esc(b[3])}</span></div>`}</div>${b[2]?`<p class="lv-out"><a href="${esc(b[2])}" target="_blank" rel="noopener">Or open it full screen ↗</a></p>`:""}</div>`;
  if(t==="todo")return `<div class="todo rv"><b>To write</b>${esc(b[1])}</div>`;
  if(t==="cta")return c.link?`<p class="cta rv"><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></p>`:"";
  return "";
@@ -694,8 +713,8 @@ function briefSec(c,n){
 }
 function vCase(slug){
  const i=CASES.findIndex(c=>c.slug===slug);if(i<0)return vHome();const c=CASES[i],nx=CASES[(i+1)%CASES.length];
- const hero=c.hero?`<header class="cs-hero${c.inv?" inv":""}"><span class="bg" style="background-image:url(${I(c.hero)})${c.heroPos?`;background-position:${c.heroPos}`:""}"></span><div class="in"><p class="lab" style="color:#CFCFCF">Gallery ${c.n} · ${c.disc}</p><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div>${c.cred?`<p class="cred">${esc(c.cred)}</p>`:""}</header>`
-  :`<header class="cs-hero typ"><div class="in"><p class="lab">Gallery ${c.n} · ${c.disc}</p><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div>${c.heroPh?`<p class="ph-note add">Add: ${esc(c.heroPh)}</p>`:""}</header>`;
+ const hero=c.hero?`<header class="cs-hero${c.inv?" inv":""}"><span class="bg" style="background-image:url(${I(c.hero)})${c.heroPos?`;background-position:${c.heroPos}`:""}"></span><div class="in"><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div>${c.cred?`<p class="cred">${esc(c.cred)}</p>`:""}</header>`
+  :`<header class="cs-hero typ"><div class="in"><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div>${c.heroPh?`<p class="ph-note add">Add: ${esc(c.heroPh)}</p>`:""}</header>`;
  const meta=`<div class="wl-wrap"><div class="wl rv"><b>${esc(c.title)}</b><i>${esc(c.yr||(c.meta.find(m=>m[0]==="Year")||[0,""])[1]||"In progress")}</i>${c.meta.filter(m=>m[0]!=="Year").map(m=>`<p><span>${m[0]}</span>${esc(m[1])}</p>`).join("")}<p class="by">Lauren Wheeler</p></div></div>`;
  const off=c.brief?1:0,n=c.ch.length+off;
  const names=(c.brief?["Brief"]:[]).concat(c.ch.map(h=>h[0]));
@@ -711,7 +730,7 @@ function vPaper(slug){
  const names=["The question","The research trail","Method","Read the paper"];
  const nav=`<nav class="chn" aria-label="Chapters"><div class="l">${names.map((h,k)=>`<a href="#ch-${k}" data-ch="${k}"><span>0${k+1}</span>${h}</a>`).join("")}</div><div class="bar" id="bar"></div></nav>`;
  const text=full?full.map((t,k)=>t[0]==="#"?`<h3>${esc(t.slice(1))}</h3>`:t[0]==="@"?`<p class="cite" data-i="${k}">${esc(t.slice(1))}</p>`:`<p data-i="${k}"${k?"":` class="dc"`}>${esc(t)}</p>`).join(""):"";
- return `<header class="pp2"><div><p class="lab">${p.type} · ${esc(p.course||p.yr)}</p><h1>${esc(p.title)}</h1><p class="q">${esc(p.d)}</p></div></header>
+ return `<header class="pp2"><div><h1>${esc(p.title)}</h1><p class="q">${esc(p.d)}</p></div></header>
  <div class="meta"><div><p class="lab">Form</p><p>${p.type}</p></div><div><p class="lab">Course</p><p>${esc((p.course||"").split(" · ")[0])}</p></div><div><p class="lab">Date</p><p>${esc((p.course||"").split(" · ")[1]||p.yr)}</p></div><div><p class="lab">Author</p><p>Lauren Wheeler</p></div></div>
  ${nav}
  <section class="ch" id="ch-0"><div class="ch-h rv"><p class="lab">The question</p><h2>${esc(p.rq)}</h2></div>
@@ -799,6 +818,7 @@ function wire(){
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  app.querySelectorAll(".rv").forEach(e=>io.observe(e));
  app.querySelectorAll(".rd").forEach(desk);
+ app.querySelectorAll("[data-live]").forEach(b=>b.addEventListener("click",()=>{const f=document.createElement("iframe");f.src=b.dataset.live;f.title="Live project";f.allow="fullscreen";f.loading="lazy";const fr=b.closest(".lv-frame");fr.innerHTML="";fr.appendChild(f)}));
  app.querySelectorAll(".sc").forEach(sc=>{const fs=[...sc.querySelectorAll(".f")];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.s;fs.forEach((f,j)=>f.classList.toggle("on",j===k))}}),{rootMargin:"-45% 0px -45% 0px"});sc.querySelectorAll(".sc-s").forEach(x=>so.observe(x))});
  app.querySelectorAll("[data-reveal]").forEach(r=>r.addEventListener("input",()=>r.previousElementSibling.style.setProperty("--t",r.value/100)));
  app.querySelectorAll("[data-scroll]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.scroll).scrollIntoView({behavior:"smooth"})}));
