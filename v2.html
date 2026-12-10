@@ -761,6 +761,13 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 .fd-r p:last-child{color:var(--ink)}
 .fd-r i{font-style:normal;color:var(--mu);text-align:center}
 @media (max-width:820px){.spl{grid-template-columns:1fr}.spl.flip .sp-t{order:0}.stp{grid-template-columns:1fr 1fr;gap:24px}.fd-h{display:none}.fd-r{grid-template-columns:1fr}.fd-r i{text-align:left}}
+
+.qs{max-width:1100px;margin:80px auto;padding:0 var(--pad)}
+.qs ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.qs li{border-top:1px solid #2A2A2A;padding:18px 0;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.qs b{font:400 clamp(18px,1.5vw,21px)/1.4 var(--serif);color:var(--ink)}
+.qs span{font:400 12px/1 var(--sans);letter-spacing:.04em;color:var(--mu);white-space:nowrap}
+@media (max-width:820px){.qs ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -807,9 +814,9 @@ const img=(k,alt)=>{const d=DIMS[k]||[4,3];return `<img src="${I(k)}" width="${d
 
 const CASES=[
 {slug:"the-universe-looking-back",n:"01",part:"Part One",disc:"Data visualization",title:"The Universe Looking Back at Itself",theme:"ulb",
- brief:{h:"What was asked.",ask:"?The assignment prompt from IXD 404, word for word, or as close as you remember it.",
+ brief:{h:"What was asked.",ask:"Tell a story, or explore a question or an event you actually care about.",
   rows:[["Course","IXD 404, Data Visualization, University of Kansas"],["Timeline","?How many weeks you had, start to turn-in"],["Asked to make","?What the brief required (a print? a website? a dataset?)"],["Constraints","?Size, format, data rules, anything you couldn't change"],["What I made","A 35 × 48 inch print, a placard, and a website"]],
-  first:"Your first reaction when you read the brief. What did you think you'd make, and why did you end up somewhere so personal?"},
+  first:"That much creative freedom was exciting and a little scary. I decided to start from a question I have wondered about for most of my life, rather than repeat the kind of visualization I had made before."},
  tl:[["Brief received",""],["26 first ideas",""],["The cosmic calendar",""],["Photographing my eye",""],["Tracing and the key",""],["Critique: too big",""],["30+ scale studies",""],["The sliver",""],["Printed and turned in",""]],
  blurb:"What had to happen for one person to exist? I mapped 13.8 billion years onto the iris of my own eye, then hid all but its edge in a 35 × 48 inch print. Scan it, and the whole eye opens up.",
  q:"A map of everything that had to happen for one person to exist, drawn on the iris of my own eye.",
@@ -818,36 +825,40 @@ const CASES=[
  link:["Visit the live website","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA"],
  ch:[
  ["At a glance","One question, one eye.",[
-  ["glance",[["Context","A data visualization studio at KU, and a question I had carried since childhood: I grew up with the creation story in Genesis, then met the Big Bang in science class."],["Research question","What had to happen for one person to exist?"],["What I made","A 35 × 48 inch print, a museum-style placard, and a website that reveals the whole eye."],["Impact","?What changed for viewers, critics or you. A reaction from the show, a quote from critique, or what it taught you."]]],
-  ["split","Why an eye","Some nebulae look almost exactly like an iris. An eye is how the universe gets looked at, so I made my own iris the grid for 13.8 billion years.","ulb-hero",""]]],
- ["Origins","Before there was an eye.",[
-  ["p","The project began with two stories side by side and one question underneath them both. These are the pages where it started."],
-  ["ph2",["Original handwritten notes: the first page where the question appears.","Notes from the cosmic calendar conversation."]],
-  ["split","26 first ideas","My first ideas put the two stories in parallel, or traced one unbroken thread from the Big Bang to a single person. They were honest, but they read as black and white.","ulb-r1",""],
-  ["split","Round two: scale","A conversation about the cosmic calendar turned the project toward scale, rarity and awareness. If all of time were one year, humans arrive in the last seconds of December 31. I explored threads, elements, mirrors, calendars, galaxies and eyes.","ulb-c","flip"],
-  ["todo","Who the cosmic calendar conversation was with, and the moment it clicked."]]],
- ["Methodology","How time became an iris.",[
-  ["steps",[["01","Gather the data","?The sources: cosmic timeline, where the body's elements were forged, the tree of life, 1,024 ancestors. List each source and what it gave you."],["02","Photograph the eye","I photographed my left eye up close and used Gemini to isolate the iris without changing it."],["03","Trace the structure","I directed Claude to trace its structures while I learned the anatomy and decided what each part would mean."],["04","Encode time","Time runs from the rim inward. Each structure of the iris carries one layer of the story."]]],
-  ["ph","Data sources and research notes, laid out flat: the datasets and how you organized them.","","16/7"],
-  ["fig","ulb-trace","Photographed, isolated, traced, then unrolled to plan the bands of time.","wide"],
-  ["split","The key","Every mark in the iris stands for something real. The key reads from the outside in, the same direction as time.","ulb-key",""],
-  ["legend",[["The rim","What had to exist first."],["Furrows","Six turning points in deep time."],["Beaded threads","Where the atoms in your body were made."],["Branching lines","Four billion years of life."],["The collarette","When humans began to ask why."],["Inner iris","1,024 ancestors."],["Crypts","The questions. The biggest crypt holds the biggest question."],["The pupil","The unknown."]]],
-  ["fig","ulb-d","One eye, many readings: scientific, divine, ancestral, temporal.","wide"]]],
+  ["glance",[["Context","The brief was open: tell a story, or explore a question you actually care about. I chose a question I have wondered about for most of my life."],["Research question","How did a universe made of non-living matter become conscious enough to wonder where it came from?"],["What I made","A 35 × 48 inch print, a museum-style placard, and a website that walks you through the eye."],["Impact","?A reaction from the show or critique, or what the piece taught you."]]],
+  ["split","Why an eye","The eye is the observer. It is how the universe, after 13.8 billion years, finally gets to look at itself. We are made of the same atoms as the stars, so when we look up, the universe is looking back.","ulb-hero",""]]],
+ ["Origins","A question I couldn't stop thinking about.",[
+  ["p","I grew up in church, learning the creation story, and as I got older I learned about the Big Bang in science class. Even as a kid I kept asking who created God. The two stories collided in my head, and the question never really left: how did any of us come to exist at all?"],
+  ["ph2",["Original handwritten notes: the first page where the question appears.","Notes from the group sessions: the cosmic calendar and consciousness."]],
+  ["split","Data that makes you feel something","I came into this class thinking data visualization meant bar charts and scatter plots. I believe data can be encoded in a way that makes people feel something, the way Interstellar or the Trinity test in Oppenheimer did for me. So I started with a feeling.","","flip"],
+  ["split","The first idea","Genesis and cosmology side by side, two stories in parallel, neither better than the other. Looking back, it was my black-and-white idea, and it had been done before.","ulb-r1",""],
+  ["p","One reading changed the direction: an author asking how we could have been formed from things that are not even alive. In group sessions, my classmates and I talked through the cosmic calendar, consciousness, and how rare it is to be here at all. I kept being asked what my actual thesis was."],
+  ["legend",[["Lineage","If one link in the chain of my ancestors had broken, I wouldn't be here."],["Atoms","We are made of a few kinds of atoms that were forged in stars."],["Awareness","The universe took 13.8 billion years to become conscious enough to ask why."],["Open questions","We still can't say what caused the Big Bang."]]],
+  ["split","Finding the eye","Following one atom from the Big Bang into a human body felt basic. Then I noticed that some nebulae look almost exactly like a human iris, and I heard the phrase \u201cthe universe looking back at itself.\u201d The iris could carry the data, and the pupil could hold the unknown.","ulb-c","flip"]]],
+ ["Methodology","My own iris as the data.",[
+  ["steps",[["01","Photographed","Many close-up photos of my own eye."],["02","Sharpened","Gemini turned the best one into a high-resolution image."],["03","Traced","Claude traced every structure while I learned the anatomy of the iris."],["04","Encoded","Each structure was given a piece of the story."]]],
+  ["fig","ulb-trace","My eye, photographed, then traced and encoded.","wide"],
+  ["p","The story draws on four origin stories at once, and every fact in the eye comes from a source."],
+  ["legend",[["Cosmology","Where did the universe come from? 13.8 billion years ago, everything began in a single hot, dense instant."],["Atomic origins","Where did my body come from? The calcium in your bones and the iron in your blood came from stars that died before the Sun was born."],["Ancestry","Where did I come from? Two parents, four grandparents, eight great-grandparents, back through every survivor to the first living cell."],["Genesis","How have humans searched for meaning? In the eye it runs alongside the science, not against it."]]],
+  ["glance",[["Deep time","7 sources"],["Atomic origins","3 sources"],["Life","7 sources"],["Emergence","5 sources"],["Ancestry","1 source"],["Consciousness","4 sources"],["Genesis","1 source"],["Iris anatomy","2 sources"],["Design","2 sources"]]],
+  ["ph","Research notes and sources laid out: the readings, the anatomy studies, and how you organized them.","","16/7"],
+  ["split","How to read the eye","Learning the anatomy was a turning point. I didn't want to stop at an outer circle, an inner circle and a pupil. The iris has many structures, and each one could carry meaning. Time runs from the rim inward.","ulb-key",""],
+  ["legend",[["The outer rim","What had to exist first, and all of time as one day: humans arrive at 23:59:58."],["The ciliary zone","Deep time: the Big Bang, first stars, the Sun and Earth."],["The middle band","Atomic origins: where the carbon, iron and calcium in you were made."],["Radial fibres","Lineages: each line is one chain of cause and effect."],["The jagged line","Life: billions of years of evolution, from one cell to us."],["The collarette","Emergence: where humans stopped only surviving and began to ask why."],["The inner iris","Ancestry: out to 1,024 ancestors."],["Crypts","Questions: the bigger the pocket, the bigger the question."],["The pupil","The unknown, left empty on purpose."]]]]],
  ["Synthesis","What I learned, and what it changed.",[
-  ["p","Each turn in the design came from something I found or heard. Read across: what I learned on the left, the decision it led to on the right."],
-  ["fd",[["Humans arrive in the last seconds of the cosmic year.","Scale had to be the subject, not a footnote."],["In critique: \u201cThe eye makes us look too big.\u201d","More than thirty scale studies: slivers, keyholes, dust, zooms and specimens."],["In the sliver, the page is all of time and the eye rises only as far as its era.","The final print shows only the edge of the eye."],["Words on the poster told people what to see before they looked.","Every word moved off the print and into the website, where each mark is explained."],["?Another finding from research or testing.","?The decision it led to."]]],
-  ["fig","ulb-scale","Scale studies, from the full eye to the sliver.","wide"],
-  ["todo","How the critique landed, and how you decided to respond to it."]]],
- ["The work","From across the room, a black rectangle.",[
+  ["p","Each turn in the design came from something I found, tried, or heard in critique."],
+  ["fd",[["Genesis and cosmology side by side felt black and white, and it had been done before.","Look for the one question underneath both stories."],["One atom traveling from the Big Bang into a body felt basic.","Turn to the eye: an iris and a nebula share the same patterns."],["Color got in the way.","Grayscale, so the structure carries the meaning."],["Some questions have no answer yet.","The crypts hold them, the biggest crypts for the biggest questions, and the pupil stays empty."],["In critique, the eye made human existence look too large: the inner iris fills most of it.","Scale studies showing that observation occupies only a tiny fraction of the universe's timeline."]]],
+  ["fig","ulb-scale","Scale studies: the main poster, measured in time, the eye as the last 0.0002%, and every path ends here.","wide"],
+  ["qs",["How did matter become aware?","What caused the Big Bang?","Why is there something instead of nothing?","What is consciousness?","How can atoms think?","Would I exist if one ancestor had turned left?","How many stars died for my blood?","Am I the universe looking at itself?"]]]],
+ ["The work","From twenty feet away, an eye.",[
+  ["p","Think about a painting you love in a museum. You don't love it because of the card next to it. From twenty feet away this should read as an eye. As you come closer, details appear. You don't have to understand all of it, but you can find things in it."],
   ["reveal"],
-  ["pair",[["ulb-wall2","The print, 35 × 48 inches, as it hangs."],["ulb-placard","The museum-style placard, with a QR code to the website."]]],
-  ["p","Up close, the curve of an eye appears at the bottom edge. Scan the placard and the whole eye is revealed, along with the questions no one can answer yet, and a place to leave your own."],
-  ["live","The website","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA","Explore the interactive eye that goes with the print, including the research and the why."],
-  ["pair",[["ulb-guide","A guide explains the sliver, step by step."],["ulb-time","A timeline builds the eye from the Big Bang."],["ulb-explore","The whole eye, to explore."]]],
-  ["ph2",["A test print or proof pinned on the studio wall.","Installing the print and placard."]]]],
- ["Reflection","Why it matters.",[
-  ["pq","I wanted anyone who stops in front of it to feel how unlikely, and how meaningful, it is that they exist at all."],
-  ["glance",[["What I learned","?One or two sentences."],["What viewers said","?A reaction when someone found the eye."],["What's next","?Where this piece or idea could go."]]],
+  ["pair",[["ulb-wall2","The print, 35 × 48 inches, as it hangs."],["ulb-placard","The placard, with a QR code to the website."]]],
+  ["live","The website","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA","Be guided through the eye, or explore it on your own, down to the tiniest fibres."],
+  ["pair",[["ulb-guide","A guide through the eye, step by step."],["ulb-time","A timeline builds the eye from the Big Bang."],["ulb-explore","The whole eye, to explore."]]],
+  ["ph2",["Sketches and process photos.","The print and placard installed."]]]],
+ ["Reflection","Looking back.",[
+  ["p","I started this project thinking about Genesis and the beginning of the universe. I finished it thinking about observation, consciousness, and the impossibly long chain of events required for a single person to exist. Along the way I learned that data visualization doesn't have to be bland, and that it can carry emotion if you are willing to push past the first idea."],
+  ["pq","It is extraordinary that any of us is here, and every link in the chain held for us to be standing here, looking back."],
   ["cta"]]]
  ]},
 {slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"From the FLINT launch",
@@ -1128,6 +1139,7 @@ function block(b,c){
  if(t==="split")return `<div class="spl${b[4]==="flip"?" flip":""} rv"><div class="sp-t"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div><figure class="sp-f">${b[3]?img(b[3],b[1]):`<div class="box"><b>Placeholder</b><span>${esc(b[1])}</span></div>`}</figure></div>`;
  if(t==="steps")return `<ol class="stp rv">${b[1].map(x=>`<li><span class="sn">${esc(x[0])}</span><b>${esc(x[1])}</b><p>${x[2][0]==="?"?`<span class="add">Add: ${esc(x[2].slice(1))}</span>`:esc(x[2])}</p></li>`).join("")}</ol>`;
  if(t==="fd")return `<div class="fd rv"><div class="fd-h"><span>What I learned</span><span>What it changed</span></div>${b[1].map(x=>`<div class="fd-r"><p>${x[0][0]==="?"?`<span class="add">Add: ${esc(x[0].slice(1))}</span>`:esc(x[0])}</p><i aria-hidden="true">\u2192</i><p>${x[1][0]==="?"?`<span class="add">Add: ${esc(x[1].slice(1))}</span>`:esc(x[1])}</p></div>`).join("")}</div>`;
+ if(t==="qs")return `<div class="qs rv"><p class="lab">Questions held in the crypts</p><ul>${b[1].map(q=>`<li><b>${esc(q)}</b><span>We don\u2019t know.</span></li>`).join("")}</ul></div>`;
  if(t==="todo")return `<div class="todo rv"><b>To write</b>${esc(b[1])}</div>`;
  if(t==="cta")return c.link?`<p class="cta rv"><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></p>`:"";
  return "";
