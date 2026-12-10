@@ -76,6 +76,7 @@ a{color:inherit}
 .pn.full{grid-column:1/-1;min-height:100vh;justify-content:center;padding-bottom:60px}
 .pn.full .im::after{background:rgba(0,0,0,.38)}
 .pn.full .im{top:-18%}
+.pn.full .tx{max-width:900px}
 #collection{padding:0 var(--pad)!important}
 .pn.full{min-height:88vh}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
@@ -423,7 +424,7 @@ function panel(c,cls){
  const bg=c.hero||c.panel;
  const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})`:"";
  return `<a class="pn ${cls}${bg?"":" typ"}${c.panel==="umroads"?" inv":""} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
- <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
+ <span class="tx"><span class="lab">${c.part} · ${c.disc}</span><h3>${cls==="full"?esc(c.title).replace(" at Itself","<br>at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
 function vHome(){
  const c=CASES;
