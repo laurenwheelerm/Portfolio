@@ -584,6 +584,16 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 #gform.has input{border-color:#2E2E2E}
 .gthanks{margin:0;max-width:420px;font:400 15px/1.5 var(--serif);color:#9A9A9A;opacity:0;transition:opacity .8s}
 .gthanks.on{opacity:1}
+
+.wl-wrap{display:block!important;max-width:none!important;margin:0!important;padding:64px var(--pad) 8px!important}
+.wl-wrap .wl{max-width:1100px;margin:0 auto!important}
+.wl{width:auto!important;margin:0;padding:22px 0 0!important;background:none!important;box-shadow:none!important;border-top:1px solid #2A2A2A;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px 36px;color:inherit}
+.wl div{min-width:0}
+.wl dt{font:500 10px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.wl dd{margin:0;font:400 15px/1.5 var(--sans);color:var(--ink2)}
+.t-flint .wl{border-color:#CFC8BB}.t-flint .wl dt{color:#8A8F93}.t-flint .wl dd{color:#1E2225}
+.t-um .wl{border-color:#CFC7B8}.t-um .wl dt{color:#8A857B}.t-um .wl dd{color:var(--um-ink)}
+.chn{height:0!important}.chn .bar{position:absolute;top:0;left:0}
 </style>
 </head>
 <body>
@@ -937,7 +947,7 @@ function vCase(slug){
  const i=CASES.findIndex(c=>c.slug===slug);if(i<0)return vHome();const c=CASES[i],nx=CASES[(i+1)%CASES.length];
  const hero=c.hero?`<header class="cs-hero${c.inv?" inv":""}"><span class="bg" style="background-image:url(${I(c.hero)})${c.heroPos?`;background-position:${c.heroPos}`:""}"></span><div class="in"><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div>${c.cred?`<p class="cred">${esc(c.cred)}</p>`:""}</header>`
   :`<header class="cs-hero typ"><div class="in"><h1>${esc(c.title)}</h1><p class="q">${esc(c.q)}</p></div>${c.heroPh?`<p class="ph-note add">Add: ${esc(c.heroPh)}</p>`:""}</header>`;
- const meta=`<div class="wl-wrap"><div class="wl rv"><b>${esc(c.title)}</b><i>${esc(c.yr||(c.meta.find(m=>m[0]==="Year")||[0,""])[1]||"In progress")}</i>${c.meta.filter(m=>m[0]!=="Year").map(m=>`<p><span>${m[0]}</span>${esc(m[1])}</p>`).join("")}<p class="by">Lauren Wheeler</p></div></div>`;
+ const meta=`<div class="wl-wrap"><dl class="wl rv">${[["Year",c.yr||(c.meta.find(m=>m[0]==="Year")||[0,""])[1]||"In progress"],...c.meta.filter(m=>m[0]!=="Year")].map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}</dl></div>`;
  const off=c.brief?1:0,n=c.ch.length+off;
  const names=(c.brief?["Brief"]:[]).concat(c.ch.map(h=>h[0]));
  const nav=n>1?`<nav class="chn" aria-label="Chapters"><div class="l">${names.map((h,k)=>`<a href="#ch-${k}" data-ch="${k}"><span>0${k+1}</span>${h}</a>`).join("")}</div><div class="bar" id="bar"></div></nav>`:"";
