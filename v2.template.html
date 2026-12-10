@@ -205,12 +205,13 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .fg{margin:70px auto}
 .fg.col-w{max-width:900px;padding:0 24px}
 .fg.wide{max-width:1300px;padding:0 var(--pad)}
+.fg.narrow{max-width:560px;padding:0 24px}
 .fg.full{max-width:none}
 .fg img{width:100%;background:#141414}
 .fg figcaption,.pair figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--mu);max-width:640px}
 .fg.full figcaption{padding:0 var(--pad)}
 .pair{display:grid;gap:18px;max-width:1300px;margin:70px auto;padding:0 var(--pad);align-items:start}
-.pair.c2{grid-template-columns:1fr 1fr}.pair.c3{grid-template-columns:1fr 1fr 1fr}
+.pair.c2{grid-template-columns:1fr 1fr}.pair.narrow{max-width:860px;margin-left:auto!important;margin-right:auto!important}.pair.c3{grid-template-columns:1fr 1fr 1fr}
 .pair figure{margin:0}.pair img{width:100%;background:#141414}
 .zoom{cursor:zoom-in}
 .cta{text-align:center;margin:60px 0 0}
@@ -817,7 +818,9 @@ const CASES=[
   ["fig","fl-lg2","Breaking the tool into parts before rendering anything.","col"],
   ["mine","This is where I struggled. Every time I tried to change one part, it would change the whole thing, or something else would change. I used Gemini, Google Flow, ChatGPT and Vizcom, just to see if prompting in one would get me more of what I wanted. I liked certain things I'd make, but it was hard to mesh them together."],
   ["sc",[["fl-pd-cap","","I started with what goes under the tag: a capsule with the animal's ID and its boosters.","The capsule"],["fl-pd-tagarch","","FLINT Tag and FLINT Core, layer by layer.","The record"],["fl-pd-silver","","A steel direction with a small e-ink screen: capsules left, and a knob to switch between tag and capsule. Then I thought: a screen would be rude. They'd have to look around the tool to read it.","The screen"],["fl-pd-cart","","An early idea for the cartridge, from the same steel direction. Not the final one.","An early cartridge"],["fl-pd-apply2","","So I tried haptics, a chirp and a status light. The status light won.","Feedback"],["fl-pd-green1","","Bright color, because ranchers need to find it in the grass. Every tagger and power tool is bright for a reason.","Visibility"],["fl-pd-blue","","The cartridge started at the rear. Why not slide it in underneath, like a battery?","The cartridge"],["fl-f-tool","","The final FLINT Apply: a four-finger trigger, a grip a glove can wrap, and a cartridge that loads like a battery.","Final"]],{contain:true}],
-  ["pair",[["fl-f-renders","Final renders"],["fl-f-exploded","Exploded view"]]]]],
+  ["pair",[["fl-f-renders","Final renders"],["fl-f-exploded","Exploded view"]]],
+  ["pair",[["fl-x-light","The status light"],["fl-x-grip","A grip a glove can wrap"]]],
+  ["pair",[["fl-x-orange","FLINT Apply in orange"],["fl-x-slate","And in slate"]]]]],
  ["The brand","Built to look like it lasts.",[
   ["fig","fl-oldmood","My first brand moodboard. Toward the end I realized it felt way too much like a family cattle brand, and not enough like a tool.","col"],
   ["p","My working name was BioGuard. Then Faraday, but that sounded like a dairy. I wanted it to feel like the work should last. Then I landed on Kansas Beef's films of families out toward the Flint Hills. I'm from northeast Kansas, but the Flint Hills are one of a kind."],
@@ -835,21 +838,24 @@ const CASES=[
   ["legend",[["At the chute","Leah's dad never has to open it. The tool chirps, and he moves to the next head."],["In the truck","Leah sees the herd at a glance, like 142 head, 100% vaccinated, and taps any animal for her birth, her mother and every vaccine she's had."],["Sale day","One tap exports a verified one-page record of origin and health for the buyer."],["When one is loose","A compass arrow points to her."]]],
   ["pair",[["fl-ap-insp1","Vehicle apps I learned from"],["fl-ap-insp2","Simple tiles, big numbers"]]],
   ["pair",[["fl-ap-sk2","The Today screen, sketched"],["fl-ap-sk1","Finding a missing animal"]]],
-  ["fig","fl-ap-sk3","Every screen on paper first: Health, the animal card, details, Herd, Sell and Find.","col"],
+  ["fig","fl-ap-sk3","Every screen on paper first: Health, the animal card, details, Herd, Sell and Find.","narrow"],
   ["p","From paper, the screens moved into Figma, and into a dark interface with big numbers you can read at a glance."],
-  ["pair",[["fl-app-today","Today: who needs you"],["fl-app-6432","Her record, from birth to sale"],["fl-app-find","Find: a compass to the one that's loose"]]]]],
+  ["pair",[["fl-x-find","The final Find screen: a missing cow, how far away, and directions"],["fl-x-hand","At the fence line, gloves on"]],"narrow"]]],
  ["The launch","Lead with the work, not the product.",[
   ["p","I wanted the copy to feel like Ford: how some brands stay with you for generations, because it should be something you'd never have to replace."],
   ["mine","I was really wanting a Ford type of feel, but I felt like I was leaning too much into it. It felt basic, and overall I hated it and wanted to do more."],
   ["mine","After I found out what the term docustyle was, my whole mindset for the project shifted. I could keep what I liked from those brands, like the voice and the copy, and mix in what I was truly wanting to do, which was photography."],
   ["fig","fl-flow","My Google Flow library.","wide"],
+  ["pair",[["fl-x-chute","Before sunrise at the chute"],["fl-x-pens","The pens"]]],
   ["mine","All the Google Flow photos started as screenshots from Kansas Beef's YouTube film on Pannbacker Farms, a real family. I fed those to Google Flow as reference to make my photos. It made way better photos than when I was prompting on my own, but it was also hard: I'd prompt well and still get something I didn't like."],
   ["p","I turned the photos into three-second clips, cut them into a 30-second film, and added an AI voiceover tuned to sound like the steady voice in a Ford commercial."],
   ["vid","flint-site/img/film.mp4","Our story: the 30-second FLINT film."],
   ["mine","Since it needs to be interactive, I want things to flow. The videos shouldn't be harsh. For the cartridge, people should be able to put in how many cattle they have, and it tells them what to buy."],
   ["live","The FLINT Apply launch site","flint-site/index.html","Scroll the launch page without leaving this one."],
-  ["fig","fl-f-ig","The final Instagram story kit.","wide"],
-  ["pair",[["fl-f-photos","Campaign photography"],["fl-f-truck","Built to ride in the truck"]]],
+  ["pair",[["fl-x-ig1","Every animal has a story."],["fl-x-ig2","One squeeze."]],"narrow"],
+  ["pair",[["fl-x-ig3","Tag it once."],["fl-x-ig4","Built to ride in the truck."]],"narrow"],
+  ["fig","fl-x-email","The welcome email: a note from the shop.","narrow"],
+  ["pair",[["fl-x-cow","6432, the heifer the campaign follows"],["fl-f-photos","Campaign photography"]],"narrow"],
   ["pq","Every animal has a story. Hers starts with a squeeze."]]],
  ["Reflection","A product became a system.",[
   ["p","FLINT began as an exploration of livestock identification and became a much larger question about continuity. Through an interview, a lot of observation and building the system, I realized the challenge wasn't the tag. It was preserving the story connected to it."],
@@ -1025,7 +1031,7 @@ function block(b,c){
  if(t==="pq")return `<blockquote class="pq rv"><p>${esc(b[1])}</p></blockquote>`;
  if(t==="note")return `<p class="note rv">${esc(b[1])}</p>`;
  if(t==="fig")return `<figure class="fg ${b[3]==="col"?"col-w":b[3]} rv">${img(b[1],b[2])}<figcaption>${esc(b[2])}</figcaption></figure>`;
- if(t==="pair")return `<div class="pair c${b[1].length} rv">${b[1].map(f=>`<figure>${img(f[0],f[1])}<figcaption>${esc(f[1])}</figcaption></figure>`).join("")}</div>`;
+ if(t==="pair")return `<div class="pair c${b[1].length}${b[2]?" "+b[2]:""} rv">${b[1].map(f=>`<figure>${img(f[0],f[1])}<figcaption>${esc(f[1])}</figcaption></figure>`).join("")}</div>`;
  if(t==="reveal")return `<div class="reveal rv"><p class="lab" style="margin-bottom:18px">Try it</p><div class="rframe" style="--t:0"><img src="${I("ulb-iris")}" alt="The whole iris, rising into the frame"></div><input type="range" min="0" max="100" value="0" aria-label="Raise the eye into view" data-reveal><p>Drag to raise the eye into view. On the wall it stays at the sliver: we arrive at the very end.</p></div>`;
  if(t==="ph")return `<div class="phd ${b[2]==="col"?"col-w":""} rv"><div class="box" style="aspect-ratio:${b[3]||"16/9"}"><b>Placeholder</b><span>${esc(b[1])}</span></div></div>`;
  if(t==="ph2")return `<div class="phd pair rv">${b[1].map(x=>`<div class="box" style="aspect-ratio:4/3"><b>Placeholder</b><span>${esc(x)}</span></div>`).join("")}</div>`;
