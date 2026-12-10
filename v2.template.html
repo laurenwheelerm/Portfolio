@@ -314,9 +314,12 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-um .case-body{position:relative}
 .t-um .case-body::before{display:none;content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) * .5);width:0;border-left:2px dashed rgba(255,255,255,.14)}
 /* per-project heroes */
+@font-face{font-family:"FLINT Archivo";src:url(flint-site/fonts/archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.t-flint .cs-hero h1{font-family:"FLINT Archivo",var(--sans);font-weight:900;font-stretch:112%;font-size:clamp(64px,10vw,168px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 22px}
+.t-flint .cs-hero{background:linear-gradient(to top,rgba(30,34,37,.75),rgba(30,34,37,0) 55%)}
 .t-flint .cs-hero{place-items:end start;text-align:left;padding:120px var(--pad) 90px}
 .t-flint .cs-hero .q{margin:0}
-.t-flint .cs-hero h1,.t-um .cs-hero h1,.t-data .cs-hero h1,.t-ulb .cs-hero h1{font:400 clamp(52px,7.6vw,124px)/.98 var(--sans);letter-spacing:-.03em}
+.t-um .cs-hero h1,.t-data .cs-hero h1,.t-ulb .cs-hero h1{font:400 clamp(52px,7.6vw,124px)/.98 var(--sans);letter-spacing:-.03em}
 .t-um .cs-hero{place-items:center start;text-align:left;padding:120px var(--pad)}
 .t-um .cs-hero .q{margin:0}
 .cs-hero.inv .bg{filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)}
