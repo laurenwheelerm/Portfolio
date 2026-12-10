@@ -560,6 +560,15 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .wlist .peek{position:absolute;right:110px;top:50%;width:220px;aspect-ratio:4/3;background-size:cover;background-position:center;filter:grayscale(1);transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity .4s,transform .5s;z-index:2}
 .wlist a:hover .peek{opacity:1;transform:translateY(-50%) scale(1)}
 @media (max-width:820px){.wr-h{grid-template-columns:1fr;gap:14px}.wlist a{grid-template-columns:36px minmax(0,1fr);gap:14px}.wlist .m,.wlist .peek{display:none}.wlist .go{grid-column:2;text-align:left;margin-top:6px}}
+
+.abp p.ab-rec{color:#FFFFFF;margin-top:8px}
+.ab-ex{margin:40px 0 46px}
+.ab-ex ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2A2A2A}
+.ab-ex li{padding:13px 0;border-bottom:1px solid #2A2A2A;font:400 15px/1.4 var(--sans);color:var(--ink2)}
+.ab-ex li:nth-child(odd){padding-right:20px}
+.ab-close{max-width:1100px;margin:0 auto;padding:120px var(--pad) 160px;text-align:center}
+.ab-close p{margin:0;font:var(--d2);letter-spacing:-.02em;color:var(--mu)}
+.ab-close p+p{color:#FFFFFF;margin-top:10px}
 </style>
 </head>
 <body>
@@ -944,8 +953,12 @@ function vWriting(){return `<div style="height:40px"></div>`+writingList(false)}
 function vAbout(){
  return `<section class="abp"><figure class="ph rv" style="margin:0"><div class="phbox" style="aspect-ratio:4/5"><b>Placeholder</b><span>New portrait of Lauren</span></div></figure>
  <div class="rv"><p class="lab">About</p><h1>Lauren Wheeler</h1>
- <p class="lead">I study Interaction Design at the University of Kansas, and I go wherever a good question leads: research, interaction design, service design, data visualization, brand, and print.</p>
- <p class="b">My process starts with people: what they feel, what they need, and what no one has asked them yet. From there I go deep, through reading, history, data, and conversations, then map what I find, make, and test.</p>
+ <p class="lead">I've always been drawn to the meaning behind things: the whys, the questions that don't have simple answers. How people make decisions, navigate uncertainty, care for one another, and find meaning in the world around them. Design became a way to explore those questions.</p>
+ <p class="b">Today, I'm pursuing a BFA in Design with a concentration in Interaction Design at the University of Kansas. My work spans healthcare, identity, storytelling, information design, and interactive experiences, but the thread connecting each project is the same: a desire to understand people more deeply.</p>
+ <p class="b">Whether I'm conducting research, building an installation from data, creating a brand, or working inside a hospital pharmacy, I'm interested in what exists beneath the surface. The systems people rely on. The invisible work they carry. The stories hidden within everyday experiences.</p>
+ <p class="b">I believe good design begins long before an interface. It begins with observation, curiosity, and the willingness to sit with a question long enough for something meaningful to reveal itself.</p>
+ <p class="b ab-rec">This collection is an ongoing record of that process.</p>
+ <div class="ab-ex"><p class="lab">Currently exploring</p><ul>${["Exhibition design","Interactive storytelling","Healthcare innovation","Service design","Memory and meaning","Documentary photography","Systems thinking","Human behavior"].map(x=>`<li>${x}</li>`).join("")}</ul></div>
  <div class="facts acc">
   <details><summary><span class="lab">Education</span><em>University of Kansas</em></summary><p><b>BFA in Design, Interaction Design</b><br>University of Kansas · Expected May 2028</p></details>
   <details><summary><span class="lab">Experience</span><em>Amberwell Health · Jayhawk Tennis Center</em></summary><p><b>Inpatient Pharmacy Technician</b>, Amberwell Health · 2024 to present<br><b>Front Desk Associate</b>, Jayhawk Tennis Center · 2026 to present</p></details>
@@ -953,7 +966,8 @@ function vAbout(){
   <details><summary><span class="lab">Practice</span><em>Research · Interaction · Service · Data · Brand</em></summary><p>Design research · Interaction design · Service design · Data visualization · Brand</p></details>
   <details><summary><span class="lab">Tools</span><em>Figma · Illustrator · InDesign</em></summary><p>Figma · Adobe Illustrator · Adobe InDesign</p></details>
  </div>
- <p style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="mailto:laurenwheeler224@gmail.com">Email me</a></p></div></section>`;
+ <p style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="mailto:laurenwheeler224@gmail.com">Email me</a></p></div></section>
+ <section class="ab-close rv"><p>I don't think design is about having the answers.</p><p>I think it's about learning how to ask better questions.</p></section>`;
 }
 
 /* ---------- router ---------- */
