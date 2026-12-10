@@ -1059,7 +1059,7 @@ function vHome(){
 }
 function paperMins(p){const t=(typeof FULLTEXT!=="undefined"&&p.fullKey&&FULLTEXT[p.fullKey])||[];const w=(Array.isArray(t)?t.join(" "):String(t)).split(/\s+/).length;return w>200?Math.max(1,Math.round(w/230)):0}
 function writingList(onHome){
- return `<section class="wr"><div class="wr-h rv"><h2>Writings</h2><p>Papers that started with a question and kept going. Each one can be read in full.</p></div><ol class="wlist">${PAPERS.map((p,i)=>{const m=paperMins(p);return `<li class="rv"><a href="#/writing/${p.slug}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(p.title)}</b><span class="hk">${esc(p.q)}</span><span class="m">${esc(p.type)} \u00b7 ${esc(p.yr)}${m?` \u00b7 ${m} min read`:""}</span></span><span class="go">Read the paper \u2192</span>${p.imgs?`<span class="peek" style="background-image:url(${I(p.imgs[0][0])})"></span>`:""}</a></li>`}).join("")}</ol></section>`;
+ return `<section class="wr"><div class="wr-h rv"><h2>Writings</h2><p>Papers that started with a question and kept going. Each one can be read in full.</p></div><ol class="wlist">${PAPERS.map((p,i)=>{const m=paperMins(p);return `<li class="rv"><a href="#/writing/${p.slug}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(p.title)}</b><span class="hk">${esc(p.q)}</span><span class="m">${esc(p.type)} \u00b7 ${esc(p.yr)}</span></span><span class="go">Read the paper \u2192</span>${p.imgs?`<span class="peek" style="background-image:url(${I(p.imgs[0][0])})"></span>`:""}</a></li>`}).join("")}</ol></section>`;
 }
 function block(b,c){
  const t=b[0];
