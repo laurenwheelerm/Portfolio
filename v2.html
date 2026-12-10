@@ -273,6 +273,8 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .band .lab{opacity:var(--lab,0);transform:translateY(calc((1 - var(--lab,0)) * 10px))}
 .pn.full.rv{opacity:1;transform:none;transition:none}
 .pn.full{background:#000}
+.pn.full::before{content:"";position:absolute;left:0;right:0;top:0;height:45vh;background:linear-gradient(#000,rgba(0,0,0,0));z-index:1;pointer-events:none}
+.pn.full .tx{z-index:2}
 .pn.full .im{transition:none;opacity:0;will-change:transform,opacity}
 .pn.full:hover .im{transform:none}
 .pn.full .im::after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.42) 24%,rgba(0,0,0,.38) 70%,#000 100%)}
@@ -468,8 +470,7 @@ function vHome(){
   <h1>The work of understanding.</h1>
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
-  <p class="cred">Grand Teton National Park, Wyoming · Photograph by Lauren Wheeler</p><span class="cue"></span></section>
- <div class="band rv"><i aria-hidden="true"></i><p class="lab">Selected work</p></div>
+  <p class="cred">Grand Teton National Park, Wyoming · Photograph by Lauren Wheeler</p></section>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
