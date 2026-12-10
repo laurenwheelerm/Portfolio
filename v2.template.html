@@ -734,6 +734,33 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 @media (max-width:820px){.wlist .wrow{grid-template-columns:36px minmax(0,1fr)}.wlist .wrow .go{grid-column:2}.wopen>.wo-in{padding-left:50px}}
 .wlist .wo-in a.btn{display:inline-block!important;grid-template-columns:none!important;padding:15px 24px!important;width:auto}
 .wlist .go em{font-style:normal}.wlist .go .c,.wlist li.open .go .o{display:none}.wlist li.open .go .c{display:inline}
+
+/* case study building blocks: at a glance, split, steps, findings to decisions */
+.gl{max-width:1100px;margin:20px auto 80px;padding:0 var(--pad);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 36px}
+.gl div{border-top:1px solid #2A2A2A;padding:18px 0 22px}
+.gl dt{font:500 10px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin:0 0 10px}
+.gl dd{margin:0;font:var(--body);color:var(--ink2)}
+.spl{max-width:1100px;margin:90px auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.spl.flip .sp-t{order:2}
+.spl h3{margin:0 0 14px;font:var(--d3);letter-spacing:-.015em;color:var(--ink)}
+.spl p{margin:0;font:var(--body);color:var(--ink2)}
+.sp-f{margin:0}.sp-f img{display:block;width:100%;height:auto}
+.sp-f .box{aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed #3A3A3A;color:#8A8A8A;font-size:14px;text-align:center;padding:20px}
+.sp-f .box b{font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6A6A6A}
+.stp{list-style:none;max-width:1100px;margin:30px auto 90px;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.stp li{border-top:1px solid #2A2A2A;padding:18px 0 0}
+.stp .sn{display:block;font:400 13px/1 var(--sans);color:var(--mu);margin-bottom:16px}
+.stp b{display:block;font:var(--h5);color:var(--ink);margin-bottom:8px}
+.stp p{margin:0;font:400 17px/1.55 var(--serif);color:var(--ink2)}
+.fd{max-width:1100px;margin:30px auto 90px;padding:0 var(--pad)}
+.fd-h,.fd-r{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);gap:20px;align-items:baseline}
+.fd-h{font:500 10px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);padding-bottom:12px}
+.fd-h span:last-child{grid-column:3}
+.fd-r{border-top:1px solid #2A2A2A;padding:20px 0}
+.fd-r p{margin:0;font:var(--body);color:var(--ink2)}
+.fd-r p:last-child{color:var(--ink)}
+.fd-r i{font-style:normal;color:var(--mu);text-align:center}
+@media (max-width:820px){.spl{grid-template-columns:1fr}.spl.flip .sp-t{order:0}.stp{grid-template-columns:1fr 1fr;gap:24px}.fd-h{display:none}.fd-r{grid-template-columns:1fr}.fd-r i{text-align:left}}
 </style>
 </head>
 <body>
@@ -790,40 +817,37 @@ const CASES=[
  meta:[["Form","Print, placard, and website"],["Year","2026"],["Team","Solo"],["Course","IXD 404, Data Visualization, University of Kansas"]],
  link:["Visit the live website","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA"],
  ch:[
- ["Question","What had to happen for me to exist?",[
-  ["p","I grew up with the creation story in Genesis, then met the Big Bang in science class. The project began with those two stories side by side, and one question underneath them both."],
-  ["p","My first 26 ideas put the stories in parallel, or traced one unbroken thread from the Big Bang to a single person. They were honest, but they read as black and white."],
-  ["fig","ulb-r1","Eight of my first 26 ideas.","wide"],
-  ["ph","Sketchbook pages from the first 26 ideas, photographed flat.","","16/7"]]],
- ["Observation","Squeeze all of time into one year, and humans arrive in the last seconds of December 31.",[
-  ["p","A conversation about the cosmic calendar turned the project toward scale, rarity, and awareness. I explored threads, elements, mirrors, calendars, galaxies, and eyes."],
-  ["fig","ulb-c","Concepts from the second round.","wide"],
-  ["todo","What did the cosmic calendar conversation change for you? Who was it with, and what clicked?"],
-  ["pq","Some nebulae look almost exactly like an iris. So I looked at my own."]]],
- ["Discovery","My own eye became the grid.",[
-  ["ph","A photo of the setup you used to photograph your eye.","col","4/3"],
-  ["p","I photographed my left eye up close, used Gemini to isolate the iris without changing it, and directed Claude to trace its structures while I learned the anatomy and decided what each part would mean."],
+ ["At a glance","One question, one eye.",[
+  ["glance",[["Context","A data visualization studio at KU, and a question I had carried since childhood: I grew up with the creation story in Genesis, then met the Big Bang in science class."],["Research question","What had to happen for one person to exist?"],["What I made","A 35 × 48 inch print, a museum-style placard, and a website that reveals the whole eye."],["Impact","?What changed for viewers, critics or you. A reaction from the show, a quote from critique, or what it taught you."]]],
+  ["split","Why an eye","Some nebulae look almost exactly like an iris. An eye is how the universe gets looked at, so I made my own iris the grid for 13.8 billion years.","ulb-hero",""]]],
+ ["Origins","Before there was an eye.",[
+  ["p","The project began with two stories side by side and one question underneath them both. These are the pages where it started."],
+  ["ph2",["Original handwritten notes: the first page where the question appears.","Notes from the cosmic calendar conversation."]],
+  ["split","26 first ideas","My first ideas put the two stories in parallel, or traced one unbroken thread from the Big Bang to a single person. They were honest, but they read as black and white.","ulb-r1",""],
+  ["split","Round two: scale","A conversation about the cosmic calendar turned the project toward scale, rarity and awareness. If all of time were one year, humans arrive in the last seconds of December 31. I explored threads, elements, mirrors, calendars, galaxies and eyes.","ulb-c","flip"],
+  ["todo","Who the cosmic calendar conversation was with, and the moment it clicked."]]],
+ ["Methodology","How time became an iris.",[
+  ["steps",[["01","Gather the data","?The sources: cosmic timeline, where the body's elements were forged, the tree of life, 1,024 ancestors. List each source and what it gave you."],["02","Photograph the eye","I photographed my left eye up close and used Gemini to isolate the iris without changing it."],["03","Trace the structure","I directed Claude to trace its structures while I learned the anatomy and decided what each part would mean."],["04","Encode time","Time runs from the rim inward. Each structure of the iris carries one layer of the story."]]],
+  ["ph","Data sources and research notes, laid out flat: the datasets and how you organized them.","","16/7"],
   ["fig","ulb-trace","Photographed, isolated, traced, then unrolled to plan the bands of time.","wide"],
-  ["p","Time runs from the rim inward."],
-  ["fig","ulb-key","The key to the eye.","wide"],
+  ["split","The key","Every mark in the iris stands for something real. The key reads from the outside in, the same direction as time.","ulb-key",""],
   ["legend",[["The rim","What had to exist first."],["Furrows","Six turning points in deep time."],["Beaded threads","Where the atoms in your body were made."],["Branching lines","Four billion years of life."],["The collarette","When humans began to ask why."],["Inner iris","1,024 ancestors."],["Crypts","The questions. The biggest crypt holds the biggest question."],["The pupil","The unknown."]]],
-  ["todo","How did you decide what each part of the iris would mean? Add a photo of your notes or the anatomy research."],
   ["fig","ulb-d","One eye, many readings: scientific, divine, ancestral, temporal.","wide"]]],
- ["Response","Almost nothing, on purpose.",[
-  ["pq","In critique: “The eye makes us look too big.”"],
-  ["todo","Describe the critique: who said it, how it landed, and how you decided to respond."],
-  ["p","Humans filled most of the iris, when we are a tiny fraction of time. I answered the critique with more than thirty scale studies: slivers, keyholes, dust, zooms, and specimens. In the slivers, the page is all of time, and the eye rises only as far as its era."],
+ ["Synthesis","What I learned, and what it changed.",[
+  ["p","Each turn in the design came from something I found or heard. Read across: what I learned on the left, the decision it led to on the right."],
+  ["fd",[["Humans arrive in the last seconds of the cosmic year.","Scale had to be the subject, not a footnote."],["In critique: \u201cThe eye makes us look too big.\u201d","More than thirty scale studies: slivers, keyholes, dust, zooms and specimens."],["In the sliver, the page is all of time and the eye rises only as far as its era.","The final print shows only the edge of the eye."],["Words on the poster told people what to see before they looked.","Every word moved off the print and into the website, where each mark is explained."],["?Another finding from research or testing.","?The decision it led to."]]],
   ["fig","ulb-scale","Scale studies, from the full eye to the sliver.","wide"],
+  ["todo","How the critique landed, and how you decided to respond to it."]]],
+ ["The work","From across the room, a black rectangle.",[
   ["reveal"],
-  ["live","The website, live","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA","Explore the interactive eye that goes with the print."],
-  ["p","I chose the sliver and took every word off the poster, so it is only an iris. Everything the words said lives in the whole eye on the website, where every mark is explained."],
-  ["ph2",["A test print or proof pinned on the studio wall.","Installing the print and placard."]],
   ["pair",[["ulb-wall2","The print, 35 × 48 inches, as it hangs."],["ulb-placard","The museum-style placard, with a QR code to the website."]]],
-  ["pair",[["ulb-guide","A guide explains the sliver, step by step."],["ulb-time","A timeline builds the eye from the Big Bang."],["ulb-explore","The whole eye, to explore."]]]]],
- ["Reflection","From across the room, a black rectangle.",[
   ["p","Up close, the curve of an eye appears at the bottom edge. Scan the placard and the whole eye is revealed, along with the questions no one can answer yet, and a place to leave your own."],
+  ["live","The website","https://muse.ai/s/the-universe-looking-back-xhxk6xaxukk7xg2xb/S2hFCdSdsXXa-HJD8cS55orDlE6Y7Ovh54nd25QH2YA","Explore the interactive eye that goes with the print, including the research and the why."],
+  ["pair",[["ulb-guide","A guide explains the sliver, step by step."],["ulb-time","A timeline builds the eye from the Big Bang."],["ulb-explore","The whole eye, to explore."]]],
+  ["ph2",["A test print or proof pinned on the studio wall.","Installing the print and placard."]]]],
+ ["Reflection","Why it matters.",[
   ["pq","I wanted anyone who stops in front of it to feel how unlikely, and how meaningful, it is that they exist at all."],
-  ["todo","What you learned, what viewers said when they found the eye, and what you would do next with this piece."],
+  ["glance",[["What I learned","?One or two sentences."],["What viewers said","?A reaction when someone found the eye."],["What's next","?Where this piece or idea could go."]]],
   ["cta"]]]
  ]},
 {slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"From the FLINT launch",
@@ -1100,6 +1124,10 @@ function block(b,c){
  if(t==="sw")return `<div class="sws rv">${b[1].map(x=>`<div><span style="background:${x[1]}"></span><b>${esc(x[0])}</b><i>${x[1]}</i><em>${esc(x[2])}</em></div>`).join("")}</div>`;
  if(t==="vid")return `<figure class="fg wide rv"><video src="${esc(b[1])}" controls playsinline preload="metadata" onerror="this.closest('figure').remove()" style="width:100%;display:block;background:#000"></video><figcaption>${esc(b[2])}</figcaption></figure>`;
  if(t==="concept")return `<div class="cpt rv"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div>`;
+ if(t==="glance")return `<dl class="gl rv">${b[1].map(x=>`<div><dt>${esc(x[0])}</dt><dd>${x[1][0]==="?"?`<span class="add">Add: ${esc(x[1].slice(1))}</span>`:esc(x[1])}</dd></div>`).join("")}</dl>`;
+ if(t==="split")return `<div class="spl${b[4]==="flip"?" flip":""} rv"><div class="sp-t"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div><figure class="sp-f">${b[3]?img(b[3],b[1]):`<div class="box"><b>Placeholder</b><span>${esc(b[1])}</span></div>`}</figure></div>`;
+ if(t==="steps")return `<ol class="stp rv">${b[1].map(x=>`<li><span class="sn">${esc(x[0])}</span><b>${esc(x[1])}</b><p>${x[2][0]==="?"?`<span class="add">Add: ${esc(x[2].slice(1))}</span>`:esc(x[2])}</p></li>`).join("")}</ol>`;
+ if(t==="fd")return `<div class="fd rv"><div class="fd-h"><span>What I learned</span><span>What it changed</span></div>${b[1].map(x=>`<div class="fd-r"><p>${x[0][0]==="?"?`<span class="add">Add: ${esc(x[0].slice(1))}</span>`:esc(x[0])}</p><i aria-hidden="true">\u2192</i><p>${x[1][0]==="?"?`<span class="add">Add: ${esc(x[1].slice(1))}</span>`:esc(x[1])}</p></div>`).join("")}</div>`;
  if(t==="todo")return `<div class="todo rv"><b>To write</b>${esc(b[1])}</div>`;
  if(t==="cta")return c.link?`<p class="cta rv"><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></p>`:"";
  return "";
