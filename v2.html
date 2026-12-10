@@ -375,21 +375,21 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .wl p span{display:inline-block;min-width:74px;color:#888;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
 .wl p.by{margin-top:14px;padding-top:12px;border-top:1px solid #DDD;color:#666}
 /* FLINT: a white-walled room */
-.t-flint .case-body,.t-flint .wl-wrap,.t-flint .chn{background:#F2F2F0}
+.t-flint .case-body,.t-flint .wl-wrap,.t-flint .chn{background:#EDE8DF}
 .t-flint .wl-wrap{max-width:none}
 .t-flint .wl{background:#FFFFFF;box-shadow:0 1px 0 #DDD,0 10px 30px rgba(0,0,0,.08)}
-.t-flint .chn{border-color:#DDD}.t-flint .chn a{color:#8A8A8A}.t-flint .chn a.on,.t-flint .chn a:hover{color:#111}.t-flint .chn .bar{background:#111}
-.t-flint .ch-h h2,.t-flint .pq p{color:#111}
-.t-flint .col p{color:#2A2A2A}.t-flint .dc::first-letter{color:#111}
+.t-flint .chn{border-color:#DDD}.t-flint .chn a{color:#8A8A8A}.t-flint .chn a.on,.t-flint .chn a:hover{color:#1E2225}.t-flint .chn .bar{background:#1E2225}
+.t-flint .ch-h h2,.t-flint .pq p{color:#1E2225}
+.t-flint .col p{color:#2E3438}.t-flint .dc::first-letter{color:#1E2225}
 .t-flint .lab{color:#7A7A7A}
 .t-flint .todo{background:#FAFAF8;border-color:#C8C8C4!important;color:#6A6A6A}
 .t-flint .todo b{color:#8A8A8A}.t-flint .todo b::before{border-color:#AAA}
 .t-flint .phd .box,.t-flint .sc-fig .box{background:#E8E8E5;border-color:#BDBDB8;color:#777}
 .t-flint .add{background:#FAFAF8;border-color:#C8C8C4;color:#6A6A6A}
-.t-flint .bf-ask blockquote{color:#111}.t-flint .bf-d,.t-flint .bf-d div{border-color:#D8D8D4}.t-flint .bf-d dd{color:#444}
-.t-flint .tl ol{border-color:#BBB}.t-flint .tl li b{color:#111}.t-flint .tl li::before{background:#F2F2F0;border-color:#111}.t-flint .tl li:last-child::before{background:#111}.t-flint .tl li span{border-color:#C8C8C4;color:#888}
+.t-flint .bf-ask blockquote{color:#1E2225}.t-flint .bf-d,.t-flint .bf-d div{border-color:#D8D8D4}.t-flint .bf-d dd{color:#444}
+.t-flint .tl ol{border-color:#BBB}.t-flint .tl li b{color:#1E2225}.t-flint .tl li::before{background:#EDE8DF;border-color:#1E2225}.t-flint .tl li:last-child::before{background:#1E2225}.t-flint .tl li span{border-color:#C8C8C4;color:#888}
 .t-flint .note{border-color:#D8D8D4;color:#444}
-.t-flint .sc-fig{background:#F2F2F0}.t-flint .sc-s .card{background:rgba(255,255,255,.94);border-color:#DDD}.t-flint .sc-s .card p:not(.lab){color:#222}
+.t-flint .sc-fig{background:#EDE8DF}.t-flint .sc-s .card{background:rgba(255,255,255,.94);border-color:#DDD}.t-flint .sc-s .card p:not(.lab){color:#222}
 .t-flint figcaption{color:#777}
 
 /* quieter chapter labels; chapter nav reduced to a progress line */
@@ -491,6 +491,23 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-um .btn{color:var(--um-ink);border-color:rgba(31,35,40,.4)}
 .t-um .cta .btn:hover,.t-um .lv-cover .btn:hover{background:var(--um-acc);border-color:var(--um-acc);color:#fff}
 .t-um .sc-fig .f.inv img{filter:none}
+
+/* process notes in her own words */
+.mine{max-width:680px;margin:60px auto;padding:0 var(--pad)}
+.mine blockquote{margin:12px 0 0;padding:0 0 0 22px;border-left:2px solid currentColor;font:400 clamp(19px,1.6vw,23px)/1.55 var(--sans);color:inherit}
+.sws{max-width:1100px;margin:60px auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sws span{display:block;aspect-ratio:4/3;border:1px solid rgba(0,0,0,.12)}
+.sws b{display:block;margin-top:12px;font:500 15px/1.3 var(--sans)}
+.sws i,.sws em{display:block;font:400 13px/1.5 var(--sans);opacity:.7}
+@media (max-width:820px){.sws{grid-template-columns:1fr 1fr}}
+/* FLINT in its own brand colors */
+.t-flint{--fl-bg:#EDE8DF;--fl-ink:#1E2225;--fl-slate:#4A5560;--fl-ember:#E85D1A}
+.t-flint .ch-h .lab{color:var(--fl-ember)!important}
+.t-flint .chn .bar{background:var(--fl-ember)!important}
+.t-flint .mine{color:var(--fl-ink)}.t-flint .mine blockquote{border-color:var(--fl-ember)}
+.t-flint .sws b{color:var(--fl-ink)}.t-flint .sws i,.t-flint .sws em{color:var(--fl-slate);opacity:1}
+.t-flint .btn{color:var(--fl-ink);border-color:var(--fl-ink)}
+.t-flint .lv-cover .btn{background:var(--fl-ember);border-color:var(--fl-ember);color:var(--fl-ink)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#gate p.line,#gate .btn{opacity:1}.pn.full .im{opacity:1}}
 </style>
 </head>
@@ -520,7 +537,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 </footer>
 <div id="lb" hidden><img alt=""><p></p></div>
 <script>
-const DIMS={"wyfog": [1699, 1134], "ulb-hero": [2400, 1350], "ulb-r1": [2000, 900], "ulb-c": [2000, 900], "ulb-trace": [2000, 640], "ulb-key": [1500, 1100], "ulb-d": [2000, 900], "ulb-scale": [2000, 800], "ulb-iris": [1600, 1600], "ulb-wall2": [788, 1400], "ulb-wall": [788, 1400], "ulb-placard": [935, 1210], "ulb-guide": [1440, 900], "ulb-time": [1440, 900], "ulb-explore": [1440, 900], "umbreath": [1700, 861], "umnotes": [984, 757], "umhidta": [441, 504], "umboard": [1070, 1120], "umch2": [1681, 993], "umchina": [1700, 862], "umborder": [1700, 817], "umroads": [1413, 878], "umtown": [1569, 1152], "umminutes": [990, 794], "umstats": [1700, 865], "umdots": [1700, 771], "umyours": [1700, 1111], "umwall": [1128, 1259], "umstory": [1292, 948], "mecar2": [1560, 1135], "guernica": [1400, 1005], "owl": [900, 1230], "flint-herd": [1338, 738], "flint-herd-c": [1338, 738]};
+const DIMS={"wyfog": [1699, 1134], "ulb-hero": [2400, 1350], "ulb-r1": [2000, 900], "ulb-c": [2000, 900], "ulb-trace": [2000, 640], "ulb-key": [1500, 1100], "ulb-d": [2000, 900], "ulb-scale": [2000, 800], "ulb-iris": [1600, 1600], "ulb-wall2": [788, 1400], "ulb-wall": [788, 1400], "ulb-placard": [935, 1210], "ulb-guide": [1440, 900], "ulb-time": [1440, 900], "ulb-explore": [1440, 900], "umbreath": [1700, 861], "umnotes": [984, 757], "umhidta": [441, 504], "umboard": [1070, 1120], "umch2": [1681, 993], "umchina": [1700, 862], "umborder": [1700, 817], "umroads": [1413, 878], "umtown": [1569, 1152], "umminutes": [990, 794], "umstats": [1700, 865], "umdots": [1700, 771], "umyours": [1700, 1111], "umwall": [1128, 1259], "umstory": [1292, 948], "mecar2": [1560, 1135], "guernica": [1400, 1005], "owl": [900, 1230], "flint-herd": [1338, 738], "flint-herd-c": [1338, 738], "fl-hz1": [1320, 740], "fl-hz2": [1318, 744], "fl-hz3": [1324, 748], "fl-hz4": [944, 528], "fl-hz5": [1800, 1012], "fl-hzspine": [1102, 956], "fl-tr1": [1452, 814], "fl-tr2": [1440, 812], "fl-ag1": [1692, 954], "fl-ag2": [1706, 950], "fl-ag3": [1688, 970], "fl-ag4": [1696, 956], "fl-ag5": [1094, 774], "fl-ag6": [1448, 814], "fl-ag7": [1800, 1012], "fl-ag8": [1344, 814], "fl-pitch": [1496, 978], "fl-lg1": [1781, 2400], "fl-lg2": [1466, 2400], "fl-lg3": [1800, 2283], "fl-names": [1800, 1350], "fl-color": [1800, 1398], "fl-lg4": [1800, 1263], "fl-lg5": [1800, 1327], "fl-lgref": [1208, 1236], "fl-lgvec": [1622, 830], "fl-lganat": [1626, 840], "fl-oldmood": [1578, 952], "fl-rs-pann": [1800, 1130], "fl-rs-ty": [1630, 1230], "fl-rs-apps": [1800, 1090], "fl-rs-brands": [1692, 1202], "fl-rs-taggers": [760, 1018], "fl-rs-grips": [886, 614], "fl-rs-grips2": [1428, 1034], "fl-rs-tools": [1290, 1222], "fl-rs-allflex": [654, 844], "fl-rs-chip": [606, 672], "fl-rs-notes": [1527, 2400], "fl-ap-sk1": [1800, 772], "fl-ap-sk2": [1800, 1064], "fl-ap-sk3": [1800, 2361], "fl-ap-early": [1138, 1312], "fl-ap-wf": [1800, 1263], "fl-ap-pair": [1800, 726], "fl-ap-dk1": [1800, 343], "fl-ap-dk2": [1592, 1026], "fl-ap-fin1": [1778, 846], "fl-ap-fin2": [1756, 774], "fl-ap-insp1": [1256, 964], "fl-ap-insp2": [1326, 796], "fl-pd-cap": [1008, 704], "fl-pd-exp1": [1030, 762], "fl-pd-series": [966, 530], "fl-pd-blue": [1532, 1384], "fl-pd-sheets": [1800, 729], "fl-pd-silver": [1800, 1069], "fl-pd-cart": [806, 1058], "fl-pd-impl": [840, 1002], "fl-pd-capx": [796, 748], "fl-pd-green1": [654, 830], "fl-pd-green2": [652, 850], "fl-pd-tagarch": [1800, 970], "fl-pd-apply": [1264, 1220], "fl-pd-pal": [1518, 814], "fl-pd-apply2": [892, 1508], "fl-pd-sk1": [1800, 1894], "fl-pd-sk2": [1800, 1419], "fl-pd-sk3": [1800, 1372], "fl-flow": [1800, 990], "fl-f-photos": [1306, 1094], "fl-f-truck": [1652, 1382], "fl-f-exploded": [1314, 750], "fl-f-ig1": [668, 834], "fl-f-tool": [1610, 1078], "fl-f-ig": [908, 1166], "fl-f-renders": [1540, 1222], "fl-f-walk": [846, 478], "fl-f-pasture": [704, 396], "fl-st-all": [1420, 1316], "fl-st-flows": [1300, 948], "fl-st-d4": [738, 1204], "fl-st-d15": [488, 1268], "fl-st-d29": [476, 1214], "fl-st-docu": [1800, 1238], "fl-st-d50": [1800, 1292], "fl-st-d61": [1088, 1512], "fl-st-ford": [392, 1400], "fl-st-interact": [778, 1372], "fl-em-final": [420, 1368], "fl-ig-early": [1048, 1332], "fl-em-early": [1012, 1432], "fl-ig-grid": [590, 1084], "fl-ig-early2": [1800, 816]};
 /* Entrance phrases. Lauren will send these; one shows per day, in order. */
 const PHRASES=[["The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.","Marcel Proust"],["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
 const OLD_PHRASES=[["Placeholder: today\u2019s quote goes here. Lauren will add a new one for each day.","Author name"]];
@@ -577,37 +594,88 @@ const CASES=[
   ["cta"]]]
  ]},
 {slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"Photograph by Lauren Wheeler",
- blurb:"An ear tag holds a number. I'm designing what it could hold instead: ownership, health, and sale history that follow an animal for life, without changing the tools producers already trust.",
- brief:{h:"Where it started.",ask:"?Was FLINT a class brief or your own idea? If it was assigned, paste the prompt. If it's self-initiated, write the question you gave yourself.",
-  rows:[["Context","?Course, studio, or independent project"],["Timeline","?When you started and when it's due"],["Asked to make","?Deliverables: app, service blueprint, physical product, pitch?"],["Constraints","?What couldn't change (existing tags, readers, regulations, budget)"],["Status","In progress"]],
-  first:"Why this problem, and why you? One or two sentences about growing up around cattle and what you noticed."},
- tl:[["The question",""],["Sale day",""],["Talking to producers",""],["The key insight",""],["First concept",""],["Prototype","Next"],["Testing","Next"]],
- q:"What if an animal's identification carried its whole story, not just a number?",
- meta:[["Form","Livestock stewardship platform"],["Status","In progress"],["Team","Solo"],["Focus","Product and service design"]],
+ blurb:"An ear tag holds a number. I designed what it could hold instead: a tool, a record and an app that follow an animal for life, launched like a real product, from the hardware to the inbox.",
+ brief:{h:"What was asked.",ask:"Conceptualize, design and launch a smart product anchored in emerging tech, as a complete ecosystem: the physical object, its companion app, and a marketing engine across web, social and email. Learn to use AI in the workflow, and navigate what's hard about it, both in process and morally.",
+  rows:[["Course","?Course name and number"],["Timeline","Oct 22 to Dec 8, 2026: seven weeks"],["Asked to make","A brand foundation, 3 to 5 AI product renderings, companion app screens, a scroll-driven launch page, an Instagram story kit, a welcome email, a 7-minute keynote and a case study"],["Constraints","Use AI tools for the product renderings, and say early in the case study how AI was used"],["What I made","FLINT Apply (the tool), FLINT Series (the record that stays with the animal), the FLINT App and the full launch"]],
+  first:"Your first reaction to the brief. What did you want to make, and what were you worried about?"},
+ tl:[["Kickoff: ideas and moodboards","Oct 22"],["Crit: choosing one","Oct 27"],["One-page pitch","Oct 29"],["Site and app begin","Nov 3"],["Prototyping","Nov 5"],["Near complete","Nov 19"],["VML visit","Dec 1"],["Keynote","Dec 3"]],
+ q:"What if the squeeze kept the record?",
+ meta:[["Year","2026"],["Form","Product launch: tool, record, app and campaign"],["Team","Solo"],["Tools","Figma, Google Flow, AI image tools"]],
  ch:[
- ["Question","A number, or a whole life?",[
-  ["ph","A photograph from a sale barn or a family farm.","","16/9"],
-  ["p","I come from farm families. FLINT starts with a simple question about the animals they raise: what if the way an animal is identified could carry its whole story, instead of just a number?"],
-  ["todo","Where did this question come from? Tell the moment on the farm or at a sale that made you notice the problem."]]],
- ["Observation","Start where animals change hands.",[
-  ["p","I'm studying sale day, the tagging process, and what producers actually need to know about each animal as it moves from one owner to the next."],
-  ["ph2",["Field notes from sale day.","Photos of the current tagging process and tools."]],
-  ["todo","What did you observe? Who did you talk to (producers, auctioneers, veterinarians), and what surprised you?"]]],
- ["Discovery","Don't change the tools people trust.",[
-  ["p","Producers already have tools that work. The opportunity isn't to replace them, but to make what they already do add up to something that lasts."],
-  ["ph","Insight map or affinity diagram from your research.","","16/9"],
-  ["todo","The key insight in one or two sentences, and the evidence behind it."],
-  ["pq","I come from farm families. This one is for them."]]],
- ["Response","A lifelong record.",[
-  ["p","FLINT is a livestock stewardship platform that transforms animal identification into a lifelong record, helping producers preserve ownership, health, and sale history without changing the tools they already trust."],
-  ["sc",[[null,"One animal's record, start to finish.","It starts with the identification producers already use.","Identification"],[null,"Ownership history screen or diagram.","Ownership: who raised the animal, and every hand it passed through.","Ownership"],[null,"Health record screen or diagram.","Health: treatments and records that stay with the animal.","Health"],[null,"Sale history screen or diagram.","Sale: where and when it changed hands.","Sale"]]],
-  ["ph","Launch-style hero image of FLINT.","","16/9"],
-  ["ph2",["System diagram: how the record follows the animal.","Interface screens."]],
-  ["live","The prototype","","Add: your Figma prototype link. Send it and it will play right here.","phone"],
-  ["todo","Walk through your design decisions and the reason behind each one."]]],
- ["Reflection","Still underway.",[
-  ["note","This investigation is in progress. The research, the prototypes, and what I learn along the way will be added here as the work develops."],
-  ["todo","What you've learned so far, what you'll test next, and any feedback from producers."]]]
+ ["Question","Three directions on the table.",[
+  ["p","The kickoff asked for ideas, each with its own moodboard. I came in with three: Horizon, Truce, and a direction about cattle. Two of them lived in the body. The third lived on the land I grew up around."],
+  ["pair",[["fl-hz1","Horizon: materials, anatomy, light"],["fl-hz2","Horizon: the hardware it might become"],["fl-hz4","Horizon: looking closer, at cells and the eye"]]],
+  ["pair",[["fl-hz3","Horizon: how existing injectors are built"],["fl-hzspine","Horizon: anatomy reference"]]],
+  ["pair",[["fl-tr1","Truce: a moodboard about skin"],["fl-tr2","Truce: wearables that sit on the body"]]],
+  ["fig","fl-ag7","The cattle direction: the field, the tools, the tags.","wide"],
+  ["pair",[["fl-ag1","The people who work cattle"],["fl-ag3","Limestone, grass and fence line"],["fl-ag4","Pulp, steel and old hand tools"]]],
+  ["pair",[["fl-ag5","How tags and taggers work"],["fl-ag6","Everything already in the truck"]]],
+  ["todo","What were Horizon and Truce, in one line each? And what did the Oct 27 crit say that made you choose cattle?"]]],
+ ["Observation","Start at the chute.",[
+  ["p","Before drawing anything, I watched the people who'd use it. Kansas Beef's short films of working families became my field notes: the gates, the gloves, the truck, the dog, the way a rancher walks a pasture."],
+  ["pair",[["fl-rs-pann","Stills I collected from Kansas Beef's film on Pannbacker Farms"],["fl-rs-ty","Stills from Kansas Beef's film with Ty, Hadley and Hayden"]]],
+  ["p","Then I studied the tools ranchers already trust. Every applicator on the market is some version of pliers and a pin."],
+  ["fig","fl-rs-taggers","Applicators already on the market.","col"],
+  ["mine","Allflex UTT3S. Simple and convenient. Little force, and the spare pin lives in the handle. Problems I see: too much hand force, and the animal jerking its head. What do I adapt? Storage for replacement parts built in. A more intuitive head. A safer hand position. Durable, but balanced."],
+  ["pair",[["fl-rs-notes","My notes on the Allflex UTT3S"],["fl-rs-allflex","The Allflex applicator, up close"]]],
+  ["pair",[["fl-rs-tools","Grips and triggers across power tools"],["fl-rs-grips","Grip studies"],["fl-rs-chip","The scale of an implanted ID chip"]]],
+  ["p","I also looked at how companies that ranchers already use talk to them, and at apps that pair a phone with a machine: John Deere, CAT, Milwaukee and Apple's Find My, plus Rivian, Tesla and Starlink."],
+  ["fig","fl-rs-apps","A quick competitive analysis of companion apps.","wide"],
+  ["fig","fl-rs-brands","Brands that already live in the barn.","col"],
+  ["todo","Add the key findings from your FLINT research document (I couldn't open the SharePoint link). Which companies and tagging processes you studied, and the one fact that shaped FLINT most."]]],
+ ["Discovery","Name it after something that lasts.",[
+  ["p","By the Oct 29 review I had a one-page pitch and no name. The idea was already clear: tag the animal the way ranchers always have, and let that same squeeze start a record that goes where she goes."],
+  ["fig","fl-pitch","The one-page pitch, before it had a name.","wide"],
+  ["p","The Flint Hills are named for the flint, or chert, in their limestone. It forms in layers and lasts millions of years. So should the record."],
+  ["fig","fl-lgref","Researching flint: how it forms, fractures and has been used.","col"],
+  ["pair",[["fl-lg1","First sketches of the wordmark"],["fl-lg4","Hunting for the F"],["fl-lg5","The F, simplified"]]],
+  ["fig","fl-lgvec","From a sketch to the mark.","col"],
+  ["fig","fl-lganat","Anatomy of the mark: tiered like the Flint Hills, with an ear tag, a flint nodule, and a single line like a cattle brand.","wide"],
+  ["fig","fl-names","One family of names. Apply is the tool. Tag starts the story. Core continues it. Series protects it. App lets you view it.","col"],
+  ["sw",[["Anvil Charcoal","#1E2225","The main dark ground"],["Flint Slate","#4A5560","Labels and the tool's grip"],["Limestone Buff","#EDE8DF","The main light ground"],["Spark Ember","#E85D1A","The one thing to look at"]]],
+  ["pair",[["fl-color","Working out color in my sketchbook"],["fl-pd-pal","Color pulled from the tool, the stone and the Kansas flag"]]],
+  ["fig","fl-oldmood","My first brand moodboard. I set it aside: it read as cattle-farm family branding, not a tool.","col"],
+  ["mine","After I found out what the term docustyle was, my whole mindset for the project shifted."]]],
+ ["The tool","Pliers you already know.",[
+  ["p","FLINT Apply had to work like the applicator already in the truck. Same tags, same squeeze. The difference is what happens in that squeeze."],
+  ["pair",[["fl-pd-sk1","Sketching the frame"],["fl-pd-sk2","Grip, trigger and the cartridge"],["fl-pd-sk3","Jaw studies"]]],
+  ["fig","fl-lg2","Breaking the tool into parts before rendering anything.","col"],
+  ["p","Then I rendered with AI, over and over. Scroll through the directions I tried."],
+  ["sc",[["fl-pd-cap","","I started with what goes under the tag: a capsule with the animal's ID and its boosters.","The capsule"],["fl-pd-tagarch","","FLINT Tag and FLINT Core, layer by layer.","The record"],["fl-pd-silver","","A bead-blasted steel direction, with a small READY screen.","Steel"],["fl-pd-apply2","","Concept sheets: a jaw lock, a rear cartridge port, an e-ink display.","Systems"],["fl-pd-green1","","A green and orange direction with a swappable cartridge.","Field color"],["fl-pd-blue","","Testing proportion and color on a workbench.","Proportion"],["fl-f-tool","","The final FLINT Apply.","Final"]],{contain:true}],
+  ["fig","fl-pd-cart","The cartridge: 25, 50 or 100 capsules, one for every animal you tag.","col"],
+  ["pair",[["fl-f-renders","Final renders"],["fl-f-exploded","Exploded view"]]],
+  ["todo","Which AI tool made which render, and what you had to fix or redraw by hand."]]],
+ ["The app","Quiet until it's needed.",[
+  ["p","The app had one rule: stay out of the way at the chute. Large readouts, simple alerts, nothing extra. Most days it should only answer three questions: is anyone missing, who needs care, and who's ready to sell."],
+  ["pair",[["fl-ap-sk2","The Today screen, sketched"],["fl-ap-sk1","Finding a missing animal"]]],
+  ["fig","fl-ap-sk3","Every screen on paper first: Health, the animal card, details, Herd, Sell and Find.","col"],
+  ["fig","fl-ap-early","Early notes: setting up at the chute, and the herd at a glance.","col"],
+  ["fig","fl-ap-wf","Sketches beside the first wireframes.","wide"],
+  ["fig","fl-ap-pair","Pairing the tool to a phone, in a few steps.","wide"],
+  ["pair",[["fl-ap-insp1","Vehicle apps I learned from"],["fl-ap-insp2","Simple tiles, big numbers"]]],
+  ["pair",[["fl-ap-dk1","Moving to a dark interface"],["fl-ap-dk2","Refining the Today screen"]]],
+  ["fig","fl-ap-fin2","The final screens, with the real tool in them.","wide"],
+  ["todo","The decision you're proudest of in the app, and the one you'd change."]]],
+ ["The launch","Lead with the work, not the product.",[
+  ["fig","fl-st-flows","The first website flows.","wide"],
+  ["mine","I was really wanting a Ford type of feel, but I felt like I was leaning too much into it. It felt basic, and overall I hated it and wanted to do more."],
+  ["pair",[["fl-st-ford","The version I didn't like"],["fl-st-d29","Getting closer"]]],
+  ["mine","Diving into this sort of feel is what got me where I am now. I was caught up trying to make it look like a power tool brand and Ford. I could keep what I liked from those, like the voice and copy, but mix in what I was truly wanting to do, which was photography."],
+  ["fig","fl-st-d50","Planning the documentary-style site, frame by frame.","wide"],
+  ["fig","fl-flow","My Google Flow library.","wide"],
+  ["mine","All the Google Flow photos started as screenshots from Kansas Beef's YouTube film on Pannbacker Farms, a real family. I fed those to Google Flow as reference to make my photos. It made way better photos than when I was prompting on my own, but it was also hard: I'd prompt well and still get something I didn't like."],
+  ["todo","How do you feel now about using a real family's film as reference for AI images? This is the moral side the brief asked you to work through."],
+  ["mine","Since it needs to be interactive, I want things to flow. The videos shouldn't be harsh. For the cartridge, people should be able to put in how many cattle they have, and it tells them what to buy."],
+  ["live","The FLINT Apply launch site","flint-site/index.html","Scroll the launch page without leaving this one."],
+  ["pair",[["fl-ig-early","Early Instagram posts"],["fl-ig-grid","Iterating the grid"]]],
+  ["fig","fl-f-ig","The final Instagram story kit.","wide"],
+  ["pair",[["fl-em-early","The first email drafts"],["fl-em-final","The final welcome email"]]],
+  ["pair",[["fl-f-photos","Campaign photography"],["fl-f-truck","Built to ride in the truck"]]],
+  ["pq","Every animal has a story. Hers starts with a squeeze."]]],
+ ["Reflection","What I'd tell myself on Oct 22.",[
+  ["mine","I spent a lot of time on the product, which isn't great, and on other parts, and I almost forgot about the big parts: the stuff I'll get graded for."],
+  ["ph","A photo from the keynote on Dec 3.","","16/9"],
+  ["todo","What you learned about working with AI, what you'd do differently, and what VML or your class said at the end."]]]
  ]},
 {slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"umroads",
  blurb:"Fentanyl reaches small towns the same way everything else does: down the interstate. With two teammates, I followed it from where it's made to the off-ramp, and to who it takes, in a five-chapter story built from CDC, DEA, and HIDTA data.",
@@ -744,6 +812,8 @@ function block(b,c){
  if(t==="sc")return scrolly(b);
  if(t==="legend")return `<dl class="lgd rv">${b[1].map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join("")}</dl>`;
  if(t==="live")return `<div class="live rv"><p class="lab">${esc(b[1])}</p><div class="lv-frame${b[4]?" "+b[4]:""}">${b[2]?`<div class="lv-cover"><button class="btn" type="button" data-live="${esc(b[2])}">Explore it here</button><p>${esc(b[3]||"")}</p></div>`:`<div class="lv-cover ph"><b>Placeholder</b><span>${esc(b[3])}</span></div>`}</div>${b[2]?`<p class="lv-out"><a href="${esc(b[2])}" target="_blank" rel="noopener">Or open it full screen ↗</a></p>`:""}</div>`;
+ if(t==="mine")return `<figure class="mine rv"><p class="lab">From my process notes</p><blockquote>${esc(b[1])}</blockquote></figure>`;
+ if(t==="sw")return `<div class="sws rv">${b[1].map(x=>`<div><span style="background:${x[1]}"></span><b>${esc(x[0])}</b><i>${x[1]}</i><em>${esc(x[2])}</em></div>`).join("")}</div>`;
  if(t==="todo")return `<div class="todo rv"><b>To write</b>${esc(b[1])}</div>`;
  if(t==="cta")return c.link?`<p class="cta rv"><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></p>`:"";
  return "";
