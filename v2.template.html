@@ -612,6 +612,25 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .ob p{margin:8px 0 0;font:var(--body);color:var(--ink2)}
 .ob .pl,.ob .cx{display:block;margin-top:6px;font:400 13px/1.5 var(--sans);color:var(--mu)}
 @media (max-width:900px){.obs-grid{grid-template-columns:1fr 1fr}}@media (max-width:560px){.obs-grid{grid-template-columns:1fr}}
+
+.obs-tg{display:flex;gap:22px;margin:0 0 40px;border-bottom:1px solid #2A2A2A}
+.obs-tg button{background:none;border:0;padding:0 0 12px;margin-bottom:-1px;border-bottom:1px solid transparent;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);cursor:pointer}
+.obs-tg button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.obs-pg[data-mode="gallery"] .obs-list,.obs-pg[data-mode="list"] .obs-grid{display:none}
+.og{margin:0 0 64px}
+.og-h{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+.og-h h3{margin:0;font:var(--d3);letter-spacing:-.015em}
+.og-h .ow{margin:0;font:400 13px/1.5 var(--sans);color:var(--mu)}
+.og-h .ow a{color:var(--ink2);text-underline-offset:4px}
+.og ol{list-style:none;margin:0;padding:0;border-top:1px solid #2A2A2A}
+.ol-row{display:grid;grid-template-columns:150px 120px minmax(0,1fr);gap:28px;align-items:center;padding:18px 0;border-bottom:1px solid #2A2A2A}
+.ol-row.nd{grid-template-columns:120px minmax(0,1fr)}
+.ol-row .od{font:400 13px/1.4 var(--sans);color:var(--mu)}
+.ol-row img{width:120px;aspect-ratio:1;object-fit:cover;filter:grayscale(1);transition:filter .9s;cursor:zoom-in}
+.ol-row:hover img{filter:grayscale(0)}
+.ol-row p{margin:0;font:var(--body);color:var(--ink2)}
+.ol-row .om{display:block;margin-top:6px;font:400 13px/1.5 var(--sans);color:var(--mu)}
+@media (max-width:700px){.ol-row{grid-template-columns:84px minmax(0,1fr);gap:16px}.ol-row .od{grid-column:1/-1}.ol-row img{width:84px}}
 </style>
 </head>
 <body>
@@ -867,12 +886,35 @@ const OBS=[
  {img:"rrfrost",date:"",place:"A book page",line:"A reading of Frost's poem that stayed with me: you never get to learn where the other road went.",context:""},
  {img:"rrheron",date:"",place:"At home",line:"A heron print I know well, and for a split second, the same heron on a wall in a video about a Louisiana plantation.",context:""},
  {img:"wybarn",date:"",place:"Grand Teton National Park, Wyoming",line:"A barn on the flats.",context:""},
- {img:"wyhouse",date:"",place:"Grand Teton National Park, Wyoming",line:"The pink house.",context:""}
+ {img:"wyhouse",date:"",place:"Grand Teton National Park, Wyoming",line:"The pink house.",context:""},
+ {img:"wycanoe",date:"",place:"Grand Teton National Park, Wyoming",line:"A canoe on the lake.",context:""},
+ {img:"rrrockchalk",date:"",place:"Lawrence, Kansas",line:"The courts at KU, a few steps from the front desk I work at.",context:""},
+ {img:"rrolympus",date:"",place:"",line:"The Olympus-35 LC that got me into film photography.",context:""},
+ {img:"rrmystery",date:"",place:"A book margin",line:"A passage on why creativity is so hard to explain, marked in red.",context:""},
+ {img:"rrlaptop",date:"",place:"",line:"Reading a study on how people value human-made art against AI-generated art, pen in hand.",context:"Research for Can AI Participate in the Creative Process?"},
+ {img:"rrfilm",date:"",place:"Notebook",line:"Notes on A Short Vision (1956), Jordan Belson, and the filmmakers who scratched straight onto 16mm film.",context:""},
+ {img:"rrdoodle",date:"",place:"Notebook",line:"My hand moves and my brain gets out onto the page.",context:""},
+ {img:"rrspitfire",date:"",place:"",line:"A magazine spread I kept.",context:""}
+];
+/* What Lauren was working on, so observations line up with projects. */
+const WORKING=[
+ {from:"2026-10-22",to:"2026-12-08",what:"FLINT",href:"#/work/flint"},
+ {from:"2025-12-01",to:"2025-12-31",what:"A Bridge for Belonging",href:"#/writing/a-bridge-for-belonging"},
+ {from:"2025-11-01",to:"2025-11-30",what:"Can AI Participate in the Creative Process?",href:"#/writing/can-ai-participate"},
+ {from:"2025-09-01",to:"2025-09-30",what:"Art in Tragedy",href:"#/writing/art-in-tragedy"}
 ];
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function obsDate(o){if(!o.date)return "";const [y,m,d]=o.date.split("-").map(Number);return MONTHS[m-1]+" "+d+", "+y}
 function obsLabel(o,i){if(!o.date)return i===0?"Latest observation":"Observation";const t=new Date(),iso=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");return (i===0&&o.date===iso?"Today\u2019s observation":"Observation")+" \u00b7 "+obsDate(o)}
-function vObs(){return `<section class="obs-pg"><div class="wr-h rv"><h2>Observations</h2><p>One photograph a day of something I noticed. Not a photography portfolio, a record of attention.</p></div><div class="obs-grid">${OBS.map((o,i)=>`<figure class="ob rv"><img class="zoom" src="${I(o.img)}" alt="${esc(o.line)}" loading="lazy"><figcaption><span class="lab">${esc(o.date?obsDate(o):(o.place||"Undated"))}</span><p>${esc(o.line)}</p>${o.date&&o.place?`<span class="pl">${esc(o.place)}</span>`:""}${o.context?`<span class="cx">${esc(o.context)}</span>`:""}</figcaption></figure>`).join("")}</div></section>`}
+function obsWorking(ym){const a=ym+"-01",b=ym+"-31";return WORKING.filter(w=>w.from<=b&&w.to>=a)}
+function obsItem(o,mode){const meta=[o.place,o.context].filter(Boolean);
+ if(mode==="list")return `<li class="ol-row rv${o.date?"":" nd"}">${o.date?`<span class="od">${esc(obsDate(o))}</span>`:""}<img class="zoom" src="${I(o.img)}" alt="${esc(o.line)}" loading="lazy"><span class="ot"><p>${esc(o.line)}</p>${meta.length?`<span class="om">${meta.map(esc).join(" \u00b7 ")}</span>`:""}</span></li>`;
+ return `<figure class="ob rv"><img class="zoom" src="${I(o.img)}" alt="${esc(o.line)}" loading="lazy"><figcaption><span class="lab">${esc(o.date?obsDate(o):(o.place||"Undated"))}</span><p>${esc(o.line)}</p>${o.date&&o.place?`<span class="pl">${esc(o.place)}</span>`:""}${o.context?`<span class="cx">${esc(o.context)}</span>`:""}</figcaption></figure>`}
+function obsList(){const dated=OBS.filter(o=>o.date).sort((a,b)=>b.date.localeCompare(a.date)),und=OBS.filter(o=>!o.date);const groups={};dated.forEach(o=>{(groups[o.date.slice(0,7)]=groups[o.date.slice(0,7)]||[]).push(o)});
+ let h=Object.keys(groups).sort().reverse().map(ym=>{const [y,m]=ym.split("-").map(Number),w=obsWorking(ym);return `<section class="og"><div class="og-h"><h3>${MONTHS[m-1]} ${y}</h3>${w.length?`<p class="ow">Around this time I was working on ${w.map(x=>`<a href="${x.href}">${esc(x.what)}</a>`).join(" and ")}</p>`:""}</div><ol>${groups[ym].map(o=>obsItem(o,"list")).join("")}</ol></section>`}).join("");
+ if(und.length)h+=`<section class="og"><div class="og-h"><h3>Undated</h3><p class="ow">From before the daily practice began.</p></div><ol>${und.map(o=>obsItem(o,"list")).join("")}</ol></section>`;return h}
+function vObs(){let mode="gallery";try{mode=localStorage.getItem("lw-obs")||"gallery"}catch(e){}
+ return `<section class="obs-pg" data-mode="${mode}"><div class="wr-h rv"><h2>Observations</h2><p>One photograph a day of something I noticed. Not a photography portfolio, a record of attention.</p></div><div class="obs-tg" role="group" aria-label="View"><button type="button" data-v="gallery" aria-pressed="${mode==="gallery"}">Gallery</button><button type="button" data-v="list" aria-pressed="${mode==="list"}">By date</button></div><div class="obs-grid">${OBS.map(o=>obsItem(o,"gallery")).join("")}</div><div class="obs-list">${obsList()}</div></section>`}
 const PAPERS=[
 {slug:"art-in-tragedy",title:"Art in Tragedy",type:"Research paper",yr:"2025",course:"ENGL 102, University of Kansas · September 2025",
  rq:"What does a torn-out page reveal about the way art carries grief, and about its own history?",
@@ -1047,7 +1089,7 @@ function route(){
  else if(a==="writing"&&b){html=vPaper(b);r="writing";dark=false}
  else if(a==="writing"){html=vWriting();r="writing";dark=false}
  else if(a==="about"){html=vAbout();r="about";dark=false}
- else if(a==="observations"){html=vObs();r="observations"}
+ else if(a==="observations"){html=vObs();r="observations";dark=false}
  else html=vHome();
  app.innerHTML=html;scrollTo(0,0);
  if(typeof pendingScroll!=="undefined"&&pendingScroll){const id=pendingScroll;pendingScroll="";requestAnimationFrame(()=>{const el=document.getElementById(id);if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-60)})}
@@ -1113,6 +1155,7 @@ function wire(){
 }
 addEventListener("scroll",()=>onScroll&&onScroll(),{passive:true});
 addEventListener("hashchange",route);
+app.addEventListener("click",e=>{const b=e.target.closest(".obs-tg button");if(!b)return;const pg=b.closest(".obs-pg"),v=b.dataset.v;pg.dataset.mode=v;pg.querySelectorAll(".obs-tg button").forEach(x=>x.setAttribute("aria-pressed",x===b));try{localStorage.setItem("lw-obs",v)}catch(err){}pg.querySelectorAll(".rv").forEach(x=>x.classList.add("on"))});
 let pendingScroll="";
 document.querySelector('.hd nav a[data-r="home"]').addEventListener("click",e=>{e.preventDefault();const at=location.hash.replace(/^#\/?/,"");if(at===""||at==="collection"){document.getElementById("collection").scrollIntoView({behavior:"smooth"})}else{pendingScroll="collection";location.hash="#/"}});
 document.querySelector('.hd nav a[data-r="contact"]').addEventListener("click",e=>{e.preventDefault();document.getElementById("contact").scrollIntoView({behavior:"smooth"})});
