@@ -1033,13 +1033,12 @@ function panel(c,cls){
 }
 function vHome(){
  const c=CASES;
- return `<section class="hero hero2">
+ return `<section class="hero"><span class="bg" style="background-image:url(${I(OBS[0].img)})"></span>
   <div class="in"><p class="lab nm">Lauren Wheeler</p>
   <h1>The work of understanding.</h1>
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
-  <figure class="obs-frame"><a href="#/observations" aria-label="All observations"><img src="${I(OBS[0].img)}" alt="${esc(OBS[0].line)}"></a>
-  <figcaption class="obs-tag"><span class="lab">${esc(obsLabel(OBS[0],0))}</span>${OBS[0].place?`<span class="op">${esc(OBS[0].place)}</span>`:""}<span class="ol">${esc(OBS[0].line)}</span><a class="oa" href="#/observations">All observations \u2192</a></figcaption></figure></section>
+  <a class="obs-tag" href="#/observations"><span class="lab">${esc(obsLabel(OBS[0],0))}</span>${OBS[0].place?`<span class="op">${esc(OBS[0].place)}</span>`:""}<span class="ol">${esc(OBS[0].line)}</span><span class="oa">All observations \u2192</span></a></section>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
