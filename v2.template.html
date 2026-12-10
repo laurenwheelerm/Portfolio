@@ -605,7 +605,9 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .obs-pg{max-width:1200px;margin:0 auto;padding:150px var(--pad) 140px}
 .obs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 36px;align-items:start}
 .ob{margin:0}
-.ob img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);cursor:zoom-in}
+.ob img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);cursor:zoom-in;transition:filter .9s ease}
+.ob:hover img,.ob img:focus{filter:grayscale(0)}
+@media (hover:none){.ob img.in-color{filter:grayscale(0)}}
 .ob figcaption{margin-top:14px}
 .ob p{margin:8px 0 0;font:var(--body);color:var(--ink2)}
 .ob .pl,.ob .cx{display:block;margin-top:6px;font:400 13px/1.5 var(--sans);color:var(--mu)}
