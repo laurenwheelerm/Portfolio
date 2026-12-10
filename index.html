@@ -20,7 +20,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap">
 <style>
 :root{--i-redwoods:url("img/redwoods.jpg");--i-silos:url("img/silos.jpg");--i-guernica:url("img/guernica.jpg");--i-leaf:url("img/leaf.jpg");--i-prairie:url("img/prairie.jpg");--i-lake:url("img/lake.jpg");--i-barnsil:url("img/barnsil.jpg");--i-camera:url("img/camera.jpg");--i-barnflag:url("img/barnflag.jpg");--i-studio:url("img/studio.jpg");--i-rkscreens:url("img/rkscreens.png");--i-reiemail:url("img/reiemail.png");--i-tw1:url("img/tw1.png");--i-tw2:url("img/tw2.png");--i-tw3:url("img/tw3.png");--i-tw4:url("img/tw4.png");--i-twwall:url("img/twwall.jpg");--i-ogprogram:url("img/ogprogram.jpg");--i-ogthumbs:url("img/ogthumbs.jpg");--i-ttboxes:url("img/ttboxes.jpg");--i-tthand:url("img/tthand.jpg");--i-ttscreen:url("img/ttscreen.jpg");--i-ttboard:url("img/ttboard.jpg");--i-ttcards:url("img/ttcards.jpg");--i-stolen:url("img/stolen.jpg");--i-bench:url("img/bench.jpg");--i-nye:url("img/nye.jpg");--i-desk:url("img/desk.jpg");--i-sketch:url("img/sketch.jpg");--i-sunset:url("img/sunset.jpg");--i-horses:url("img/horses.jpg");--i-og:url("img/og.jpg");--i-tt:url("img/tt.jpg");--i-tw:url("img/tw.jpg");--i-walk:url("img/walk.jpg");--i-field:url("img/field.jpg");--i-um:url("img/um.jpg");}
 :root{--i-roamku:url("img/roamku.jpg");--i-vault:url("img/vault.jpg");--i-carnival:url("img/carnival.jpg");}
@@ -2112,6 +2112,65 @@ body[data-view="home"] .top{background:#131211!important;border-bottom:1px solid
 .s4-desk a:hover b{color:#E7B5A8}
 @media (max-width:860px){.s4-row{grid-template-columns:minmax(0,1fr)}.s4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s4-dn{margin-top:40px}.s4-desk li>*{grid-template-columns:minmax(0,1fr);gap:4px}.s4-scroll{display:none}.s4-eye{height:180vh}.s4-cap{right:20px}}
 @media (prefers-reduced-motion:reduce){.s4-blurb{opacity:1!important}}
+/* ===== home v5: the exhibition ===== */
+#s3,#s4{display:none!important}
+#s5{--i:#EEE9DE;--mu:#9A9385;--ru:#2E2B27;color:var(--i);font-family:"DM Sans",system-ui,sans-serif}
+#s5 .x-lab{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin:0;display:block}
+.x-ent{position:relative;height:calc(100vh - 74px);min-height:560px;overflow:hidden;background:#0D0C0B;display:grid;place-items:center}
+.x-ent-img{position:absolute;inset:0;background:linear-gradient(rgba(10,9,8,.42),rgba(10,9,8,.42)),var(--i-wyfog) center 60%/cover no-repeat;animation:xdrift 30s ease-out both}
+@keyframes xdrift{from{transform:scale(1.06)}to{transform:scale(1)}}
+.x-ent-in{position:relative;text-align:center;max-width:900px;padding:0 24px;animation:xin 1.6s .3s ease both}
+@keyframes xin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.x-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(40px,5.6vw,84px);line-height:1.04;letter-spacing:-.005em;margin:22px 0 22px;color:#F6F2EA}
+.x-sub{font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:#DAD4C8;max-width:560px;margin:0 auto 34px}
+.x-cta{display:inline-block;color:#F6F2EA;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:14px 26px;border:1px solid rgba(246,242,234,.55);transition:background .3s,color .3s}
+.x-cta:hover{background:#F6F2EA;color:#141311}
+.x-cred{position:absolute;left:clamp(20px,3vw,40px);bottom:18px;margin:0;font-size:11px;letter-spacing:.04em;color:rgba(246,242,234,.7)}
+.x-intro{max-width:640px;margin:0 auto;padding:clamp(110px,14vw,180px) 24px 70px}
+.x-dc{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(26px,2.6vw,34px);line-height:1.3;font-weight:400;margin:18px 0 26px;color:#F6F2EA}
+.x-dc::first-letter{float:left;font-size:3.1em;line-height:.82;padding:6px 12px 0 0;font-weight:300}
+.x-body{font-size:17px;line-height:1.75;color:#CFC8BA;margin:0}
+.x-how{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;max-width:1240px;margin:40px auto 0;padding:34px clamp(20px,3vw,40px) 0;border-top:1px solid var(--ru)}
+.x-how b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:26px;margin:10px 0 6px;color:#F6F2EA}
+.x-how p{margin:0;font-size:14px;line-height:1.55;color:#B8B1A3}
+.x-quote{max-width:900px;margin:clamp(120px,14vw,200px) auto;padding:0 24px;text-align:center}
+.x-quote blockquote{margin:0 0 18px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(30px,3.6vw,52px);line-height:1.18;color:#F6F2EA}
+.x-sec{max-width:1240px;margin:0 auto 34px!important;padding:12px clamp(20px,3vw,40px) 0;border-top:1px solid var(--ru)}
+.x-inv{display:block;color:var(--i);text-decoration:none}
+.x-inv b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(34px,3.6vw,54px);line-height:1.04;margin:14px 0 14px;color:#F6F2EA}
+.x-inv i{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(20px,1.7vw,24px);line-height:1.4;color:#DAD4C8;max-width:30ch}
+.x-p{display:block;font-size:15px;line-height:1.65;color:#B8B1A3;margin-top:16px;max-width:42ch}
+.x-enter{display:inline-block;margin-top:26px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#F6F2EA;border-bottom:1px solid #6B655A;padding-bottom:4px;transition:border-color .3s,color .3s}
+.x-inv:hover .x-enter,.x-art .x-enter:hover{border-color:#E7B5A8;color:#E7B5A8}
+.x-inv-img{display:block;background:#1B1A17 center/cover no-repeat;transition:transform 1.2s ease}
+.x-full{position:relative;height:min(92vh,900px);overflow:hidden;margin-bottom:clamp(120px,14vw,190px)}
+.x-full .x-inv-img{position:absolute;inset:0;background-image:linear-gradient(rgba(10,9,8,.15),rgba(10,9,8,.62))!important}
+.x-full .x-inv-img{background:linear-gradient(180deg,rgba(10,9,8,0) 40%,rgba(10,9,8,.78)),var(--i-ulb-hero) center/cover no-repeat!important}
+.x-full:hover .x-inv-img{transform:scale(1.015)}
+.x-full .x-inv-txt{position:absolute;left:clamp(20px,5vw,80px);bottom:clamp(36px,6vw,80px);max-width:720px}
+.x-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;max-width:1240px;margin:0 auto clamp(120px,14vw,190px);padding:0 clamp(20px,3vw,40px)}
+.x-rev .x-fig{order:2}
+.x-fig{display:block;overflow:hidden}
+.x-split:hover .x-inv-img{transform:scale(1.02)}
+.x-cap{margin-top:12px!important;letter-spacing:.06em!important;text-transform:none!important;font-size:12px!important}
+.x-art{display:grid;grid-template-columns:minmax(0,320px) minmax(0,380px);gap:40px;align-items:end;justify-content:center;margin:0 auto clamp(120px,14vw,190px);padding:0 24px}
+.x-art-img{display:block;background:#1B1A17 center/cover no-repeat}
+.x-art figcaption b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:30px;margin:10px 0 8px;color:#F6F2EA}
+.x-art figcaption>span:not(.x-lab){display:block;font-size:15px;line-height:1.6;color:#B8B1A3}
+.x-art .x-enter{text-decoration:none}
+.x-type{max-width:1240px;margin:0 auto clamp(120px,14vw,190px);padding:clamp(60px,7vw,100px) clamp(20px,5vw,80px);border:1px solid var(--ru)}
+.x-now{max-width:1240px;margin:0 auto;padding:0 clamp(20px,3vw,40px) clamp(100px,12vw,160px)}
+.x-now ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--ru)}
+.x-now li>b,.x-now li{display:block}
+.x-now li{border-bottom:1px solid var(--ru)}
+.x-now li>a,.x-now li:not(:has(a)){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:18px 0;color:var(--i);text-decoration:none;align-items:baseline}
+.x-now b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:24px;color:#F6F2EA}
+.x-now span{font-size:15px;color:#B8B1A3}
+.x-now a:hover b{color:#E7B5A8}
+.x-rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+.x-rv.x-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.x-rv{opacity:1;transform:none;transition:none}.x-ent-img,.x-ent-in{animation:none}}
+@media (max-width:860px){.x-how{grid-template-columns:repeat(2,minmax(0,1fr))}.x-split,.x-rev{grid-template-columns:minmax(0,1fr)}.x-rev .x-fig{order:0}.x-art{grid-template-columns:minmax(0,1fr)}.x-now li>a,.x-now li:not(:has(a)){grid-template-columns:minmax(0,1fr);gap:4px}.x-full{height:80vh}}
 </style>
 
 <header class="top" id="topbar">
@@ -2130,6 +2189,61 @@ body[data-view="home"] .top{background:#131211!important;border-bottom:1px solid
 
 <!-- HOME -->
 <section class="view" id="v-home">
+  <div id="s5">
+    <header class="x-ent">
+      <span class="x-ent-img" role="img" aria-label="Fog lifting off a meadow below the Teton Range, a lone horse grazing"></span>
+      <div class="x-ent-in">
+        <p class="x-lab">An exhibition by Lauren Wheeler</p>
+        <h1 class="x-h1">A collection of questions, observations, and the work they became.</h1>
+        <p class="x-sub">Projects spanning healthcare, storytelling, identity, and interaction design, all rooted in curiosity about how people experience the world.</p>
+        <a class="x-cta" href="#x-start" onclick="document.getElementById('x-start').scrollIntoView({behavior:'smooth'});return false">Explore the Collection</a>
+      </div>
+      <p class="x-cred">Grand Teton National Park, Wyoming · Photograph by Lauren Wheeler</p>
+    </header>
+
+    <section class="x-intro x-rv" id="x-start">
+      <p class="x-lab">Introduction</p>
+      <p class="x-dc">This is a collection of projects, observations, and ongoing curiosities exploring people, systems, care, memory, and experience.</p>
+      <p class="x-body">I'm a designer at the University of Kansas, and most of my work starts the same way: something small doesn't sit right, or makes me curious, and I can't let it go. A count at the pharmacy that's off by one. A page torn from a book in an antique store. A highway I've driven my whole life. What follows is what I found when I kept looking.</p>
+    </section>
+
+    <section class="x-how x-rv" aria-label="How I work">
+      <div><span class="x-lab">I</span><b>Pay attention</b><p>To the small things most people walk past.</p></div>
+      <div><span class="x-lab">II</span><b>Ask questions</b><p>Usually one more than anyone expects.</p></div>
+      <div><span class="x-lab">III</span><b>Follow curiosity</b><p>Into archives, antique stores, and government reports.</p></div>
+      <div><span class="x-lab">IV</span><b>Collect evidence</b><p>Notes, photographs, sources, and people's own words.</p></div>
+      <div><span class="x-lab">V</span><b>Make something</b><p>An experience built from what I learned.</p></div>
+    </section>
+
+    <figure class="x-quote x-rv"><blockquote>Most people don't need more information. They need someone to make sense of it.</blockquote><figcaption class="x-lab">From my notebook</figcaption></figure>
+
+    <p class="x-lab x-sec x-rv">The investigations</p>
+
+    <a class="x-inv x-full x-rv" href="#p-from-dust">
+      <span class="x-inv-img" style="background-image:var(--i-ulb-hero)"></span>
+      <span class="x-inv-txt"><span class="x-lab">Investigation 01 · Memory, identity, existence</span><b>The Universe Looking Back at Itself</b><i>What had to happen, from the first second of the universe, for one person in Atchison, Kansas, to exist?</i><span class="x-enter">Enter the investigation</span></span>
+    </a>
+
+    <a class="x-inv x-split x-rv" href="#p-unmarked-mile">
+      <span class="x-fig"><span class="x-inv-img" style="background-image:var(--i-umnotes);aspect-ratio:984/757"></span><span class="x-lab x-cap">Notebook wireframes beside DEA and HIDTA maps</span></span>
+      <span class="x-inv-txt"><span class="x-lab">Investigation 02 · Systems, people, care</span><b>The Unmarked Mile</b><i>What happens when fentanyl takes the off-ramp into a small Kansas town?</i><span class="x-p">A team investigation that started with government reports and ended with the people inside the numbers.</span><span class="x-enter">Enter the investigation</span></span>
+    </a>
+
+    <figure class="x-art x-rv"><span class="x-art-img" style="background-image:var(--i-rrolympus);aspect-ratio:834/1004"></span><figcaption><span class="x-lab">From the collection</span><b>Grandpa's Olympus-35</b><span>Film camera, from his Air Force days in Alaska. The camera that taught me to look slowly.</span><a class="x-enter" href="#reading-room">More field notes</a></figcaption></figure>
+
+    <a class="x-inv x-split x-rev x-rv" href="#p-the-page">
+      <span class="x-fig"><span class="x-inv-img" style="background-image:var(--i-guernica);aspect-ratio:1576/1134"></span><span class="x-lab x-cap">Found at Backroad Atlas, an antique store in Atchison</span></span>
+      <span class="x-inv-txt"><span class="x-lab">Investigation 03 · Memory, grief, art</span><b>Art in Tragedy</b><i>Where did a page torn from a book come from, and why did it make me feel something again?</i><span class="x-p">Guernica on one side, The Blue Owl on the other, and a page number that led to libraries, archives, and the woman who sold it to me.</span><span class="x-enter">Enter the investigation</span></span>
+    </a>
+
+    <a class="x-inv x-type x-rv" href="#p-ear-tag">
+      <span class="x-inv-txt"><span class="x-lab">Investigation 04 · Care, systems, family · In progress</span><b>FLINT</b><i>What if an ear tag carried an animal's whole story, not just a number?</i><span class="x-p">A livestock platform for the farm families I come from. I'm in the middle of this one, so follow along.</span><span class="x-enter">Follow the investigation</span></span>
+    </a>
+
+    <section class="x-now x-rv"><p class="x-lab">Ongoing curiosities</p>
+      <ul><li><b>When data misleads</b><span>The same numbers, told dishonestly and then honestly.</span></li><li><b>Healthcare service design</b><span>Confidential for now. More when I can share it.</span></li><li><a href="#archive"><b>The full archive</b><span>Studio work, identities, apps, and photography.</span></a></li><li><a href="#my-story"><b>About Lauren</b><span>Where the curiosity comes from.</span></a></li></ul>
+    </section>
+  </div>
   <div id="s4">
     <header class="s4-intro">
       <p class="s4-k">Lauren Wheeler — Lawrence, Kansas</p>
@@ -3341,6 +3455,10 @@ const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function f(){const r=sec.getBoundingClientRect(),h=sec.offsetHeight-innerHeight;let t=Math.min(1,Math.max(0,-r.top/Math.max(1,h)));
 if(!red)img.style.transform="scale("+(1+t*1.6).toFixed(3)+")";bl.style.opacity=red?1:Math.min(1,Math.max(0,(t-.35)/.25)).toFixed(2);img.style.opacity=(1-Math.max(0,t-.35)*0.9).toFixed(2)}
 addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})();
+</script>
+<script>
+(function(){const els=document.querySelectorAll(".x-rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("x-on"));return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("x-on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});els.forEach(e=>io.observe(e))})();
 </script>
 </body>
 </html>
