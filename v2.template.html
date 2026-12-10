@@ -297,7 +297,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 /* ===== case study exhibits ===== */
 .pq{border:0!important;padding:20px 24px!important;margin:110px auto!important}
 .pq p{font:300 clamp(30px,3.4vw,50px)/1.22 var(--serif)}
-.next b{font:400 clamp(40px,5vw,76px)/1.02 var(--sans)!important;letter-spacing:-.02em}
+
 .todo{max-width:680px;margin:10px auto 34px;padding:18px 22px;border:1px dashed #3A3A3A!important;border-left:1px dashed #3A3A3A!important;background:#0B0B0B;color:#8A8A8A;font:400 14px/1.6 var(--sans)}
 .todo b{display:flex;align-items:center;gap:10px;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6A6A6A;margin-bottom:10px}
 .todo b::before{content:"+";display:grid;place-items:center;width:16px;height:16px;border:1px solid #4A4A4A;border-radius:50%;font-size:12px;letter-spacing:0}
@@ -314,12 +314,10 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-um .case-body{position:relative}
 .t-um .case-body::before{display:none;content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) * .5);width:0;border-left:2px dashed rgba(255,255,255,.14)}
 /* per-project heroes */
-@font-face{font-family:"FLINT Archivo";src:url(flint-site/fonts/archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-.t-flint .cs-hero h1{font-family:"FLINT Archivo",var(--sans);font-weight:900;font-stretch:112%;font-size:clamp(64px,10vw,168px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 22px}
 .t-flint .cs-hero{background:linear-gradient(to top,rgba(30,34,37,.75),rgba(30,34,37,0) 55%)}
 .t-flint .cs-hero{place-items:end start;text-align:left;padding:120px var(--pad) 90px}
 .t-flint .cs-hero .q{margin:0}
-.t-um .cs-hero h1,.t-data .cs-hero h1,.t-ulb .cs-hero h1{font:400 clamp(52px,7.6vw,124px)/.98 var(--sans);letter-spacing:-.03em}
+
 .t-um .cs-hero{place-items:center start;text-align:left;padding:120px var(--pad)}
 .t-um .cs-hero .q{margin:0}
 .cs-hero.inv .bg{filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)}
@@ -453,15 +451,15 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 /* each gallery hangs differently */
 .t-flint .ch-h,.t-um .ch-h,.t-data .ch-h{max-width:1200px;text-align:left;padding:0 var(--pad)}
 .t-flint .ch-h{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:baseline;border-top:1px solid #CFCFCA;padding-top:28px;margin-bottom:60px}
-.t-flint .ch-h h2{margin:0;font:400 clamp(34px,3.8vw,56px)/1.08 var(--sans);letter-spacing:-.02em;max-width:820px}
+.t-flint .ch-h h2{margin:0;max-width:820px}
 .t-flint .col{margin:0 0 0 max(24px,calc((100% - 1200px)/2 + var(--pad) + 244px));padding:0}
 .t-flint .pq{text-align:left;max-width:1200px;padding-left:calc(var(--pad) + 244px)!important}
-.t-um .ch-h h2{font:500 clamp(40px,5vw,78px)/1 var(--sans);letter-spacing:-.025em;max-width:900px}
+.t-um .ch-h h2{max-width:900px}
 .t-um .col{margin:0 auto 0 max(24px,calc((100% - 1200px)/2 + var(--pad)));padding:0}
 .t-um .pq{text-align:left;max-width:1000px;margin-left:max(24px,calc((100% - 1200px)/2 + var(--pad)))!important}
-.t-um .pq p{font:500 clamp(28px,3vw,44px)/1.2 var(--sans);letter-spacing:-.015em}
+
 .t-data .ch-h{text-align:right;margin-left:auto;margin-right:auto}
-.t-data .ch-h h2{margin-left:auto;max-width:860px;font:400 clamp(34px,4vw,60px)/1.08 var(--sans);letter-spacing:-.02em}
+.t-data .ch-h h2{margin-left:auto;max-width:860px}
 .t-data .col{margin:0 max(24px,calc((100% - 1200px)/2 + var(--pad))) 0 auto;padding:0}
 .t-data .ch{border-top:1px solid #1C1C1C}
 .t-data .todo{margin-right:max(24px,calc((100% - 1200px)/2 + var(--pad)));margin-left:auto}
@@ -531,6 +529,20 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 @media (max-width:820px){.cpt{grid-template-columns:1fr;gap:10px}}
 .t-flint .cpt h3{color:var(--fl-ink)}.t-flint .cpt p{color:#2E3438}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#gate p.line,#gate .btn{opacity:1}.pn.full .im{opacity:1}}
+
+/* ===== Type system =====
+   Display: DM Sans 400, tight, sentence case. Reading text: Cormorant Garamond. Labels: DM Sans 500 caps. */
+:root{--d1:400 clamp(46px,6.6vw,104px)/1.02 var(--sans);--d2:400 clamp(32px,3.6vw,54px)/1.1 var(--sans);--d3:400 clamp(24px,2.1vw,30px)/1.18 var(--sans);--lead:400 clamp(20px,1.75vw,25px)/1.5 var(--serif);--body:400 clamp(19px,1.45vw,21px)/1.66 var(--serif);--h5:500 16px/1.35 var(--sans)}
+.hero h1,.cs-hero h1,.abp h1,.pp h1,.pp2 h1,.next b{font:var(--d1);letter-spacing:-.03em;text-transform:none}
+.hero h1{margin:18px 0 22px}
+.ch-h h2,.coll-h h2,.wr h2,.ab-h,.pn.full h3,.ft-h,.pq p,.sheet-full .hd2 h2{font:var(--d2);letter-spacing:-.02em;text-transform:none}
+.ft .mail{font:var(--d2);letter-spacing:-.02em}
+.pn h3,.pn:not(.full) h3,.pn.sm h3,.rows b,.sheet b,.cpt h3,.pg b,#card b,.ab .big{font:var(--d3);letter-spacing:-.015em;text-transform:none}
+.hero .sub,.cs-hero .q,.pp .q,.pp2 .q,.abp .lead,.bf-ask blockquote,.pn p.q,.pg p:not(.lab),.mine blockquote{font:var(--lead)}
+.col p,.abp p.b,.sc-s .card p:not(.lab),.cpt p,.rs-trail span,.lgd dd{font:var(--body)}
+.lgd dt,.tl li b,.rs-trail b,.wl b,.sws b{font:var(--h5)}
+#gate p.line #gline{display:block;font:300 clamp(30px,3.4vw,48px)/1.2 var(--serif);letter-spacing:0;color:#FFFFFF}
+#gate p.line{max-width:760px}
 </style>
 </head>
 <body>
@@ -561,7 +573,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 <script>
 const DIMS=__DIMS__;
 /* Entrance phrases. Lauren will send these; one shows per day, in order. */
-const PHRASES=[["The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.","Marcel Proust"],["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
+const PHRASES=[["What does it mean to truly understand something?",""],["The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.","Marcel Proust"],["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
 const OLD_PHRASES=[["Placeholder: today\u2019s quote goes here. Lauren will add a new one for each day.","Author name"]];
 const I=k=>`img/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
