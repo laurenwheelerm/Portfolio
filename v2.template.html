@@ -1022,11 +1022,12 @@ lb.addEventListener("click",()=>lb.hidden=true);addEventListener("keydown",e=>{i
 /* entrance */
 (function(){const g=document.getElementById("gate"),ph=PHRASES[0];document.getElementById("gline").textContent=ph[0];document.getElementById("gby").textContent=ph[1]?"\u2014 "+ph[1]:"";
  let seen=false;
- const h=location.hash;if(!seen&&(h===""||h==="#"||h==="#/")){g.hidden=false;document.documentElement.style.overflow="hidden"}
+ const h=location.hash;try{history.scrollRestoration="manual"}catch(e){}
+ if(!seen&&(h===""||h==="#"||h==="#/")){g.hidden=false;scrollTo(0,0);document.documentElement.style.overflow="hidden"}
  const pre=["mehero","ulb-hero","umbreath","mecar2"];let got=0;const t0=Date.now();
  const tick=()=>{got++;document.getElementById("gbar").style.width=(got/pre.length*100)+"%";if(got===pre.length)setTimeout(()=>g.classList.add("ready"),Math.max(600,3200-(Date.now()-t0)))};
  pre.forEach(k=>{const im=new Image();im.onload=im.onerror=tick;im.src=I(k)});setTimeout(()=>g.classList.add("ready"),9000);
- let done=false;const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem("lw-in","1")}catch(e){}g.classList.add("out");document.documentElement.style.overflow="";setTimeout(()=>g.hidden=true,1300)};
+ let done=false;const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem("lw-in","1")}catch(e){}document.documentElement.style.overflow="";scrollTo({top:0,left:0,behavior:"instant"});g.classList.add("out");setTimeout(()=>g.hidden=true,1300)};
  document.getElementById("genter").addEventListener("click",finish)})();
 route();
 </script>
