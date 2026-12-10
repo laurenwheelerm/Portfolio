@@ -460,6 +460,37 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .lgd dt{font:500 15px/1.3 var(--sans);color:#FFFFFF;margin-bottom:8px}
 .lgd dd{margin:0;font:400 16px/1.5 var(--serif);color:#A8A8A8}
 @media (max-width:820px){.lgd{grid-template-columns:1fr 1fr}}
+
+/* home is black and white; the projects are in color */
+.pn .im{filter:grayscale(1)}
+.hero .bg{filter:grayscale(1) contrast(1.1) brightness(.95)}
+.hero .lab.nm{color:#E6E6E6;margin-bottom:6px}
+/* The Unmarked Mile: its own paper-and-slate-blue room */
+.t-um{--um-bg:#EFEBE3;--um-ink:#1F2328;--um-mu:#6B6A66;--um-acc:#3E6E8E;--um-rule:#D8D2C6}
+.t-um .cs-hero{background:var(--um-bg)}
+.t-um .cs-hero .bg{filter:none}
+.t-um .cs-hero .bg::after{background:linear-gradient(90deg,rgba(239,235,227,.97) 0%,rgba(239,235,227,.82) 45%,rgba(239,235,227,.15) 100%)}
+.t-um .cs-hero h1{color:var(--um-ink)}.t-um .cs-hero .q{color:#3A3D42}.t-um .cs-hero .cred{color:var(--um-mu)}
+.t-um .case-body,.t-um .wl-wrap,.t-um .chn{background:var(--um-bg)}
+.t-um .wl-wrap{max-width:none}.t-um .wl{background:#FFFFFF;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.t-um .chn .bar{background:var(--um-acc)}
+.t-um .ch-h h2,.t-um .pq p{color:var(--um-ink)}
+.t-um .ch-h .lab{color:var(--um-acc)}
+.t-um .col p{color:#2E3135}.t-um .dc::first-letter{color:var(--um-acc)}
+.t-um .lab{color:var(--um-mu)}
+.t-um .todo{background:#F7F4EE;border-color:#C9C1B2!important;color:#6B6A66}.t-um .todo b{color:#8A857B}.t-um .todo b::before{border-color:#AAA295}
+.t-um .phd .box,.t-um .sc-fig .box{background:#E6E1D6;border-color:#C9C1B2;color:#7A766D}
+.t-um .add{background:#F7F4EE;border-color:#C9C1B2;color:#6B6A66}
+.t-um .bf-ask blockquote{color:var(--um-ink)}.t-um .bf-d,.t-um .bf-d div{border-color:var(--um-rule)}.t-um .bf-d dd{color:#3A3D42}
+.t-um .tl ol{border-color:#BDB5A6}.t-um .tl li b{color:var(--um-ink)}.t-um .tl li::before{background:var(--um-bg);border-color:var(--um-acc)}.t-um .tl li:last-child::before{background:var(--um-acc)}.t-um .tl li span{border-color:#C9C1B2;color:#8A857B}
+.t-um .note{border-color:var(--um-rule);color:#3A3D42}
+.t-um .sc-fig{background:var(--um-bg)}.t-um .sc-s .card{background:rgba(255,255,255,.95);border-color:var(--um-rule)}.t-um .sc-s .card p:not(.lab){color:#222}
+.t-um figcaption{color:var(--um-mu)}
+.t-um .lv-frame{background:#E6E1D6;border-color:#C9C1B2;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.t-um .lv-out a{color:var(--um-acc)}
+.t-um .btn{color:var(--um-ink);border-color:rgba(31,35,40,.4)}
+.t-um .cta .btn:hover,.t-um .lv-cover .btn:hover{background:var(--um-acc);border-color:var(--um-acc);color:#fff}
+.t-um .sc-fig .f.inv img{filter:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#gate p.line,#gate .btn{opacity:1}.pn.full .im{opacity:1}}
 </style>
 </head>
@@ -469,11 +500,10 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
   <span class="gbar" aria-hidden="true"><i id="gbar"></i></span>
   <button class="btn" id="genter" type="button">View the collection</button>
   <p class="lab name">Lauren Wheeler</p>
-  <div id="card" role="button" tabindex="0" aria-label="Continue"><b>I'm Lauren Wheeler.</b><span>I follow questions wherever they lead.</span></div>
 </div>
 <header class="hd" id="hd">
   <a class="logo" href="#/">Lauren Wheeler</a>
-  <nav aria-label="Main"><a href="#/" data-r="home">Work</a><a href="#/writing" data-r="writing">Writing</a><a href="#/about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#/" data-r="home">Work</a><a href="#/writing" data-r="writing">Writings</a><a href="#/about" data-r="about">About</a><a href="#contact" data-r="contact">Contact</a></nav>
 </header>
 <main id="app"></main>
 <footer class="ft" id="contact">
@@ -492,7 +522,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 <script>
 const DIMS=__DIMS__;
 /* Entrance phrases. Lauren will send these; one shows per day, in order. */
-const PHRASES=[["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
+const PHRASES=[["The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.","Marcel Proust"],["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
 const OLD_PHRASES=[["Placeholder: today\u2019s quote goes here. Lauren will add a new one for each day.","Author name"]];
 const I=k=>`img/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -546,7 +576,7 @@ const CASES=[
   ["todo","What you learned, what viewers said when they found the eye, and what you would do next with this piece."],
   ["cta"]]]
  ]},
-{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"Photograph by Lauren Wheeler",
+{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd",theme:"flint",heroPos:"12% 50%",cred:"Photograph by Lauren Wheeler",
  blurb:"An ear tag holds a number. I'm designing what it could hold instead: ownership, health, and sale history that follow an animal for life, without changing the tools producers already trust.",
  brief:{h:"Where it started.",ask:"?Was FLINT a class brief or your own idea? If it was assigned, paste the prompt. If it's self-initiated, write the question you gave yourself.",
   rows:[["Context","?Course, studio, or independent project"],["Timeline","?When you started and when it's due"],["Asked to make","?Deliverables: app, service blueprint, physical product, pitch?"],["Constraints","?What couldn't change (existing tags, readers, regulations, budget)"],["Status","In progress"]],
@@ -579,7 +609,7 @@ const CASES=[
   ["note","This investigation is in progress. The research, the prototypes, and what I learn along the way will be added here as the work develops."],
   ["todo","What you've learned so far, what you'll test next, and any feedback from producers."]]]
  ]},
-{slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"umroads",inv:true,
+{slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"umroads",
  blurb:"Fentanyl reaches small towns the same way everything else does: down the interstate. With two teammates, I followed it from where it's made to the off-ramp, and to who it takes, in a five-chapter story built from CDC, DEA, and HIDTA data.",
  brief:{h:"What was asked.",ask:"?The assignment prompt, word for word, or as close as you remember it.",
   rows:[["Course","?Course name and number"],["Team","With Rebecca Rice and Kaden Gillam"],["Timeline","?How many weeks, start to turn-in"],["Asked to make","?What the brief required (scrollytelling? a topic list?)"],["My role","?What you owned: research, design, build, writing"]],
@@ -676,19 +706,19 @@ const PAPERS=[
 
 /* ---------- views ---------- */
 function panel(c,cls){
- const bg=c.hero||c.panel;
+ const bg=c.panel||c.hero;
  const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})${bg==="flint-herd"?";background-position:12% 50%":""}`:"";
  return `<a class="pn ${cls}${bg?"":" typ"}${c.panel==="umroads"?" inv":""} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
  <span class="tx"><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Confidential</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
 function vHome(){
  const c=CASES;
- return `<section class="hero"><span class="bg">${["wyfog","wybarn","wycanoe","wyhouse"].map((k,i)=>`<span class="sl${i?"":" on"}" style="background-image:url(${I(k)})"></span>`).join("")}</span>
-  <div class="in">
+ return `<section class="hero"><span class="bg" style="background-image:url(${I("mehero")})"></span>
+  <div class="in"><p class="lab nm">Lauren Wheeler</p>
   <h1>The work of understanding.</h1>
-  <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
+  <p class="sub">Through research, observation, and interaction design, I explore the stories, systems, and connections that shape how we experience the world.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
-  <p class="cred">Grand Teton National Park, Wyoming · Photographs by Lauren Wheeler</p></section>
+  <p class="cred">The Flint Hills, Kansas</p></section>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
@@ -699,7 +729,7 @@ function vHome(){
   <p class="s">I study Interaction Design at the University of Kansas and work across research, product, and visual design.</p><a class="btn" href="#/about">More about me</a></div></section>`;
 }
 function writingList(onHome){
- return `<section class="wr"><p class="lab rv">Writing</p><h2 class="rv">Research papers</h2><div class="papers">${PAPERS.map((p,i)=>`<a class="paper rv" href="#/writing/${p.slug}"><span class="sheet"><b>${esc(p.title)}</b><span class="by">Lauren Wheeler<br>University of Kansas</span>${p.imgs?`<span class="thumb" style="background-image:url(${I(p.imgs[0][0])})"></span>`:`<span class="lines"></span>`}</span><span class="d">${esc(p.d)}</span><span class="go">Read the paper →</span></a>`).join("")}</div></section>`;
+ return `<section class="wr"><h2 class="rv">Writings</h2><div class="papers">${PAPERS.map((p,i)=>`<a class="paper rv" href="#/writing/${p.slug}"><span class="sheet"><b>${esc(p.title)}</b><span class="by">Lauren Wheeler<br>University of Kansas</span>${p.imgs?`<span class="thumb" style="background-image:url(${I(p.imgs[0][0])})"></span>`:`<span class="lines"></span>`}</span><span class="d">${esc(p.d)}</span><span class="go">Read the paper →</span></a>`).join("")}</div></section>`;
 }
 function block(b,c){
  const t=b[0];
@@ -811,7 +841,7 @@ function route(){
  else html=vHome();
  app.innerHTML=html;scrollTo(0,0);
  document.querySelectorAll(".hd nav a").forEach(x=>x.classList.toggle("cur",x.dataset.r===r&&r!=="home"));
- hd.dataset.over=dark?"1":"";setHd();wire();
+ hd.dataset.over=dark&&!app.querySelector(".t-um")?"1":"";setHd();wire();
  document.title=r==="home"?"Lauren Wheeler · The Work of Understanding":(app.querySelector("h1")?.textContent+" · Lauren Wheeler");
 }
 function setHd(){hd.classList.toggle("solid",!hd.dataset.over||scrollY>innerHeight*.6)}
@@ -852,7 +882,7 @@ function wire(){
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
  app.querySelectorAll(".rv").forEach(e=>io.observe(e));
  app.querySelectorAll(".rd").forEach(desk);
- {const sl=[...app.querySelectorAll(".hero .sl")];if(sl.length>1&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let k=0;clearInterval(window._shuf);window._shuf=setInterval(()=>{if(!document.body.contains(sl[0]))return clearInterval(window._shuf);sl[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on")},7000)}}
+{const sl=[];if(sl.length>1&&!matchMedia("(prefers-reduced-motion:reduce)").matches){let k=0;clearInterval(window._shuf);window._shuf=setInterval(()=>{if(!document.body.contains(sl[0]))return clearInterval(window._shuf);sl[k].classList.remove("on");k=(k+1)%sl.length;sl[k].classList.add("on")},7000)}}
  app.querySelectorAll("[data-live]").forEach(b=>b.addEventListener("click",()=>{const f=document.createElement("iframe");f.src=b.dataset.live;f.title="Live project";f.allow="fullscreen";f.loading="lazy";const fr=b.closest(".lv-frame");fr.innerHTML="";fr.appendChild(f)}));
  app.querySelectorAll(".sc").forEach(sc=>{const fs=[...sc.querySelectorAll(".f")];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.s;fs.forEach((f,j)=>f.classList.toggle("on",j===k))}}),{rootMargin:"-45% 0px -45% 0px"});sc.querySelectorAll(".sc-s").forEach(x=>so.observe(x))});
  app.querySelectorAll("[data-reveal]").forEach(r=>r.addEventListener("input",()=>r.previousElementSibling.style.setProperty("--t",r.value/100)));
@@ -878,15 +908,14 @@ const lb=document.getElementById("lb");
 app.addEventListener("click",e=>{const im=e.target.closest("img.zoom");if(!im)return;lb.querySelector("img").src=im.src;lb.querySelector("img").alt=im.alt;lb.querySelector("p").textContent=im.alt;lb.hidden=false});
 lb.addEventListener("click",()=>lb.hidden=true);addEventListener("keydown",e=>{if(e.key==="Escape")lb.hidden=true});
 /* entrance */
-(function(){const g=document.getElementById("gate"),ph=(()=>{let last=-1;try{last=+localStorage.getItem("lw-q")}catch(e){}let k=Math.floor(Math.random()*PHRASES.length);if(PHRASES.length>1&&k===last)k=(k+1)%PHRASES.length;try{localStorage.setItem("lw-q",k)}catch(e){}return PHRASES[k]})();document.getElementById("gline").textContent=ph[0];document.getElementById("gby").textContent=ph[1]?"\u2014 "+ph[1]:"";
+(function(){const g=document.getElementById("gate"),ph=PHRASES[0];document.getElementById("gline").textContent=ph[0];document.getElementById("gby").textContent=ph[1]?"\u2014 "+ph[1]:"";
  let seen=false;
  const h=location.hash;if(!seen&&(h===""||h==="#"||h==="#/")){g.hidden=false;document.documentElement.style.overflow="hidden"}
- const pre=["wyfog","ulb-hero","umbreath","mecar2"];let got=0;const t0=Date.now();
+ const pre=["mehero","ulb-hero","umbreath","mecar2"];let got=0;const t0=Date.now();
  const tick=()=>{got++;document.getElementById("gbar").style.width=(got/pre.length*100)+"%";if(got===pre.length)setTimeout(()=>g.classList.add("ready"),Math.max(600,3200-(Date.now()-t0)))};
  pre.forEach(k=>{const im=new Image();im.onload=im.onerror=tick;im.src=I(k)});setTimeout(()=>g.classList.add("ready"),9000);
  let done=false;const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem("lw-in","1")}catch(e){}g.classList.add("out");document.documentElement.style.overflow="";setTimeout(()=>g.hidden=true,1300)};
- document.getElementById("genter").addEventListener("click",()=>{g.classList.add("title");setTimeout(finish,4200)});
- document.getElementById("card").addEventListener("click",finish);document.getElementById("card").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")finish()})})();
+ document.getElementById("genter").addEventListener("click",finish)})();
 route();
 </script>
 </body>
