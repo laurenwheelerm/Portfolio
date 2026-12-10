@@ -849,7 +849,7 @@ function block(b,c){
  if(t==="live")return `<div class="live rv"><p class="lab">${esc(b[1])}</p><div class="lv-frame${b[4]?" "+b[4]:""}">${b[2]?`<div class="lv-cover"><button class="btn" type="button" data-live="${esc(b[2])}">Explore it here</button><p>${esc(b[3]||"")}</p></div>`:`<div class="lv-cover ph"><b>Placeholder</b><span>${esc(b[3])}</span></div>`}</div>${b[2]?`<p class="lv-out"><a href="${esc(b[2])}" target="_blank" rel="noopener">Or open it full screen ↗</a></p>`:""}</div>`;
  if(t==="mine")return `<figure class="mine rv"><p class="lab">From my process notes</p><blockquote>${esc(b[1])}</blockquote></figure>`;
  if(t==="sw")return `<div class="sws rv">${b[1].map(x=>`<div><span style="background:${x[1]}"></span><b>${esc(x[0])}</b><i>${x[1]}</i><em>${esc(x[2])}</em></div>`).join("")}</div>`;
- if(t==="vid")return `<figure class="fg wide rv"><video src="${esc(b[1])}" controls playsinline preload="metadata" style="width:100%;display:block;background:#000"></video><figcaption>${esc(b[2])}</figcaption></figure>`;
+ if(t==="vid")return `<figure class="fg wide rv"><video src="${esc(b[1])}" controls playsinline preload="metadata" onerror="this.closest('figure').remove()" style="width:100%;display:block;background:#000"></video><figcaption>${esc(b[2])}</figcaption></figure>`;
  if(t==="concept")return `<div class="cpt rv"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div>`;
  if(t==="todo")return `<div class="todo rv"><b>To write</b>${esc(b[1])}</div>`;
  if(t==="cta")return c.link?`<p class="cta rv"><a class="btn" href="${c.link[1]}" target="_blank" rel="noopener">${esc(c.link[0])} ↗</a></p>`:"";
