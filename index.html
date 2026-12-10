@@ -2171,6 +2171,55 @@ body[data-view="home"] .top{background:#131211!important;border-bottom:1px solid
 .x-rv.x-on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.x-rv{opacity:1;transform:none;transition:none}.x-ent-img,.x-ent-in{animation:none}}
 @media (max-width:860px){.x-how{grid-template-columns:repeat(2,minmax(0,1fr))}.x-split,.x-rev{grid-template-columns:minmax(0,1fr)}.x-rev .x-fig{order:0}.x-art{grid-template-columns:minmax(0,1fr)}.x-now li>a,.x-now li:not(:has(a)){grid-template-columns:minmax(0,1fr);gap:4px}.x-full{height:80vh}}
+/* ===== home v6: gate + Snow Fall chapters ===== */
+*,*::before,*::after{font-style:normal!important}
+#s3,#s4,#s5{display:none!important}
+#gate{position:fixed;inset:0;z-index:10000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:24px;text-align:center;transition:opacity 1.2s ease}
+#gate[hidden]{display:none}
+#gate.g-out{opacity:0;pointer-events:none}
+.g-line{margin:0;max-width:640px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(20px,2vw,26px);line-height:1.4;color:#E9E4D8;opacity:0;animation:gfade 2.4s .5s ease forwards}
+.g-btn{font:500 11px/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#E9E4D8;background:none;border:1px solid rgba(233,228,216,.4);padding:15px 26px;cursor:pointer;opacity:0;animation:gfade 2s 1.6s ease forwards;transition:background .4s,color .4s,border-color .4s}
+.g-btn:hover,.g-btn:focus-visible{background:#E9E4D8;color:#000;border-color:#E9E4D8;outline:none}
+.g-name{position:absolute;bottom:22px;left:0;right:0;margin:0;font:500 10px/1 "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6E685E}
+@keyframes gfade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.g-line,.g-btn{animation:none;opacity:1}}
+#s6{--i:#EEE9DE;--mu:#9A9385;--ru:#2E2B27;color:var(--i);font-family:"DM Sans",system-ui,sans-serif}
+.y-lab{font:500 11px/1.4 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin:0}
+.y-nav{position:sticky;top:74px;z-index:5;display:flex;justify-content:center;gap:clamp(14px,2.2vw,34px);flex-wrap:wrap;padding:14px 20px;background:rgba(19,18,17,.96);border-bottom:1px solid var(--ru)}
+.y-nav a{font:500 10.5px/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8E877A;text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.y-nav a:hover,.y-nav a.on{color:#F6F2EA;border-color:#F6F2EA}
+.y-intro{text-align:center;padding:clamp(110px,14vw,190px) 24px clamp(90px,10vw,140px)}
+.y-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(42px,5.4vw,82px);line-height:1.04;margin:22px auto 22px;max-width:15ch;color:#F6F2EA}
+.y-sub{font-size:clamp(15px,1.2vw,17px);line-height:1.65;color:#C9C2B4;max-width:560px;margin:0 auto 70px}
+.y-col{max-width:640px;margin:0 auto;text-align:left;padding:0 24px}
+.y-intro .y-col{padding:0}
+.y-body{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(21px,1.7vw,24px);line-height:1.6;color:#DCD6CA;margin:0}
+.y-dc::first-letter{float:left;font-size:4.2em;line-height:.8;padding:8px 12px 0 0;font-weight:300;color:#F6F2EA}
+.y-ch{margin-bottom:clamp(110px,12vw,170px)}
+.y-chh{position:relative;display:grid;place-items:center;text-align:center;min-height:52vh;padding:80px 24px;border-top:1px solid var(--ru)}
+.y-img{min-height:min(92vh,900px);border:0;background:linear-gradient(rgba(8,8,7,.38),rgba(8,8,7,.5)),var(--bg) center/cover no-repeat}
+.y-t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(46px,6.4vw,100px);line-height:1;margin:18px 0 0;color:#F6F2EA}
+.y-img .y-lab{color:#D6D0C4}
+.y-cred{position:absolute;left:clamp(20px,3vw,40px);bottom:16px;margin:0;font-size:11px;letter-spacing:.04em;color:rgba(246,242,234,.65)}
+.y-ch .y-col{padding-top:clamp(56px,6vw,80px)}
+.y-q{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(27px,2.5vw,34px);line-height:1.3;color:#F6F2EA;margin:0 0 26px}
+.y-meta{font:500 11px/1.6 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:28px 0 0}
+.y-go{display:inline-block;margin-top:30px;font:500 11px/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F6F2EA;text-decoration:none;border:1px solid rgba(246,242,234,.4);padding:14px 22px;transition:background .3s,color .3s}
+.y-go:hover{background:#F6F2EA;color:#131211}
+.y-lock{margin-top:30px;color:#6E685E}
+.y-fig{margin:40px -60px 0}.y-fig span{display:block;background:#1B1A17 center/cover no-repeat}.y-fig figcaption{margin-top:10px;font-size:12px;letter-spacing:.04em;color:var(--mu)}
+@media (max-width:860px){.y-fig{margin:32px 0 0}}
+.y-papers{max-width:1000px;margin:0 auto;padding:0 24px clamp(110px,12vw,170px);text-align:center;border-top:1px solid var(--ru);padding-top:clamp(80px,9vw,120px)}
+.y-t2{font-size:clamp(40px,4.6vw,68px);margin-bottom:56px}
+.y-papers ol{list-style:none;margin:0;padding:0;text-align:left;border-top:1px solid var(--ru)}
+.y-papers li a{display:grid;grid-template-columns:56px minmax(0,1.2fr) minmax(0,1.6fr) 170px;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--ru);color:var(--i);text-decoration:none}
+.y-pn{font:500 11px/1 "DM Sans",sans-serif;letter-spacing:.14em;color:var(--mu)}
+.y-papers b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;color:#F6F2EA;transition:color .3s}
+.y-pd{font-size:15px;line-height:1.6;color:#B8B1A3}
+.y-papers .y-meta{margin:0;text-align:right}
+.y-papers li a:hover b{color:#E7B5A8}
+.y-more{margin:44px 0 0}
+@media (max-width:860px){.y-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}.y-nav a{white-space:nowrap}.y-papers li a{grid-template-columns:36px minmax(0,1fr);gap:8px 12px}.y-pd,.y-papers .y-meta{grid-column:2;text-align:left}.y-img{min-height:72vh}}
 </style>
 
 <header class="top" id="topbar">
@@ -2189,6 +2238,76 @@ body[data-view="home"] .top{background:#131211!important;border-bottom:1px solid
 
 <!-- HOME -->
 <section class="view" id="v-home">
+  <div id="gate" hidden>
+    <p class="g-line" id="g-line"></p>
+    <button class="g-btn" id="g-btn" type="button">Explore the Collection</button>
+    <p class="g-name">Lauren Wheeler</p>
+  </div>
+  <div id="s6">
+    <nav class="y-nav" aria-label="Sections"><a href="#y-intro">Introduction</a><a href="#y-ulb">The Universe Looking Back</a><a href="#y-flint">FLINT</a><a href="#y-um">The Unmarked Mile</a><a href="#y-care">Healthcare</a><a href="#y-data">When Data Misleads</a><a href="#y-papers">Research Papers</a></nav>
+    <section class="y-intro" id="y-intro">
+      <p class="y-lab">Introduction</p>
+      <h1 class="y-h1">A collection of questions, observations, and the work they became.</h1>
+      <p class="y-sub">Projects spanning healthcare, storytelling, identity, and interaction design, all rooted in curiosity about how people experience the world.</p>
+      <div class="y-col"><p class="y-body y-dc">I'm Lauren Wheeler, a designer at the University of Kansas. Most of my work starts the same way: something small doesn't sit right, or makes me curious, and I can't let it go. I follow it through reports, archives, and conversations until I find the person inside it, and then I design for them. Here is what I found when I kept looking.</p></div>
+    </section>
+    <section class="y-ch " id="y-ulb">
+      <header class="y-chh y-img" style="--bg:var(--i-ulb-hero)"><div class="y-chh-in"><p class="y-lab">Part One · Data visualization</p><h2 class="y-t">The Universe Looking Back at Itself</h2></div><p class="y-cred">Traced from my own left iris</p></header>
+      <div class="y-col">
+        <p class="y-q">What had to happen, from the first second of the universe, for one person in Atchison, Kansas, to exist?</p>
+        <p class="y-body">A 35 × 48 inch print of almost nothing: 13.8 billion years of black, and only the top edge of my own iris rising into view. Beside it, a museum-style placard and a website where the whole eye is revealed and every mark is explained.</p>
+        <p class="y-meta">Print, placard, website · Solo · 2026</p>
+        <a class="y-go" href="#p-from-dust">Enter the investigation</a>
+      </div>
+    </section>
+    <section class="y-ch " id="y-flint">
+      <header class="y-chh"><div class="y-chh-in"><p class="y-lab">Part Two · Product design</p><h2 class="y-t">FLINT</h2></div></header>
+      <div class="y-col">
+        <p class="y-q">What if an ear tag carried an animal's whole story, not just a number?</p>
+        <p class="y-body">A livestock stewardship platform that turns animal identification into a lifelong record, helping producers keep ownership, health, and sale history without changing the tools they already trust. I come from farm families. This one is for them.</p>
+        <p class="y-meta">Product and service design · Solo · In progress</p>
+        <a class="y-go" href="#p-ear-tag">Follow the investigation</a>
+      </div>
+    </section>
+    <section class="y-ch " id="y-um">
+      <header class="y-chh"><div class="y-chh-in"><p class="y-lab">Part Three · Data visualization, scrollytelling</p><h2 class="y-t">The Unmarked Mile</h2></div></header>
+      <div class="y-col">
+        <p class="y-q">What happens when fentanyl takes the off-ramp into a small Kansas town?</p>
+        <p class="y-body">A scrollytelling site that follows fentanyl along the same interstates I drive home on, built from HIDTA, DEA, and CDC reports, and ending with the people inside the numbers.</p>
+        <figure class="y-fig"><span style="background-image:var(--i-umnotes);aspect-ratio:984/757"></span><figcaption>Notebook wireframes beside DEA and HIDTA maps.</figcaption></figure>
+        <p class="y-meta">With Rebecca Rice and Kaden Gillam · 2026</p>
+        <a class="y-go" href="#p-unmarked-mile">Enter the investigation</a>
+      </div>
+    </section>
+    <section class="y-ch " id="y-care">
+      <header class="y-chh"><div class="y-chh-in"><p class="y-lab">Part Four · Service design</p><h2 class="y-t">Healthcare Service Design</h2></div></header>
+      <div class="y-col">
+        
+        <p class="y-body">A service design project with a healthcare partner. It is confidential while the work is underway, and the full investigation will live here when I can share it.</p>
+        <p class="y-meta">Service design · Team · In progress</p>
+        <p class="y-meta y-lock">Confidential for now</p>
+      </div>
+    </section>
+    <section class="y-ch " id="y-data">
+      <header class="y-chh"><div class="y-chh-in"><p class="y-lab">Part Five · Data visualization exhibit</p><h2 class="y-t">When Data Misleads</h2></div></header>
+      <div class="y-col">
+        <p class="y-q">How can the same numbers lead people to completely different conclusions?</p>
+        <p class="y-body">An exhibit about how data can be shaped to mislead, and what it takes to tell the truth with it. It began as a ten-day class exercise, and I am taking it much further.</p>
+        <p class="y-meta">Exhibit design · Solo · In progress</p>
+        <p class="y-meta y-lock">In progress</p>
+      </div>
+    </section>
+    <section class="y-papers" id="y-papers">
+      <p class="y-lab">Research Papers</p>
+      <h2 class="y-t y-t2">Writing</h2>
+      <ol>
+        <li><a href="#p-the-page"><span class="y-pn">01</span><b>Art in Tragedy</b><span class="y-pd">A torn-out page with Guernica on one side and The Blue Owl on the other, traced back to its book, and to my own grief.</span><span class="y-meta">Research paper · 2025</span></a></li>
+        <li><a href="#p-on-connection"><span class="y-pn">02</span><b>A Bridge for Belonging</b><span class="y-pd">An ethnographic study of connection, and how one campus community uses language to make people feel seen.</span><span class="y-meta">Ethnographic research · 2025</span></a></li>
+        <li><a href="#p-not-replaceable"><span class="y-pn">03</span><b>Can AI Participate in the Creative Process?</b><span class="y-pd">A map of the debate over AI and art, and why I believe it can't replace human creativity.</span><span class="y-meta">Research synthesis · 2025</span></a></li>
+      </ol>
+      <p class="y-more"><a class="y-go" href="#archive">See the full archive</a></p>
+    </section>
+  </div>
   <div id="s5">
     <header class="x-ent">
       <span class="x-ent-img" role="img" aria-label="Fog lifting off a meadow below the Teton Range, a lone horse grazing"></span>
@@ -3459,6 +3578,19 @@ addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})()
 <script>
 (function(){const els=document.querySelectorAll(".x-rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("x-on"));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("x-on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});els.forEach(e=>io.observe(e))})();
+</script>
+<script>
+(function(){
+/* Daily phrase for the entrance. Lauren will supply these; one shows per day, in order. */
+const PHRASES=["A collection of questions, observations, and the work they became."];
+const g=document.getElementById("gate"),line=document.getElementById("g-line"),btn=document.getElementById("g-btn");
+if(g){const d=Math.floor(Date.now()/864e5);line.textContent=PHRASES[d%PHRASES.length];
+let seen=false;try{seen=sessionStorage.getItem("lw-entered")==="1"}catch(e){}
+const h=location.hash;if(!seen&&(h===""||h==="#"||h==="#home")){g.hidden=false;document.documentElement.style.overflow="hidden";0}
+btn.addEventListener("click",()=>{try{sessionStorage.setItem("lw-entered","1")}catch(e){}g.classList.add("g-out");document.documentElement.style.overflow="";scrollTo(0,0);setTimeout(()=>{g.hidden=true},1250)})}
+const nav=document.querySelectorAll(".y-nav a");nav.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const t=document.querySelector(a.getAttribute("href"));if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-130,behavior:"smooth"})}));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("#s6 > section").forEach(s=>io.observe(s))}
+})();
 </script>
 </body>
 </html>
