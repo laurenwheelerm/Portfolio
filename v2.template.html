@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lauren Wheeler · The Work of Understanding</title>
+<title>Lauren Wheeler</title>
 <meta name="description" content="Lauren Wheeler is a designer and researcher in Lawrence, Kansas, studying Interaction Design at the University of Kansas. Investigations in research, observation, and interaction design.">
 <link rel="canonical" href="https://fromlauren.co/">
 <meta property="og:title" content="Lauren Wheeler · The Work of Understanding">
@@ -85,7 +85,8 @@ a{color:inherit}
 .band i{display:block;width:1px;height:70px;background:linear-gradient(#000,#555)}
 .pn:not(.full){align-items:flex-start;text-align:left;padding:48px clamp(28px,3.4vw,56px) 52px}
 .pn:not(.full) .tx{max-width:520px}
-.pn:not(.full) h3{font:300 clamp(40px,4.4vw,72px)/1 var(--serif);letter-spacing:0;text-transform:none;margin:18px 0 18px}
+.pn:not(.full) h3{font:400 clamp(36px,3.8vw,60px)/1.02 var(--sans);letter-spacing:-.02em;text-transform:none;margin:0 0 18px}
+.pn:not(.full) .tx>.lab{display:none}
 .pn:not(.full) p.q{margin:0 0 30px;max-width:440px}
 .pn:not(.full) .num{left:auto;right:36px}
 .pn.sm{justify-content:flex-start;padding-top:64px}
@@ -260,7 +261,17 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
  .abp{grid-template-columns:1fr;padding-top:110px}.abp .ph{position:static}.facts div{grid-template-columns:1fr;gap:4px}
  .ft .base{flex-direction:column;gap:8px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#gate p.line,#gate .btn{opacity:1}}
+/* hero -> eye: one continuous, scroll-driven handoff */
+.hero .bg::after{background:rgba(0,0,0,calc(.46 + var(--dim,0) * .54))}
+.band{padding:60px 24px 56px}
+.band.rv{opacity:1;transform:none;transition:none}
+.pn.full.rv{opacity:1;transform:none;transition:none}
+.pn.full{background:#000}
+.pn.full .im{transition:none;opacity:0;will-change:transform,opacity}
+.pn.full:hover .im{transform:none}
+.pn.full .im::after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.42) 24%,rgba(0,0,0,.38) 70%,#000 100%)}
+.pn.full .tx{opacity:var(--tx,1);transform:translateY(calc((1 - var(--tx,1)) * 28px))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#gate p.line,#gate .btn{opacity:1}.pn.full .im{opacity:1}}
 </style>
 </head>
 <body>
@@ -293,13 +304,14 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 const DIMS=__DIMS__;
 /* Entrance phrases. Lauren will send these; one shows per day, in order. */
 const PHRASES=[["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
+const OLD_PHRASES=[["Placeholder: today\u2019s quote goes here. Lauren will add a new one for each day.","Author name"]];
 const I=k=>`img/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const img=(k,alt)=>{const d=DIMS[k]||[4,3];return `<img src="${I(k)}" width="${d[0]}" height="${d[1]}" alt="${esc(alt||"")}" loading="lazy" decoding="async" class="zoom">`};
 
 const CASES=[
 {slug:"the-universe-looking-back",n:"01",part:"Part One",disc:"Data visualization",title:"The Universe Looking Back at Itself",
- blurb:"A 35 × 48 inch print of almost nothing: 13.8 billion years of black, and only the top edge of my own iris rising into view. The whole eye, and every mark in it, is revealed online.",
+ blurb:"What had to happen for one person to exist? I mapped 13.8 billion years onto the iris of my own eye, then hid all but its edge in a 35 × 48 inch print. Scan it, and the whole eye opens up.",
  q:"What had to happen, from the first second of the universe, for one person in Atchison, Kansas, to exist?",
  hero:"ulb-hero",cred:"The whole eye, traced from my own left iris",
  meta:[["Form","Print, placard, and website"],["Year","2026"],["Team","Solo"],["Course","IXD 404, Data Visualization, University of Kansas"]],
@@ -544,9 +556,11 @@ function wire(){
  links.forEach(l=>l.addEventListener("click",e=>{e.preventDefault();const t=document.getElementById("ch-"+l.dataset.ch);scrollTo({top:t.getBoundingClientRect().top+scrollY-118,behavior:"smooth"})}));
  const hin=app.querySelector(".hero .in"),hbg=app.querySelector(".hero .bg"),eye=app.querySelector(".pn.full"),eim=eye&&eye.querySelector(".im"),band=app.querySelector(".band");
  const red=matchMedia("(prefers-reduced-motion:reduce)").matches;
- const film=()=>{if(red||!hin)return;const h=Math.min(1,scrollY/innerHeight);hin.style.opacity=1-h*1.5;hin.style.transform=`translateY(${-h*70}px)`;hbg.style.filter=`grayscale(1) contrast(1.08) brightness(${1-h*.7})`;
-  if(eye){const r=eye.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.95)));eim.style.transform=`scale(${1.08-p*.08})`;eim.style.opacity=(.35+p*.65).toFixed(3)}};
- onScroll=()=>{setHd();film();if(!secs.length)return;let cur=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=k});links.forEach((l,k)=>l.classList.toggle("on",k===cur));
+ const ease=t=>t*t*(3-2*t);
+ const film=()=>{if(red||!hin)return;const h=Math.min(1,Math.max(0,scrollY/innerHeight));hin.style.opacity=Math.max(0,1-h*1.6).toFixed(3);hin.style.transform=`translate3d(0,${(-h*60).toFixed(1)}px,0)`;hbg.style.setProperty("--dim",ease(h).toFixed(3));
+  if(eye){const r=eye.getBoundingClientRect();const p=ease(Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.9))));eim.style.transform=`scale(${(1.1-p*.1).toFixed(4)})`;eim.style.opacity=p.toFixed(3);eye.style.setProperty("--tx",Math.min(1,Math.max(0,(p-.45)/.4)).toFixed(3))}};
+ let raf=0;const tickFilm=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;film()})};
+ onScroll=()=>{setHd();tickFilm();if(!secs.length)return;let cur=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=k});links.forEach((l,k)=>l.classList.toggle("on",k===cur));
   const f=secs[0].offsetTop,l=secs[secs.length-1];const end=l.offsetTop+l.offsetHeight-innerHeight;bar.style.width=Math.min(100,Math.max(0,(scrollY-f)/(end-f)*100))+"%"};
  onScroll();
 }
