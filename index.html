@@ -1183,7 +1183,7 @@ function obsList(){const dated=OBS.filter(o=>o.date).sort((a,b)=>b.date.localeCo
  if(und.length)h+=`<section class="og"><div class="og-h"><h3>Undated</h3><p class="ow">From before the daily practice began.</p></div><ol>${und.map(o=>obsItem(o,"list")).join("")}</ol></section>`;return h}
 /* The daily practice, newest first: one day, one sentence, up to three photos. */
 const DAILY=[
- {date:"2026-12-09",place:"Watson Library, University of Kansas",line:"This spot at Watson is my escape.",
+ {date:"2026-12-09",place:"Watson Library, University of Kansas",line:"Sunlight across the desk, and the whole valley in one window.",
   photos:[["obs-1209-aisle","Down the stacks, to the window."],["obs-1209-desk","My view."],["obs-1209-tooter","The campus power plant, home of Big Tooter."]],
   context:"Big Tooter is the steam whistle on top of the campus power plant, powered by high-pressure steam. It sounds to mark class schedules, and early on it was the 7:45 a.m. wake-up call and the nightly curfew signal. When the original cracked under pressure in 2003, a custom 250-pound bronze and steel replacement, modeled after a 1920s steamboat whistle, kept the tradition going."}
 ];
