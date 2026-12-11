@@ -408,6 +408,11 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-flint .case-body,.t-um .case-body{--ink:#1E2225;--ink2:#3A3F44;--mu:#7A7F84}
 .t-flint .fd-r,.t-um .fd-r,.t-flint .stp li,.t-um .stp li{border-color:#CFC8BB}
 .t-flint .sp-f .box,.t-um .sp-f .box{background:#E6E1D6;border-color:#C9C1B2;color:#7A766D}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);max-width:var(--wide,1300px);margin:56px auto;padding:0 var(--pad);align-items:start}
+.trio figure{margin:0}.trio img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.trio figcaption{margin-top:16px;padding-top:14px;border-top:1px solid #CFC8BB;display:flex;flex-direction:column;gap:8px}
+.trio figcaption b{font:var(--h5);font-size:15px;color:var(--ink)}.trio figcaption span{font:400 15px/1.6 var(--serif);color:var(--ink2)}
+@media (max-width:820px){.trio{grid-template-columns:1fr}}
 .pair.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .t-flint .pair.photo img{aspect-ratio:3/2;object-fit:cover;background:none}
 @media (max-width:820px){.pair.c4{grid-template-columns:1fr 1fr}}
@@ -954,8 +959,7 @@ const CASES=[
   ["mine","When we were given this project I was a little nervous. We'd never designed a product before. But I was excited, because it was blue sky: designing something you could see being real someday. I immediately started thinking about how it could actually help people's lives."],
   ["p","I went toward two areas I'd never designed for but know well. Agriculture, because I grew up in a small farming town. Healthcare, because I work in a hospital pharmacy. We were asked for two ideas with a moodboard each. I brought three, because I couldn't decide."],
   ["p","For the healthcare ideas I borrowed a lens from Severance: technology that looks simple, quiet and institutional. In healthcare, people don't want to feel watched, or like something is wrong with them. They want it to blend in."],
-  ["pair",[["fl-hz1","Horizon"],["fl-tr1","Truce"],["fl-ag7","BioGuard"]]],
-  ["legend",[["Horizon","Posture, for people who live on screens. It went from a harness to tiny pellets along the spine that prompt your own muscles to correct."],["Truce","Chronic autoimmune flares. A clear second-skin lattice that reads inflammation and forecasts the next 48 hours, like the weather."],["BioGuard","Cattle. A rice-sized implant placed at birth with the applicator ranchers already use, catching illness before an animal goes down."]]],
+  ["trio",[["fl-hz1","Horizon","Posture, for people who live on screens. It went from a harness to tiny pellets along the spine that prompt your own muscles to correct."],["fl-tr1","Truce","Chronic autoimmune flares. A clear second-skin lattice that reads inflammation and forecasts the next 48 hours, like the weather."],["fl-ag7","BioGuard","Cattle. A rice-sized implant placed at birth with the applicator ranchers already use, catching illness before an animal goes down."]]],
   ["p","I chose cattle. Ranchers don't adopt gadgets because they're high-tech. They run on razor-thin margins, hotter summers and spreading disease, where one bad season can wipe out the profit. I wanted to push against cold, data-entry tech and design for the problem underneath: a ranch's history, passed between generations."]]],
  ["Observation","Start at the chute.",[
   ["p","Early on, around Halloween, I ran the idea by Leah, a coworker at the hospital. She's a health informatics pharmacist who grew up on her family's cattle operation, and she and her partner now raise cattle of their own. She brought up so many things I hadn't thought of."],
@@ -1242,6 +1246,7 @@ function block(b,c){
  if(t==="pq")return `<blockquote class="pq rv"><p>${esc(b[1])}</p></blockquote>`;
  if(t==="note")return `<p class="note rv">${esc(b[1])}</p>`;
  if(t==="fig")return `<figure class="fg ${b[3]==="col"?"col-w":b[3]} rv">${img(b[1],b[2])}<figcaption>${esc(b[2])}</figcaption></figure>`;
+ if(t==="trio")return `<div class="trio c${b[1].length} rv">${b[1].map(f=>`<figure>${img(f[0],f[1])}<figcaption><b>${esc(f[1])}</b><span>${esc(f[2])}</span></figcaption></figure>`).join("")}</div>`;
  if(t==="pair")return `<div class="pair c${b[1].length}${b[2]?" "+b[2]:""} rv">${b[1].map(f=>`<figure>${img(f[0],f[1])}<figcaption>${esc(f[1])}</figcaption></figure>`).join("")}</div>`;
  if(t==="reveal")return `<div class="reveal rv"><p class="lab" style="margin-bottom:18px">Try it</p><div class="rframe" style="--t:0"><img src="${I("ulb-iris")}" alt="The whole iris, rising into the frame"></div><input type="range" min="0" max="100" value="0" aria-label="Raise the eye into view" data-reveal><p>Drag to raise the eye into view. On the wall it stays at the sliver: we arrive at the very end.</p></div>`;
  if(t==="ph")return `<div class="phd ${b[2]==="col"?"col-w":""} rv"><div class="box" style="aspect-ratio:${b[3]||"16/9"}"><b>Placeholder</b><span>${esc(b[1])}</span></div></div>`;
