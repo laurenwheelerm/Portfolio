@@ -1278,7 +1278,7 @@ function vHome(){
   <a class="obs-tag" href="#/observations"><span class="lab">${HERO[0].date?esc("Observation \u00b7 "+obsDate(HERO[0])):""}</span><span class="op">${esc(HERO[0].place)}</span><span class="ol">${esc(HERO[0].line)}</span></a></section>
  <div id="collection" class="exh"><div class="exh-h rv"><p class="lab">Selected work</p><p class="lab">Three projects</p></div>
  ${panel(c[0],"full")}${panel(c[1],"")}${panel(c[2],"")}
- <div class="exh-p rv"><p class="lab">Also in progress</p>${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="exr"${x.locked?"":` href="#/work/${x.slug}"`}><span class="exn">${x.n}</span><b>${esc(x.title)}</b><span class="exq">${esc(x.q)}</span><span class="exg">${x.locked?"Shared in conversation":"View progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div></div>
+ <div class="exh-p rv"><p class="lab">Also in progress</p>${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="exr"${x.locked?"":` href="#/work/${x.slug}"`}><span class="exn">${x.n}</span><b>${esc(x.title)}</b><span class="exq">${esc(x.q)}</span>${x.locked?"":`<span class="exg">View progress →</span>`}</${x.locked?"div":"a"}>`).join("")}</div></div>
  ${writingList(true)}
  <section class="ab"><figure class="ab-ptw rv"><img src="${I("portrait")}" alt="Lauren Wheeler" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;filter:grayscale(1) contrast(1.04)"></figure>
   <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
