@@ -153,6 +153,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .todo{max-width:680px;margin:0 auto 26px;padding:20px 24px;border-left:2px solid #444;background:#0D0D0D;color:#8A8A8A;font-size:15px;line-height:1.65}
 .todo b{display:block;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6A6A6A;margin-bottom:8px}
 /* about split */
+.ab-ptw{margin:0;display:flex;align-items:center;justify-content:center;padding:clamp(48px,8vw,120px) var(--pad)}.ab-ptw img{max-width:340px}
 .ab{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-top:1px solid var(--rule)}
 .ab .ph{background-size:cover;background-position:center 40%;min-height:60vh;filter:grayscale(1) contrast(1.05)}
 .ab .tx{display:flex;flex-direction:column;justify-content:center;padding:80px clamp(28px,6vw,96px)}
@@ -1225,7 +1226,7 @@ function vHome(){
  <div class="coll-h rv"><h2>In Progress</h2></div>
  <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Happy to walk you through it":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
  ${writingList(true)}
- <section class="ab"><div class="ph rv phbox"><b>Placeholder</b><span>New portrait of Lauren</span></div>
+ <section class="ab"><figure class="ab-ptw rv"><img src="${I("portrait")}" alt="Lauren Wheeler" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;filter:grayscale(1) contrast(1.04)"></figure>
   <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
   <p class="s">I study Interaction Design at the University of Kansas and work across research, product, and visual design.</p><a class="btn" href="#/about">More about me</a></div></section>`;
 }
