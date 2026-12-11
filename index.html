@@ -576,6 +576,9 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .ab-ex ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #2A2A2A}
 .ab-ex li{padding:13px 0;border-bottom:1px solid #2A2A2A;font:400 15px/1.4 var(--sans);color:var(--ink2)}
 .ab-ex li:nth-child(odd){padding-right:20px}
+.ab-bg{margin-top:44px;border-top:1px solid #2A2A2A}.ab-bg>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:18px;padding:20px 0}
+.ab-bg>summary::-webkit-details-marker{display:none}.ab-bg>summary::after{content:"+";margin-left:auto;font:300 20px/1 var(--sans);color:var(--mu);transition:transform .3s}.ab-bg[open]>summary::after{transform:rotate(45deg)}
+.ab-bg-s{font:400 13px/1.4 var(--sans);color:var(--mu)}.ab-bg .facts{margin-top:0}
 .ab-close{max-width:1100px;margin:0 auto;padding:120px var(--pad) 160px;text-align:center}
 .ab-close p{margin:0;font:var(--d2);letter-spacing:-.02em;color:var(--mu)}
 .ab-close p+p{color:#FFFFFF;margin-top:10px}
@@ -1319,13 +1322,14 @@ function vAbout(){
  <p class="b">I believe good design begins long before an interface. It begins with observation, curiosity, and the willingness to sit with a question long enough for something meaningful to reveal itself.</p>
  <p class="b ab-rec">This collection is an ongoing record of that process.</p>
  <div class="ab-ex"><p class="lab">Currently exploring</p><ul>${["Exhibition design","Interactive storytelling","Healthcare innovation","Service design","Memory and meaning","Documentary photography","Systems thinking","Human behavior"].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <details class="ab-bg"><summary><span class="lab">Background</span><span class="ab-bg-s">Education, experience, certification, practice and tools</span></summary>
  <div class="facts acc">
   <details><summary><span class="lab">Education</span><em>University of Kansas</em></summary><p><b>BFA in Design, Interaction Design</b><br>University of Kansas · Expected May 2028</p></details>
   <details><summary><span class="lab">Experience</span><em>Amberwell Health · Jayhawk Tennis Center</em></summary><p><b>Inpatient Pharmacy Technician</b>, Amberwell Health · 2024 to present<br><b>Front Desk Associate</b>, Jayhawk Tennis Center · 2026 to present</p></details>
   <details><summary><span class="lab">Certification</span><em>Certified Pharmacy Technician</em></summary><p>Certified Pharmacy Technician (CPhT, ExCPT)<br>Licensed Pharmacy Technician, State of Kansas</p></details>
   <details><summary><span class="lab">Practice</span><em>Research · Interaction · Service · Data · Brand</em></summary><p>Design research · Interaction design · Service design · Data visualization · Brand</p></details>
-  <details><summary><span class="lab">Tools</span><em>Figma · Illustrator · InDesign</em></summary><p>Figma · Adobe Illustrator · Adobe InDesign</p></details>
- </div>
+  <details><summary><span class="lab">Tools</span><em>Figma · Adobe Creative Suite · AI tools</em></summary><p>Figma · Adobe Creative Suite<br>AI tools: Claude, ChatGPT, Gemini, Google Flow, Vizcom</p></details>
+ </div></details>
  <p style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="mailto:laurenwheeler224@gmail.com">Email me</a></p></div></section>
  <section class="ab-close rv"><p>I don't think design is about having the answers.</p><p>I think it's about learning how to ask better questions.</p></section>`;
 }
