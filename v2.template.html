@@ -1248,7 +1248,7 @@ function vHome(){
 function paperMins(p){const t=(typeof FULLTEXT!=="undefined"&&p.fullKey&&FULLTEXT[p.fullKey])||[];const w=(Array.isArray(t)?t.join(" "):String(t)).split(/\s+/).length;return w>200?Math.max(1,Math.round(w/230)):0}
 function paperOpen(p){const t=(typeof FULLTEXT!=="undefined"&&p.fullKey&&FULLTEXT[p.fullKey])||[];return Array.isArray(t)&&t.length?t[0]:""}
 function writingList(onHome){
- return `<section class="wr2"><div class="wr-h wr2-h rv"><h2>Writings</h2><p>Papers I wrote because a question wouldn't leave me alone.</p></div>${PAPERS.map((p,i)=>`<a class="wr2-e rv" href="#/writing/${p.slug}"><div class="wr2-m"><span class="lab">No. ${String(i+1).padStart(2,"0")}</span><span>${esc(p.type)}</span><span>${esc((p.course||"").split(" \u00b7 ")[1]||p.yr)}</span></div><div class="wr2-b"><p class="wr2-t">${esc(p.title)}</p><h3>${esc(p.rq)}</h3><p class="wr2-x">${esc(paperOpen(p)||p.d)}</p><span class="wr2-go">Read the paper <i aria-hidden="true">\u2192</i></span></div></a>`).join("")}</section>`;
+ return `<section class="wr2"><div class="wr-h wr2-h rv"><h2>Writings</h2><p>Each of these papers started with a question. Here's where they led.</p></div>${PAPERS.map((p,i)=>`<a class="wr2-e rv" href="#/writing/${p.slug}"><div class="wr2-m"><span class="lab">No. ${String(i+1).padStart(2,"0")}</span><span>${esc(p.type)}</span><span>${esc((p.course||"").split(" \u00b7 ")[1]||p.yr)}</span></div><div class="wr2-b"><p class="wr2-t">${esc(p.title)}</p><h3>${esc(p.rq)}</h3><p class="wr2-x">${esc(paperOpen(p)||p.d)}</p><span class="wr2-go">Read the paper <i aria-hidden="true">\u2192</i></span></div></a>`).join("")}</section>`;
 }
 function block(b,c){
  const t=b[0];
