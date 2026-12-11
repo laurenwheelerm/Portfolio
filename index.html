@@ -579,6 +579,18 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .ab-bg{margin-top:44px;border-top:1px solid #2A2A2A}.ab-bg>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:18px;padding:20px 0}
 .ab-bg>summary::-webkit-details-marker{display:none}.ab-bg>summary::after{content:"+";margin-left:auto;font:300 20px/1 var(--sans);color:var(--mu);transition:transform .3s}.ab-bg[open]>summary::after{transform:rotate(45deg)}
 .ab-bg-s{font:400 13px/1.4 var(--sans);color:var(--mu)}.ab-bg .facts{margin-top:0}
+.abp3{display:grid;grid-template-columns:minmax(0,250px) minmax(0,560px) minmax(0,270px);justify-content:center;gap:clamp(32px,4vw,64px);max-width:1360px;margin:0 auto;min-height:100vh;box-sizing:border-box;padding:100px var(--pad) 40px;align-items:start;align-content:center}
+.ab-pt{margin:0}.ab-pt img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;filter:grayscale(1) contrast(1.04)}
+.ab-q{margin-top:26px}.ab-q p{margin:0;font:400 17px/1.4 var(--serif);color:var(--mu)}.ab-q p+p{color:#FFFFFF;margin-top:6px}
+.abp3 h1{font:var(--d1);font-size:clamp(40px,3.6vw,56px)!important;letter-spacing:-.03em;color:#FFFFFF;margin:12px 0 22px}
+.abp3 .lead{font:400 clamp(18px,1.35vw,21px)/1.5 var(--serif)!important;color:#FFFFFF;margin:0 0 16px}
+.abp3 p.b{font:400 15.5px/1.62 var(--serif)!important;color:#CFCFCF;margin:0 0 12px}
+.abp3 p.ab-rec{color:#FFFFFF;margin-top:4px}
+.abp3 .ab-ex{margin:6px 0 0}.abp3 .ab-ex ul{grid-template-columns:1fr;margin-top:12px}.abp3 .ab-ex li{padding:8px 0;font-size:13px}.abp3 .ab-ex li:nth-child(odd){padding-right:0}
+.abp3 .ab-bg{margin-top:22px}.abp3 .ab-bg>summary{flex-wrap:wrap;gap:6px 14px;padding:14px 0}.abp3 .ab-bg-s{font-size:12px;flex-basis:100%;order:3}
+.ab-btns{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:1100px){.abp3{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.ab-r{grid-column:2}}
+@media (max-width:760px){.abp3{grid-template-columns:1fr;padding-top:96px}.ab-l{max-width:260px}.ab-r{grid-column:auto}}
 .ab-close{max-width:1100px;margin:0 auto;padding:120px var(--pad) 160px;text-align:center}
 .ab-close p{margin:0;font:var(--d2);letter-spacing:-.02em;color:var(--mu)}
 .ab-close p+p{color:#FFFFFF;margin-top:10px}
@@ -1314,14 +1326,16 @@ function vPaper(slug){
 }
 function vWriting(){return `<div style="height:40px"></div>`+writingList(false)}
 function vAbout(){
- return `<section class="abp"><figure class="rv ab-pt" style="margin:0"><img src="${I("portrait")}" alt="Lauren Wheeler" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;display:block;filter:grayscale(1) contrast(1.04)"></figure>
- <div class="rv"><p class="lab">About</p><h1>Lauren Wheeler</h1>
+ return `<section class="abp3">
+ <aside class="ab-l rv"><figure class="ab-pt"><img src="${I("portrait")}" alt="Lauren Wheeler"></figure>
+  <div class="ab-q"><p>I don't think design is about having the answers.</p><p>I think it's about learning how to ask better questions.</p></div></aside>
+ <div class="ab-m rv"><p class="lab">About</p><h1>Lauren Wheeler</h1>
  <p class="lead">I've always been drawn to the meaning behind things: the whys, the questions that don't have simple answers. How people make decisions, navigate uncertainty, care for one another, and find meaning in the world around them. Design became a way to explore those questions.</p>
  <p class="b">Today, I'm pursuing a BFA in Design with a concentration in Interaction Design at the University of Kansas. My work spans healthcare, identity, storytelling, information design, and interactive experiences, but the thread connecting each project is the same: a desire to understand people more deeply.</p>
  <p class="b">Whether I'm conducting research, building an installation from data, creating a brand, or working inside a hospital pharmacy, I'm interested in what exists beneath the surface. The systems people rely on. The invisible work they carry. The stories hidden within everyday experiences.</p>
  <p class="b">I believe good design begins long before an interface. It begins with observation, curiosity, and the willingness to sit with a question long enough for something meaningful to reveal itself.</p>
- <p class="b ab-rec">This collection is an ongoing record of that process.</p>
- <div class="ab-ex"><p class="lab">Currently exploring</p><ul>${["Exhibition design","Interactive storytelling","Healthcare innovation","Service design","Memory and meaning","Documentary photography","Systems thinking","Human behavior"].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+ <p class="b ab-rec">This collection is an ongoing record of that process.</p></div>
+ <div class="ab-r rv"><div class="ab-ex"><p class="lab">Currently exploring</p><ul>${["Exhibition design","Interactive storytelling","Healthcare innovation","Service design","Memory and meaning","Documentary photography","Systems thinking","Human behavior"].map(x=>`<li>${x}</li>`).join("")}</ul></div>
  <details class="ab-bg"><summary><span class="lab">Background</span><span class="ab-bg-s">Education, experience, certification, practice and tools</span></summary>
  <div class="facts acc">
   <details><summary><span class="lab">Education</span><em>University of Kansas</em></summary><p><b>BFA in Design, Interaction Design</b><br>University of Kansas · Expected May 2028</p></details>
@@ -1330,8 +1344,8 @@ function vAbout(){
   <details><summary><span class="lab">Practice</span><em>Research · Interaction · Service · Data · Brand</em></summary><p>Design research · Interaction design · Service design · Data visualization · Brand</p></details>
   <details><summary><span class="lab">Tools</span><em>Figma · Adobe Creative Suite · AI tools</em></summary><p>Figma · Adobe Creative Suite<br>AI tools: Claude, ChatGPT, Gemini, Google Flow, Vizcom</p></details>
  </div></details>
- <p style="margin-top:44px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="mailto:laurenwheeler224@gmail.com">Email me</a></p></div></section>
- <section class="ab-close rv"><p>I don't think design is about having the answers.</p><p>I think it's about learning how to ask better questions.</p></section>`;
+ <p class="ab-btns"><a class="btn" href="Lauren-Wheeler-Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="btn" href="mailto:laurenwheeler224@gmail.com">Email me</a></p></div>
+ </section>`;
 }
 
 /* ---------- router ---------- */
