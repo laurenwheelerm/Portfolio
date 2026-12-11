@@ -404,6 +404,12 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-flint .note{border-color:#D8D8D4;color:#444}
 .t-flint .sc-fig{background:#EDE8DF}.t-flint .sc-s .card{background:rgba(255,255,255,.94);border-color:#DDD}.t-flint .sc-s .card p:not(.lab){color:#222}
 .t-flint figcaption{color:#777}
+.t-flint .case-body,.t-um .case-body{--ink:#1E2225;--ink2:#3A3F44;--mu:#7A7F84}
+.t-flint .fd-r,.t-um .fd-r,.t-flint .stp li,.t-um .stp li{border-color:#CFC8BB}
+.t-flint .sp-f .box,.t-um .sp-f .box{background:#E6E1D6;border-color:#C9C1B2;color:#7A766D}
+.t-flint .sp-f img,.t-um .sp-f img{max-height:640px;width:auto;max-width:100%;margin:0 auto}
+.t-um .lgd dt{color:#1E2225}.t-um .lgd dd{color:#4A4D52}.t-um .lgd div{border-color:#CFC8BB}
+
 
 /* quieter chapter labels; chapter nav reduced to a progress line */
 .ch-h .lab{font:400 16px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:#8A8A8A}
@@ -804,7 +810,7 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 </footer>
 <div id="lb" hidden><img alt=""><p></p></div>
 <script>
-const DIMS={"wyfog": [1699, 1134], "ulb-hero": [2400, 1350], "ulb-r1": [2000, 900], "ulb-c": [2000, 900], "ulb-trace": [2000, 640], "ulb-key": [1500, 1100], "ulb-d": [2000, 900], "ulb-scale": [2000, 800], "ulb-iris": [1600, 1600], "ulb-wall2": [788, 1400], "ulb-wall": [788, 1400], "ulb-placard": [935, 1210], "ulb-guide": [1440, 900], "ulb-time": [1440, 900], "ulb-explore": [1440, 900], "umbreath": [1700, 861], "umnotes": [984, 757], "umhidta": [441, 504], "umboard": [1070, 1120], "umch2": [1681, 993], "umchina": [1700, 862], "umborder": [1700, 817], "umroads": [1413, 878], "umtown": [1569, 1152], "umminutes": [990, 794], "umstats": [1700, 865], "umdots": [1700, 771], "umyours": [1700, 1111], "umwall": [1128, 1259], "umstory": [1292, 948], "mecar2": [1560, 1135], "guernica": [1400, 1005], "owl": [900, 1230], "flint-herd": [1338, 738], "flint-herd-c": [1338, 738], "fl-hz1": [1320, 740], "fl-hz2": [1318, 744], "fl-hz3": [1324, 748], "fl-hz4": [944, 528], "fl-hz5": [1800, 1012], "fl-hzspine": [1102, 956], "fl-tr1": [1452, 814], "fl-tr2": [1440, 812], "fl-ag1": [1692, 954], "fl-ag2": [1706, 950], "fl-ag3": [1688, 970], "fl-ag4": [1696, 956], "fl-ag5": [1094, 774], "fl-ag6": [1448, 814], "fl-ag7": [1800, 1012], "fl-ag8": [1344, 814], "fl-pitch": [1496, 978], "fl-lg1": [1781, 2400], "fl-lg2": [1466, 2400], "fl-lg3": [1800, 2283], "fl-names": [1800, 1350], "fl-color": [1800, 1398], "fl-lg4": [1800, 1263], "fl-lg5": [1800, 1327], "fl-lgref": [1208, 1236], "fl-lgvec": [1622, 830], "fl-lganat": [1626, 840], "fl-oldmood": [1578, 952], "fl-rs-pann": [1800, 1130], "fl-rs-ty": [1630, 1230], "fl-rs-apps": [1800, 1090], "fl-rs-brands": [1692, 1202], "fl-rs-taggers": [760, 1018], "fl-rs-grips": [886, 614], "fl-rs-grips2": [1428, 1034], "fl-rs-tools": [1290, 1222], "fl-rs-allflex": [654, 844], "fl-rs-chip": [606, 672], "fl-rs-notes": [1527, 2400], "fl-ap-sk1": [1800, 772], "fl-ap-sk2": [1800, 1064], "fl-ap-sk3": [1800, 2361], "fl-ap-early": [1138, 1312], "fl-ap-wf": [1800, 1263], "fl-ap-pair": [1800, 726], "fl-ap-dk1": [1800, 343], "fl-ap-dk2": [1592, 1026], "fl-ap-fin1": [1778, 846], "fl-ap-fin2": [1756, 774], "fl-ap-insp1": [1256, 964], "fl-ap-insp2": [1326, 796], "fl-pd-cap": [1008, 704], "fl-pd-exp1": [1030, 762], "fl-pd-series": [966, 530], "fl-pd-blue": [1532, 1384], "fl-pd-sheets": [1800, 729], "fl-pd-silver": [1800, 1069], "fl-pd-cart": [806, 1058], "fl-pd-impl": [840, 1002], "fl-pd-capx": [796, 748], "fl-pd-green1": [654, 830], "fl-pd-green2": [652, 850], "fl-pd-tagarch": [1800, 970], "fl-pd-apply": [1264, 1220], "fl-pd-pal": [1518, 814], "fl-pd-apply2": [892, 1508], "fl-pd-sk1": [1800, 1894], "fl-pd-sk2": [1800, 1419], "fl-pd-sk3": [1800, 1372], "fl-flow": [1800, 990], "fl-f-photos": [1306, 1094], "fl-f-truck": [1652, 1382], "fl-f-exploded": [1314, 750], "fl-f-ig1": [668, 834], "fl-f-tool": [1610, 1078], "fl-f-ig": [908, 1166], "fl-f-renders": [1540, 1222], "fl-f-walk": [846, 478], "fl-f-pasture": [704, 396], "fl-st-all": [1420, 1316], "fl-st-flows": [1300, 948], "fl-st-d4": [738, 1204], "fl-st-d15": [488, 1268], "fl-st-d29": [476, 1214], "fl-st-docu": [1800, 1238], "fl-st-d50": [1800, 1292], "fl-st-d61": [1088, 1512], "fl-st-ford": [392, 1400], "fl-st-interact": [778, 1372], "fl-em-final": [420, 1368], "fl-ig-early": [1048, 1332], "fl-em-early": [1012, 1432], "fl-ig-grid": [590, 1084], "fl-ig-early2": [1800, 816], "fl-app-today": [828, 1736], "fl-app-6432": [828, 1736], "fl-app-find": [828, 1736], "fl-x-email": [744, 1360], "fl-x-ig1": [630, 790], "fl-x-ig2": [634, 792], "fl-x-ig3": [632, 786], "fl-x-ig4": [546, 678], "fl-x-cow": [742, 998], "fl-x-find": [378, 816], "fl-x-orange": [1376, 768], "fl-x-slate": [1376, 768], "fl-x-grip": [1800, 1005], "fl-x-light": [1800, 1005], "fl-x-chute": [1800, 1005], "fl-x-pens": [1800, 859], "fl-x-hand": [1696, 2528], "ulb-p-brief": [1600, 2127], "ulb-p-ideas": [1800, 1286], "ulb-p-table": [1717, 1146], "ulb-p-word": [1600, 1278], "ulb-p-diff": [1800, 1295], "ulb-p-masha": [1800, 1245], "ulb-p-grow": [1800, 1286], "ulb-p-bry1": [760, 1013], "ulb-p-bry2": [760, 1013], "ulb-p-bry3": [760, 1013], "ulb-p-flow": [1400, 1803], "ulb-p-why": [1200, 1600], "ulb-p-if": [1200, 1600], "ulb-p-walton": [900, 675], "ulb-p-cosmo": [1000, 1435], "ulb-p-mag": [1000, 832], "ulb-p-deep": [1400, 1200], "ulb-p-wbw": [1400, 1606], "ulb-p-chart": [1400, 1836], "ulb-p-box1": [1200, 1650], "ulb-p-box2": [1200, 1126], "ulb-p-hand": [1300, 1718], "ulb-p-data": [1800, 1372], "ulb-p-chain": [1800, 1263], "ulb-p-gen": [1600, 1156], "ulb-p-refined": [1800, 1409], "ulb-p-mirror": [1600, 1232], "ulb-p-conv": [1800, 1263], "ulb-p-rings": [1400, 1941], "ulb-p-scale": [1800, 1163], "ulb-p-bands": [1400, 2100], "ulb-p-you": [1800, 1286], "ulb-p-look": [1400, 1752], "ulb-p-eyechain": [1400, 1867], "ulb-p-eye22": [1800, 1286], "ulb-p-lang": [1800, 1249], "ulb-p-legend": [1800, 1227], "ulb-p-map": [1800, 1227], "ulb-p-adam": [1800, 1350], "ulb-p-sunset": [1300, 1879], "ulb-p-statement": [1300, 1751]};
+const DIMS={"wyfog": [1699, 1134], "ulb-hero": [2400, 1350], "ulb-r1": [2000, 900], "ulb-c": [2000, 900], "ulb-trace": [2000, 640], "ulb-key": [1500, 1100], "ulb-d": [2000, 900], "ulb-scale": [2000, 800], "ulb-iris": [1600, 1600], "ulb-wall2": [788, 1400], "ulb-wall": [788, 1400], "ulb-placard": [935, 1210], "ulb-guide": [1440, 900], "ulb-time": [1440, 900], "ulb-explore": [1440, 900], "umbreath": [1700, 861], "umnotes": [984, 757], "umhidta": [441, 504], "umboard": [1070, 1120], "umch2": [1681, 993], "umchina": [1700, 862], "umborder": [1700, 817], "umroads": [1413, 878], "umtown": [1569, 1152], "umminutes": [990, 794], "umstats": [1700, 865], "umdots": [1700, 771], "umyours": [1700, 1111], "umwall": [1128, 1259], "umstory": [1292, 948], "mecar2": [1560, 1135], "guernica": [1400, 1005], "owl": [900, 1230], "flint-herd": [1338, 738], "flint-herd-c": [1338, 738], "fl-hz1": [1320, 740], "fl-hz2": [1318, 744], "fl-hz3": [1324, 748], "fl-hz4": [944, 528], "fl-hz5": [1800, 1012], "fl-hzspine": [1102, 956], "fl-tr1": [1452, 814], "fl-tr2": [1440, 812], "fl-ag1": [1692, 954], "fl-ag2": [1706, 950], "fl-ag3": [1688, 970], "fl-ag4": [1696, 956], "fl-ag5": [1094, 774], "fl-ag6": [1448, 814], "fl-ag7": [1800, 1012], "fl-ag8": [1344, 814], "fl-pitch": [1496, 978], "fl-lg1": [1781, 2400], "fl-lg2": [1466, 2400], "fl-lg3": [1800, 2283], "fl-names": [1800, 1350], "fl-color": [1800, 1398], "fl-lg4": [1800, 1263], "fl-lg5": [1800, 1327], "fl-lgref": [1208, 1236], "fl-lgvec": [1622, 830], "fl-lganat": [1626, 840], "fl-oldmood": [1578, 952], "fl-rs-pann": [1800, 1130], "fl-rs-ty": [1630, 1230], "fl-rs-apps": [1800, 1090], "fl-rs-brands": [1692, 1202], "fl-rs-taggers": [760, 1018], "fl-rs-grips": [886, 614], "fl-rs-grips2": [1428, 1034], "fl-rs-tools": [1290, 1222], "fl-rs-allflex": [654, 844], "fl-rs-chip": [606, 672], "fl-rs-notes": [1527, 2400], "fl-ap-sk1": [1800, 772], "fl-ap-sk2": [1800, 1064], "fl-ap-sk3": [1800, 2361], "fl-ap-early": [1138, 1312], "fl-ap-wf": [1800, 1263], "fl-ap-pair": [1800, 726], "fl-ap-dk1": [1800, 343], "fl-ap-dk2": [1592, 1026], "fl-ap-fin1": [1778, 846], "fl-ap-fin2": [1756, 774], "fl-ap-insp1": [1256, 964], "fl-ap-insp2": [1326, 796], "fl-pd-cap": [1008, 704], "fl-pd-exp1": [1030, 762], "fl-pd-series": [966, 530], "fl-pd-blue": [1532, 1384], "fl-pd-sheets": [1800, 729], "fl-pd-silver": [1800, 1069], "fl-pd-cart": [806, 1058], "fl-pd-impl": [840, 1002], "fl-pd-capx": [796, 748], "fl-pd-green1": [654, 830], "fl-pd-green2": [652, 850], "fl-pd-tagarch": [1800, 970], "fl-pd-apply": [1264, 1220], "fl-pd-pal": [1518, 814], "fl-pd-apply2": [892, 1508], "fl-pd-sk1": [1800, 1894], "fl-pd-sk2": [1800, 1419], "fl-pd-sk3": [1800, 1372], "fl-flow": [1800, 990], "fl-f-photos": [1306, 1094], "fl-f-truck": [1652, 1382], "fl-f-exploded": [1314, 750], "fl-f-ig1": [668, 834], "fl-f-tool": [1610, 1078], "fl-f-ig": [908, 1166], "fl-f-renders": [1540, 1222], "fl-f-walk": [846, 478], "fl-f-pasture": [704, 396], "fl-st-all": [1420, 1316], "fl-st-flows": [1300, 948], "fl-st-d4": [738, 1204], "fl-st-d15": [488, 1268], "fl-st-d29": [476, 1214], "fl-st-docu": [1800, 1238], "fl-st-d50": [1800, 1292], "fl-st-d61": [1088, 1512], "fl-st-ford": [392, 1400], "fl-st-interact": [778, 1372], "fl-em-final": [420, 1368], "fl-ig-early": [1048, 1332], "fl-em-early": [1012, 1432], "fl-ig-grid": [590, 1084], "fl-ig-early2": [1800, 816], "fl-app-today": [828, 1736], "fl-app-6432": [828, 1736], "fl-app-find": [828, 1736], "fl-x-email": [744, 1360], "fl-x-ig1": [630, 790], "fl-x-ig2": [634, 792], "fl-x-ig3": [632, 786], "fl-x-ig4": [546, 678], "fl-x-cow": [742, 998], "fl-x-find": [378, 816], "fl-x-orange": [1376, 768], "fl-x-slate": [1376, 768], "fl-x-grip": [1800, 1005], "fl-x-light": [1800, 1005], "fl-x-chute": [1800, 1005], "fl-x-pens": [1800, 859], "fl-x-hand": [1696, 2528], "ulb-p-brief": [1600, 2127], "ulb-p-ideas": [1800, 1286], "ulb-p-table": [1717, 1146], "ulb-p-word": [1600, 1278], "ulb-p-diff": [1800, 1295], "ulb-p-masha": [1800, 1245], "ulb-p-grow": [1800, 1286], "ulb-p-bry1": [760, 1013], "ulb-p-bry2": [760, 1013], "ulb-p-bry3": [760, 1013], "ulb-p-flow": [1400, 1803], "ulb-p-why": [1200, 1600], "ulb-p-if": [1200, 1600], "ulb-p-walton": [900, 675], "ulb-p-cosmo": [1000, 1435], "ulb-p-mag": [1000, 832], "ulb-p-deep": [1400, 1200], "ulb-p-wbw": [1400, 1606], "ulb-p-chart": [1400, 1836], "ulb-p-box1": [1200, 1650], "ulb-p-box2": [1200, 1126], "ulb-p-hand": [1300, 1718], "ulb-p-data": [1800, 1372], "ulb-p-chain": [1800, 1263], "ulb-p-gen": [1600, 1156], "ulb-p-refined": [1800, 1409], "ulb-p-mirror": [1600, 1232], "ulb-p-conv": [1800, 1263], "ulb-p-rings": [1400, 1941], "ulb-p-scale": [1800, 1163], "ulb-p-bands": [1400, 2100], "ulb-p-you": [1800, 1286], "ulb-p-look": [1400, 1752], "ulb-p-eyechain": [1400, 1867], "ulb-p-eye22": [1800, 1286], "ulb-p-lang": [1800, 1249], "ulb-p-legend": [1800, 1227], "ulb-p-map": [1800, 1227], "ulb-p-adam": [1800, 1350], "ulb-p-sunset": [1300, 1879], "ulb-p-statement": [1300, 1751], "fl-lgdep": [876, 502], "fl-lgmark": [660, 470]};
 /* Entrance phrases. Lauren will send these; one shows per day, in order. */
 const PHRASES=[["What does it mean to truly understand something?",""],["The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.","Marcel Proust"],["Man’s chief purpose is to live, not to exist.", "Jack London"], ["Life is an opportunity, benefit from it. Life is beauty, admire it. Life is a dream, realize it. Life is a challenge, meet it. Life is a duty, complete it. Life is a game, play it. Life is a promise, fulfill it. Life is sorrow, overcome it. Life is a song, sing it. Life is a struggle, accept it. Life is a tragedy, confront it. Life is an adventure, dare it. Life is luck, make it. Life is too precious, do not destroy it. Life is life, fight for it.", "Mother Teresa"], ["One never notices what has been done; one can only see what remains to be done.", "Marie Curie"], ["The only way to live authentically is to acknowledge that you’re inevitably always making decision after decision, decisions that will shape your life in lasting ways, even though you can’t ever know in advance what the best choice might be.", ""], ["Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.", "Lao Tzu"], ["My art is not about fooling people. It’s the human attitudes I’m after: fatigue, a bit of frustration, rejection. To me, there is a kind of beauty in all this.", "Duane Hanson"]];
 const OLD_PHRASES=[["Placeholder: today\u2019s quote goes here. Lauren will add a new one for each day.","Author name"]];
@@ -917,7 +923,7 @@ const CASES=[
   ["p","Then I watched the people I'd be designing for. Kansas Beef's short films of working families became my field notes: the gates, the gloves, the truck, the dog, the way a rancher walks a pasture."],
   ["pair",[["fl-rs-pann","Stills I collected from Kansas Beef's film on Pannbacker Farms"],["fl-rs-ty","Stills from Kansas Beef's film with Ty, Hadley and Hayden"]]],
   ["p","Watching ranchers tag, I learned every operation numbers its tags its own way. One rancher used the birth year's last digit followed by the order the calf was born. So selling my own tags was out. FLINT had to work with whatever tags a ranch already uses. They shouldn't have to learn a new system."],
-  ["fig","fl-rs-taggers","Applicators already on the market.","col"],
+  ["split","What\u2019s already out there","I laid the applicators already on the market side by side to see what ranchers already trust, and where the tool asks too much of the hand.","fl-rs-taggers",""],
   ["mine","Allflex UTT3S. Simple and convenient. Little force, and the spare pin lives in the handle. Problems I see: too much hand force, and the animal jerking its head. What do I adapt? Storage for replacement parts built in. A more intuitive head. A safer hand position. Durable, but balanced."],
   ["pair",[["fl-rs-notes","My notes on the Allflex UTT3S"],["fl-rs-allflex","The Allflex applicator, up close"]]],
   ["p","No matter what companies claimed, you still have to clamp down, and a calf can jerk its head. A one-finger trigger wears out a finger; that's why leaf blowers get tiring. So I looked at four-finger triggers, a D-shaped guard, and grips a gloved hand can wrap. And I kept thinking about the leaf blower I use to clear the tennis courts at work: everyone knows how a battery slides into a power tool."],
@@ -943,10 +949,12 @@ const CASES=[
   ["p","My working name was BioGuard. Then Faraday, but that sounded like a dairy. I wanted it to feel like the work should last. Then I landed on Kansas Beef's films of families out toward the Flint Hills. I'm from northeast Kansas, but the Flint Hills are one of a kind."],
   ["p","The hills are named for the flint, or chert, in their limestone. It forms in layers and lasts millions of years. So should the record."],
   ["fig","fl-lgref","Researching flint: how it forms in limestone, how it fractures, and cattle brands.","col"],
+  ["split","Where the mark came from","This diagram is what changed it for me. I kept coming back to it: flint forming as small nodules inside layers of limestone, and the layers of the hills themselves, none of the lines quite the same. The final logo comes straight from here: the nodule, the uneven layers of the Flint Hills, and the single monoline of a cattle brand, which I wanted to keep.","fl-lgdep","flip"],
   ["p","I looked at why marks like Carhartt, John Deere, Ford and Milwaukee stick. They aren't complicated. A kid could draw them in the dirt. I wanted a single line that holds the hills' layers, a flint nodule and the ear tag, and feels like heritage and like a tool you'd use for years."],
   ["pair",[["fl-lg1","First sketches of the wordmark"],["fl-lg4","Hunting for the F"],["fl-lg5","The F, simplified"]]],
   ["fig","fl-lgvec","From a sketch to the mark.","col"],
-  ["fig","fl-lganat","Anatomy of the mark: tiered like the Flint Hills, with an ear tag, a flint nodule, and a single line like a cattle brand.","wide"],
+  ["split","Anatomy of the mark","One line, four ideas.","fl-lgmark",""],
+  ["legend",[["The layers","The top stroke steps down like the tiers of the Flint Hills."],["The ear tag","The small filled shape is an ear tag."],["The nodule","The circle is a flint nodule, like the deposits in the limestone."],["The brand","One even monoline, like a cattle brand."]]],
   ["p","The color came from the stone too: flint slate, and an oxide orange."],
   ["pair",[["fl-color","Working out color in my sketchbook"],["fl-pd-pal","Color pulled from the tool, the stone and the Kansas flag"]]],
   ["sw",[["Anvil Charcoal","#1E2225","The main dark ground"],["Flint Slate","#4A5560","Labels and the tool's grip"],["Limestone Buff","#EDE8DF","The main light ground"],["Spark Ember","#E85D1A","The one thing to look at"]]]]],
@@ -980,41 +988,56 @@ const CASES=[
   ["legend",[["A physical system","Designed a livestock stewardship tool and the capsule it carries."],["An identity","Built a brand rooted in continuity and preservation."],["One ecosystem","Connected product, brand, app and communication around a single record."],["The record as story","Explored how an animal's records can become part of its story, not separate from it."]]],
   ["mine","I spent a lot of time on the research: the people, the feeling, the psychology, every little detail, especially the product. In the end it still isn't exactly what I think it should be, but at some point I had to turn it in. I go so deep into the user and the meaning that other things get put to the side. I kept coming back to Leah and her dad. That shifted the project entirely."],
   ["p","Could I have done things differently? A thousand percent. But I really tried with the time I had. The most important lesson from FLINT: the value of a product often lies not in the object itself, but in the stories, systems and relationships it makes possible."],
-  ["ph","A photo from the keynote on Dec 3.","","16/9"]]]
+  ["fig","fl-x-orange","FLINT Apply, finished.","wide"]]]
  ]},
 {slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"umroads",
  blurb:"Fentanyl reaches small towns the same way everything else does: down the interstate. With two teammates, I followed it from where it's made to the off-ramp, and to who it takes, in a five-chapter story built from CDC, DEA, and HIDTA data.",
- brief:{h:"What was asked.",ask:"?The assignment prompt, word for word, or as close as you remember it.",
-  rows:[["Course","?Course name and number"],["Team","With Rebecca Rice and Kaden Gillam"],["Timeline","?How many weeks, start to turn-in"],["Asked to make","?What the brief required (scrollytelling? a topic list?)"],["My role","?What you owned: research, design, build, writing"]],
-  first:"How did your team land on fentanyl? Who brought it up, and why did it matter to you?"},
- tl:[["Brief received",""],["Choosing the topic",""],["Research board",""],["Notebook wireframes",""],["Figma frames",""],["Five chapters",""],["The Quiet Wall",""],["Launched",""]],
+ brief:{h:"What was asked.",ask:"In a team, turn a public dataset into a data-driven story in the spirit of The New York Times, The Pudding or Reuters Graphics. Find something surprising, important or human, then guide readers through a narrative with a clear point of view: a hook, context, evidence, a turning point, and a takeaway.",
+  rows:[["Course","IXD 404, Data Visualization and Digital Storytelling, University of Kansas"],["Team","With Rebecca Rice and Kaden Gillam"],["Timeline","Oct 6 to Nov 3, 2026: four weeks, from dataset search to final presentation"],["Asked to make","A data story viewable through a link, with at least five data views, an annotated chart and a moment of interaction or motion, plus a methodology note and a case study"],["Constraints","Real, public, credibly sourced data, approved at the pitch"],["My role","?What you owned: research, design, build, writing"]],
+  first:"?How your team landed on fentanyl, and why it mattered to you."},
+ tl:[["Teams formed","Oct 6"],["Dataset chosen","Oct 8"],["Pitch","Oct 13"],["Story arc and peer critique","Oct 15"],["Working draft","Oct 22"],["Content freeze","Oct 27"],["Run-through","Oct 29"],["Final presentation","Nov 3"]],
  q:"What happens when fentanyl leaves the interstate and reaches a small town?",
  panel:"umroads",
  meta:[["Form","Scrollytelling website, five chapters"],["Year","2026"],["Team","With Rebecca Rice and Kaden Gillam"],["Sources","CDC, DEA, HIDTA, U.S. Customs and Border Protection, SAMHSA"]],
  link:["See the live story","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr"],
  ch:[
- ["Question","It travels the same highways I drive home on.",[
-  ["p","Fentanyl reaches small towns the same way everything else does: down the interstate. We wanted to understand that road, how a few grains made far away end up in towns like the ones I grew up in, and who it takes when they arrive."]]],
- ["Observation","Government reports before anything was drawn.",[
+ ["At a glance","One road, five chapters.",[
+  ["fd",[["?What most people picture when they hear “fentanyl.”","?What the data actually showed."]],["Most people picture","The data shows"]],
+  ["glance",[["Audience","?Who you wrote it for."],["Central question","What happens when fentanyl leaves the interstate and reaches a small town?"],["Key message","?The one thing you want readers to leave with."],["Impact","?A reaction from the presentation, a reader, or your instructor."]]],
+  ["split","Why a road","Fentanyl reaches small towns the same way everything else does: down the interstate. The road gave the story a shape readers already know: a starting point far away, a long drive, and an exit that looks a lot like home.","umtown",""]]],
+ ["Origins","It travels the same highways I drive home on.",[
+  ["p","We wanted to understand that road: how a few grains made far away end up in towns like the ones I grew up in, and who it takes when they arrive."],
+  ["ph2",["The dataset ideas each of us brought on Oct 8.","The one-page pitch in Figma."]],
+  ["split","The surprise, in one sentence","?The one-sentence surprise from your pitch, and what your instructor said about it.","","flip"],
+  ["split","Why scrollytelling","?Why this format served the story better than a slideshow, an explainer or a video essay.","",""]]],
+ ["Research","Government reports before anything was drawn.",[
   ["p","HIDTA assessments for Kansas and the Midwest, DEA intelligence reports, and CDC data went onto one board so we could see what the numbers actually said. Interstate maps, Kansas HIDTA counties, and DEA flow maps sat next to notebook wireframes for hovering over highways and a split-screen timeline."],
   ["pair",[["umhidta","The research board: HIDTA, DEA, and Kansas reports."],["umnotes","Notebook wireframes beside the maps."]]],
+  ["legend",[["CDC","Overdose deaths, by state and over time."],["DEA","How fentanyl is made, moved and sold."],["HIDTA","Threat assessments for Kansas and the Midwest."],["U.S. Customs and Border Protection","What is seized at the border."],["SAMHSA","Treatment, recovery, and where to find help."]]],
+  ["steps",[["01","Found","?Where the datasets came from."],["02","Cleaned","?What you had to fix or combine."],["03","Checked","?How you made sure the numbers were right."],["04","Planned","?The five data views you planned on Oct 15."]]],
   ["todo","Which number stopped you? What did the data tell you that surprised you?"]]],
- ["Discovery","The numbers could show where. Not what it costs.",[
+ ["Design","Every view has a job.",[
   ["pq","This is a story about fentanyl. But really, it's about people."],
-  ["p","Behind every number is a person, a family, a hometown. So the story had to keep the person in frame from the first chapter to the last. We laid it out frame by frame in Figma, then reworked each chapter until it held a single idea."],
-  ["fig","umboard","The Figma board: every chapter, tried more than once.","col"]]],
- ["Response","Five chapters. Quiet, then personal.",[
+  ["p","Behind every number is a person, a family, a hometown. So the story had to keep the person in frame from the first chapter to the last. We mapped it to the arc the brief asked for, and gave every chapter one idea."],
+  ["legend",[["Hook","A dark highway, and a simple question: what is fentanyl?"],["Context","Where it starts, and how it crosses the border."],["Evidence","The interstates, and the off-ramp into a small town."],["Turning point","What a few grains do to the body, and each dot as a life."],["Takeaway","Your own state's numbers, how to help, and the Quiet Wall."]]],
+  ["ph2",["Notebook wireframes, early.","The first Figma frames."]],
+  ["fig","umboard","The Figma board: every chapter, tried more than once.","col"],
+  ["fd",[["?Oct 15, peer critique on the story arc.","?What you changed."],["?Oct 22, draft critique.","?Your prioritized revision list, and what made the cut."],["?Oct 27, desk critiques before the content freeze.","?What you polished, and what you let go."]],["What we heard","What we changed"]]]],
+ ["The work","Five chapters. Quiet, then personal.",[
   ["p","It opens on a dark highway and asks what fentanyl is, then follows it across the border and up the interstates into small towns. It shows what a few grains do to the body, what to do if someone won't wake up, and who it takes."],
   ["sc",[["umchina","","It starts far away.","Where it starts"],["umborder","","Then it crosses the border.","The border"],["umroads","","It moves up the same interstates everyone drives.","The interstates",1],["umtown","","And then it takes an off-ramp.","The off-ramp"]]],
   ["fig","umbreath","Breathing, and what fentanyl turns off.","wide"],
   ["pair",[["umminutes","What to do if someone won't wake up."],["umstats","Who it takes."]]],
   ["fig","umdots","Each dot is a life.","wide"],
   ["p","Near the end, readers find the numbers for their own state, learn how to help, and can leave a note on the Quiet Wall, in memory or in recovery."],
-  ["pair",[["umyours","Here's yours: the reader's own state."],["umwall","The Quiet Wall."]]]]],
- ["Reflection","Told with care.",[
-  ["todo","Your role on the team: what you personally researched, designed, and built."],
-  ["ph","Feedback from critique or from readers.","col","4/3"],
+  ["pair",[["umyours","Here's yours: the reader's own state."],["umwall","The Quiet Wall."]]],
   ["live","The Unmarked Mile, live","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr","Scroll the full five-chapter story without leaving this page."],
+  ["ph","The methodology note: sources, how the data was cleaned, and its limits.","","16/7"]]],
+ ["Reflection","Told with care.",[
+  ["p","On a team of three, this is what I owned."],
+  ["glance",[["Research","?What you researched."],["Design","?What you designed."],["Build","?What you built."],["Writing","?What you wrote."]]],
+  ["ph","The final presentation on Nov 3.","","16/9"],
+  ["todo","What you learned, and what you'd do differently next time."],
   ["pq","This one is close to my heart. Behind every number is a person, a family, a hometown. I wanted the story told with that kind of care."],
   ["cta"]]]
  ]},
@@ -1026,22 +1049,38 @@ const CASES=[
   ["note","This project is still underway, so I'm keeping the details offline for now. I'm happy to walk you through the process in conversation, and the full case study will be published here once it can be shared."]]]]},
 {slug:"when-data-misleads",n:"05",part:"Part Five",disc:"Data visualization exhibit",title:"When Data Misleads",theme:"data",heroPh:"A hero photo for this project",
  brief:{h:"What was asked.",ask:"Design a misleading visualization of a real dataset, then design the honest version.",
-  rows:[["Course","IXD 404, University of Kansas"],["Timeline","Ten days"],["Dataset","?Which dataset you used, and where it came from"],["Asked to make","Two visualizations: one misleading, one honest"],["Now","Expanding it into an exhibit"]],
-  first:"What did you choose to mislead about, and how did it feel to design something dishonest on purpose?"},
+  rows:[["Course","IXD 404, Data Visualization and Digital Storytelling, University of Kansas"],["Timeline","Ten days"],["Dataset","?Which dataset you used, and where it came from"],["Asked to make","Two visualizations: one misleading, one honest"],["Now","Expanding it into an exhibit"]],
+  first:"?What you chose to mislead about, and how it felt to design something dishonest on purpose."},
  tl:[["Brief received",""],["Choosing the data",""],["The misleading version",""],["The honest version",""],["Critique",""],["Expanding to an exhibit","Now"]],
  q:"How can the same numbers lead people to completely different conclusions?",
  meta:[["Form","Data visualization exhibit"],["Status","In progress"],["Team","Solo"],["Course","IXD 404, University of Kansas"]],
  ch:[
- ["Question","The same numbers, two different stories.",[
-  ["p","It began as a ten-day class exercise: design a misleading visualization of a real dataset, then design the honest version."],
-  ["ph2",["The misleading version.","The honest version."]]]],
- ["Observation","How people are led to misread.",[
-  ["todo","What you've found about how charts mislead: truncated axes, cherry-picked ranges, framing, and who it affects. Include your sources."],
-  ["ph","Research board or reading notes.","","16/9"]]],
- ["Response","Taking it further.",[
+ ["At a glance","The same numbers, two different stories.",[
+  ["ph2",["The misleading version.","The honest version."]],
+  ["fd",[["?What the misleading chart makes you believe.","?What the honest chart actually shows."],["?A second claim the misleading version gets wrong.","?The truth underneath it."]],["The misleading version says","The honest version shows"]],
+  ["glance",[["Question","How can the same numbers lead people to completely different conclusions?"],["Case","Drone strikes: the clean, “unmanned” story, and the many people behind every flight."],["What I'm making","Two visualizations, now growing into an exhibit."],["Impact","?What critique or a viewer said."]]]]],
+ ["Origins","One word started it.",[
+  ["p","It began as a ten-day class exercise: design a misleading visualization of a real dataset, then design the honest version. I wanted to go deeper than the assignment and ask how people are led to misread what they see."],
+  ["split","Unmanned","Drones are often described as unmanned. The word suggests no one is there. In reality, every flight depends on many people: pilots and crews flying from far away, the people who support them, and the people on the ground. The gap between the word and the reality is where I started.","",""],
+  ["todo","Why this subject is personal to you, in your own words."]]],
+ ["Research","How people are led to misread.",[
+  ["p","Before designing anything wrong on purpose, I studied the ways charts mislead, often without anyone meaning to."],
+  ["legend",[["The axis","Start it somewhere other than zero, and a small change looks enormous."],["The range","Pick the dates that tell the story you want."],["The words","A title or a label can decide what a chart means before anyone reads it."],["What's left out","A count without context, or the people a number leaves behind."]]],
+  ["todo","What you found, and your sources: articles, books, reports, and who each one affects."],
+  ["ph","Research board or reading notes.","","16/9"],
+  ["steps",[["01","Found","?Where the dataset came from."],["02","Read","?What the numbers actually say."],["03","Bent","?How you made them say something else."],["04","Restored","?How you told the truth with the same data."]]]]],
+ ["Design","Wrong on purpose, then right.",[
+  ["split","The misleading version","?Every choice you made to mislead: the axis, the range, the words, what you left out.","",""],
+  ["split","The honest version","?What you changed back, and what you added so people could read it clearly.","","flip"],
+  ["fd",[["?A choice that misleads.","?The honest choice."],["?Another one.","?Its honest version."],["?And another.","?Its honest version."]],["The choice that misleads","The honest choice"]],
+  ["fd",[["?What you heard in critique.","?What you did with it."]],["What I heard","What I did"]]]],
+ ["The exhibit","Taking it further.",[
   ["p","I'm expanding it into an exhibit about how people are led to misinterpret what they see, and what it takes to tell the truth with data."],
-  ["ph","Exhibit sketches and floor plan.","","16/9"],
-  ["live","The two charts, interactive","","Add: a link to the live misleading and honest versions, or the files, and they'll play right here."],
+  ["ph2",["Exhibit sketches.","The floor plan: how a visitor moves through it."]],
+  ["split","What a visitor should feel","?The moment you want people to have when they realize they were misled.","","flip"],
+  ["live","The two charts, interactive","","Add: a link to the live misleading and honest versions, or the files, and they'll play right here."]]],
+ ["Reflection","Still looking.",[
+  ["todo","What designing something misleading on purpose taught you about your own work."],
   ["note","This investigation is in progress. Check back as the exhibit takes shape."]]]
  ]}
 ];
@@ -1163,7 +1202,7 @@ function block(b,c){
  if(t==="vid")return `<figure class="fg wide rv"><video src="${esc(b[1])}" controls playsinline preload="metadata" onerror="this.closest('figure').remove()" style="width:100%;display:block;background:#000"></video><figcaption>${esc(b[2])}</figcaption></figure>`;
  if(t==="concept")return `<div class="cpt rv"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div>`;
  if(t==="glance")return `<dl class="gl rv">${b[1].map(x=>`<div><dt>${esc(x[0])}</dt><dd>${x[1][0]==="?"?`<span class="add">Add: ${esc(x[1].slice(1))}</span>`:esc(x[1])}</dd></div>`).join("")}</dl>`;
- if(t==="split")return `<div class="spl${b[4]==="flip"?" flip":""} rv"><div class="sp-t"><h3>${esc(b[1])}</h3><p>${esc(b[2])}</p></div><figure class="sp-f">${b[3]?img(b[3],b[1]):`<div class="box"><b>Placeholder</b><span>${esc(b[1])}</span></div>`}</figure></div>`;
+ if(t==="split")return `<div class="spl${b[4]==="flip"?" flip":""} rv"><div class="sp-t"><h3>${esc(b[1])}</h3><p>${addTxt(b[2])}</p></div><figure class="sp-f">${b[3]?img(b[3],b[1]):`<div class="box"><b>Placeholder</b><span>${esc(b[1])}</span></div>`}</figure></div>`;
  if(t==="steps")return `<ol class="stp rv">${b[1].map(x=>`<li><span class="sn">${esc(x[0])}</span><b>${esc(x[1])}</b><p>${x[2][0]==="?"?`<span class="add">Add: ${esc(x[2].slice(1))}</span>`:esc(x[2])}</p></li>`).join("")}</ol>`;
  if(t==="fd")return `<div class="fd rv"><div class="fd-h"><span>${esc((b[2]||[])[0]||"What I learned")}</span><span>${esc((b[2]||[])[1]||"What it changed")}</span></div>${b[1].map(x=>`<div class="fd-r"><p>${x[0][0]==="?"?`<span class="add">Add: ${esc(x[0].slice(1))}</span>`:esc(x[0])}</p><i aria-hidden="true">\u2192</i><p>${x[1][0]==="?"?`<span class="add">Add: ${esc(x[1].slice(1))}</span>`:esc(x[1])}</p></div>`).join("")}</div>`;
  if(t==="qs")return `<div class="qs rv"><p class="lab">Questions held in the crypts</p><ul>${b[1].map(q=>`<li><b>${esc(q)}</b><span>We don\u2019t know.</span></li>`).join("")}</ul></div>`;
@@ -1191,7 +1230,7 @@ function briefSec(c,n){
  return `<section class="ch brief" id="ch-0"><div class="ch-h rv">${mark(c,0,n)}<p class="lab">The brief</p><h2>${esc(b.h||"What was asked.")}</h2></div>
  <div class="bf rv"><div class="bf-ask"><p class="lab">The assignment</p>${String(b.ask).startsWith("?")?`<p style="margin-top:16px">${addTxt(b.ask)}</p>`:`<blockquote>${esc(b.ask)}</blockquote>`}</div>
  <dl class="bf-d">${b.rows.map(r=>`<div><dt class="lab">${r[0]}</dt><dd>${addTxt(r[1])}</dd></div>`).join("")}</dl></div>
- ${b.first?`<div class="todo rv"><b>Add here</b>${esc(b.first)}</div>`:""}
+ ${b.first?(String(b.first).startsWith("?")?`<div class="todo rv"><b>Add here</b>${esc(String(b.first).slice(1))}</div>`:`<figure class="mine rv"><p class="lab">Where I started</p><blockquote>${esc(b.first)}</blockquote></figure>`):""}
  ${c.tl?`<div class="tl rv"><p class="lab">From brief to turn-in</p><ol>${c.tl.map(t=>`<li><b>${esc(t[0])}</b>${t[1]?`<span class="d">${esc(t[1])}</span>`:`<span>Add date</span>`}</li>`).join("")}</ol></div>`:""}
  </section>`;
 }
