@@ -607,17 +607,16 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 
 .hero .bg{opacity:0;transition:opacity 1.8s ease}.hero .bg.on{opacity:1}
 .hero .obs-tag{transition:opacity .6s}.hero .obs-tag.swap{opacity:0}
-.day{max-width:1100px;margin:0 auto 120px;padding-top:28px;border-top:1px solid #2A2A2A}
-.day-h{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}.day-p{font:400 13px/1.4 var(--sans);color:var(--mu)}
-.day-l{font:400 clamp(22px,2.2vw,30px)/1.35 var(--serif);color:var(--ink);margin:14px 0 34px;max-width:30ch;text-wrap:balance}
-.day-ph{display:grid;gap:18px;align-items:start}.day-ph.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.day-ph.n2{grid-template-columns:1fr 1fr}
-.day-ph img{width:100%;display:block;filter:grayscale(1);transition:filter .6s}.day-ph figure:hover img{filter:none}
-.day-ph figure{margin:0;width:100%}.day-ph.n3 img,.day-ph.n2 img{width:100%!important;max-width:none!important;height:auto;aspect-ratio:4/5;object-fit:cover}
-.day-ph figcaption{font:400 12px/1.5 var(--sans);color:var(--mu);margin-top:10px}
-.day-c{margin-top:28px;max-width:62ch}.day-c summary{cursor:pointer;list-style:none;font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.day{max-width:980px;margin:0 0 96px;padding-top:32px;border-top:1px solid #2A2A2A;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}
+.day-k{margin:0}.day-k img,.day-more img{width:100%!important;max-width:none!important;display:block;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);transition:filter .6s}.day-k:hover img,.day-more figure:hover img{filter:none}
+.day-t{display:flex;flex-direction:column;gap:6px;padding-top:4px}.day-p{font:400 13px/1.4 var(--sans);color:var(--mu)}
+.day-l{font:400 clamp(20px,1.9vw,26px)/1.4 var(--serif);color:var(--ink);margin:14px 0 0;max-width:30ch;text-wrap:balance}
+.day-c{margin-top:28px}.day-c summary{cursor:pointer;list-style:none;font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);width:max-content}.day-c summary:hover{color:var(--ink)}
 .day-c summary::-webkit-details-marker{display:none}.day-c summary::before{content:"+ "}.day-c[open] summary::before{content:"\2212 "}
-.day-c p{font:400 17px/1.6 var(--serif);color:var(--ink2);margin-top:14px}
-@media (max-width:820px){.day-ph.n3,.day-ph.n2{grid-template-columns:1fr}.day-ph.n3 figure img{aspect-ratio:auto}}
+.day-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.day-more figure{margin:0}
+.day-more figcaption{font:400 11px/1.45 var(--sans);color:var(--mu);margin-top:8px}
+.day-c p{font:400 16px/1.6 var(--serif);color:var(--ink2);margin-top:20px;max-width:58ch}
+@media (max-width:820px){.day{grid-template-columns:1fr;gap:24px}.day-k{max-width:340px}}
 .obs-soon{min-height:70vh}.obs-soon .wr-h p.soon{margin-top:40px;color:var(--mu);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .obs-tag{position:absolute;left:var(--pad);bottom:26px;z-index:2;display:flex;flex-direction:column;gap:6px;max-width:min(440px,70vw);text-align:left;text-decoration:none;color:#D9D9D9}
 .obs-tag .lab{color:#BDBDBD;font-size:10px}
@@ -1157,7 +1156,7 @@ const HERO=[...DAILY.slice(0,1).map(o=>({img:o.photos.find(p=>p[0].endsWith("des
 if(!HERO.length)HERO.push(...["wyfog","wybarn","mehero","wycanoe","wyhouse"].map(k=>OBS.find(o=>o.img===k)).filter(Boolean).map(o=>({img:o.img,place:o.place,line:o.line,date:""})));
 setInterval(()=>{const bs=document.querySelectorAll(".hero .bg");if(bs.length<2||document.hidden)return;let c=[...bs].findIndex(b=>b.classList.contains("on"));bs[c].classList.remove("on");c=(c+1)%bs.length;bs[c].classList.add("on");const t=document.querySelector(".hero .obs-tag");if(t){t.classList.add("swap");setTimeout(()=>{t.querySelector(".lab").textContent=HERO[c].date?"Observation \u00b7 "+obsDate(HERO[c]):"";t.querySelector(".op").textContent=HERO[c].place;t.querySelector(".ol").textContent=HERO[c].line;t.classList.remove("swap")},600)}},7000);
 function vObs(){if(!DAILY.length)return `<section class="obs-pg obs-soon"><div class="wr-h rv"><h2>Observations</h2><p>Small things that caught my attention, one day at a time. Over time, a visual record of how I think.</p><p class="lab soon">Coming soon</p></div></section>`;
- return `<section class="obs-pg"><div class="wr-h rv"><h2>Observations</h2><p>Small things that caught my attention, one day at a time. Over time, a visual record of how I think.</p></div>${DAILY.map(o=>`<article class="day rv"><header class="day-h"><span class="lab">${esc(obsDate(o))}</span><span class="day-p">${esc(o.place)}</span></header><p class="day-l">${esc(o.line)}</p><div class="day-ph n${o.photos.length}">${o.photos.map(p=>`<figure><img class="zoom" src="${I(p[0])}" alt="${esc(p[1])}" loading="lazy"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}</div>${o.context?`<details class="day-c"><summary>More about this day</summary><p>${esc(o.context)}</p></details>`:""}</article>`).join("")}</section>`}
+ return `<section class="obs-pg"><div class="wr-h rv"><h2>Observations</h2><p>Small things that caught my attention, one day at a time. Over time, a visual record of how I think.</p></div>${DAILY.map(o=>`<article class="day rv"><figure class="day-k"><img class="zoom" src="${I(o.photos[0][0])}" alt="${esc(o.photos[0][1])}" loading="lazy"></figure><div class="day-t"><span class="lab">${esc(obsDate(o))}</span><span class="day-p">${esc(o.place)}</span><p class="day-l">${esc(o.line)}</p>${o.photos.length>1||o.context?`<details class="day-c"><summary>See the day</summary><div class="day-more">${o.photos.map(p=>`<figure><img class="zoom" src="${I(p[0])}" alt="${esc(p[1])}" loading="lazy"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}</div>${o.context?`<p>${esc(o.context)}</p>`:""}</details>`:""}</div></article>`).join("")}</section>`}
 function vObsFull(){let mode="gallery";try{mode=localStorage.getItem("lw-obs")||"gallery"}catch(e){}
  return `<section class="obs-pg" data-mode="${mode}"><div class="wr-h rv"><h2>Observations</h2><p>Small things that caught my attention, one day at a time. Over time, a visual record of how I think.</p></div><div class="obs-tg" role="group" aria-label="View"><button type="button" data-v="gallery" aria-pressed="${mode==="gallery"}">Gallery</button><button type="button" data-v="list" aria-pressed="${mode==="list"}">By date</button></div><div class="obs-grid">${OBS.map(o=>obsItem(o,"gallery")).join("")}</div><div class="obs-list">${obsList()}</div></section>`}
 const PAPERS=[
