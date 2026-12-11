@@ -121,6 +121,18 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .pn .lock{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);border:1px solid var(--rule);padding:15px 24px;display:inline-block}
 
 /* writing */
+.wr2{max-width:1100px;margin:0 auto;padding:150px var(--pad) 120px}
+.wr2-h{margin-bottom:56px}.wr2-h h2{margin:0 0 14px!important;font:var(--d1);font-size:clamp(40px,4vw,60px);letter-spacing:-.03em;color:#FFFFFF}.wr2-h p{margin:0;max-width:520px;font:var(--lead);color:var(--ink2)}
+.wr2-e{display:grid;grid-template-columns:180px minmax(0,1fr);gap:48px;padding:52px 0;border-top:1px solid #2A2A2A;text-decoration:none;color:inherit}
+.wr2-e:last-child{border-bottom:1px solid #2A2A2A}
+.wr2-m{display:flex;flex-direction:column;gap:8px;font:400 13px/1.4 var(--sans);color:var(--mu);padding-top:6px}
+.wr2-t{margin:0 0 14px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mu);transition:color .4s}
+.wr2-b h3{margin:0;font:var(--d3);font-size:clamp(26px,2.6vw,38px);letter-spacing:-.02em;line-height:1.18;color:#D6D6D6;max-width:24ch;text-wrap:balance;transition:color .4s}
+.wr2-x{margin:20px 0 0;max-width:60ch;font:400 17px/1.65 var(--serif);color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wr2-go{display:inline-block;margin-top:22px;font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mu);transition:color .4s}
+.wr2-go i{font-style:normal;display:inline-block;transition:transform .4s}
+.wr2-e:hover h3{color:#FFFFFF}.wr2-e:hover .wr2-t,.wr2-e:hover .wr2-go{color:var(--ink)}.wr2-e:hover .wr2-go i{transform:translateX(6px)}
+@media (max-width:760px){.wr2-e{grid-template-columns:1fr;gap:16px;padding:40px 0}.wr2-m{flex-direction:row;flex-wrap:wrap;gap:4px 14px}}
 .wr{max-width:1100px;margin:0 auto;padding:150px var(--pad) 140px}
 .wr h2,.ab-h{font:500 clamp(22px,2.4vw,32px)/1.1 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:10px 0 46px}
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
@@ -1236,8 +1248,7 @@ function vHome(){
 function paperMins(p){const t=(typeof FULLTEXT!=="undefined"&&p.fullKey&&FULLTEXT[p.fullKey])||[];const w=(Array.isArray(t)?t.join(" "):String(t)).split(/\s+/).length;return w>200?Math.max(1,Math.round(w/230)):0}
 function paperOpen(p){const t=(typeof FULLTEXT!=="undefined"&&p.fullKey&&FULLTEXT[p.fullKey])||[];return Array.isArray(t)&&t.length?t[0]:""}
 function writingList(onHome){
- return `<section class="wr"><div class="wr-h rv"><h2>Writings</h2><p>Papers that started with a question and kept going. Open one and start reading.</p></div><ol class="wlist">${PAPERS.map((p,i)=>`<li class="rv"><div class="wrow" role="button" tabindex="0" aria-expanded="false"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="t"><b>${esc(p.title)}</b><span class="hk">${esc(p.q)}</span><span class="m">${esc(p.type)} \u00b7 ${esc(p.yr)}</span></span><span class="go"><em class="o">Open</em><em class="c">Close</em> <i aria-hidden="true">+</i></span>${p.imgs?`<span class="peek" style="background-image:url(${I(p.imgs[0][0])})"></span>`:""}</div>
- <div class="wopen"><div class="wo-in"><p class="lab">The question</p><p class="wq">${esc(p.rq)}</p><p class="wp">${esc(paperOpen(p))}</p><a class="btn" href="#/writing/${p.slug}">Keep reading</a></div></div></li>`).join("")}</ol></section>`;
+ return `<section class="wr2"><div class="wr-h wr2-h rv"><h2>Writings</h2><p>Papers I wrote because a question wouldn't leave me alone.</p></div>${PAPERS.map((p,i)=>`<a class="wr2-e rv" href="#/writing/${p.slug}"><div class="wr2-m"><span class="lab">No. ${String(i+1).padStart(2,"0")}</span><span>${esc(p.type)}</span><span>${esc((p.course||"").split(" \u00b7 ")[1]||p.yr)}</span></div><div class="wr2-b"><p class="wr2-t">${esc(p.title)}</p><h3>${esc(p.rq)}</h3><p class="wr2-x">${esc(paperOpen(p)||p.d)}</p><span class="wr2-go">Read the paper <i aria-hidden="true">\u2192</i></span></div></a>`).join("")}</section>`;
 }
 function block(b,c){
  const t=b[0];
@@ -1310,21 +1321,17 @@ function vPaper(slug){
  const nav=`<nav class="chn" aria-label="Chapters"><div class="l">${names.map((h,k)=>`<a href="#ch-${k}" data-ch="${k}"><span>0${k+1}</span>${h}</a>`).join("")}</div><div class="bar" id="bar"></div></nav>`;
  const text=full?full.map((t,k)=>t[0]==="#"?`<h3>${esc(t.slice(1))}</h3>`:t[0]==="@"?`<p class="cite" data-i="${k}">${esc(t.slice(1))}</p>`:`<p data-i="${k}"${k?"":` class="dc"`}>${esc(t)}</p>`).join(""):"";
  return `<header class="pp2"><div><h1>${esc(p.title)}</h1><p class="q">${esc(p.d)}</p></div></header>
- <div class="meta"><div><p class="lab">Form</p><p>${p.type}</p></div><div><p class="lab">Course</p><p>${esc((p.course||"").split(" · ")[0])}</p></div><div><p class="lab">Date</p><p>${esc((p.course||"").split(" · ")[1]||p.yr)}</p></div><div><p class="lab">Author</p><p>Lauren Wheeler</p></div></div>
+ <div class="meta"><div><p class="lab">Form</p><p>${p.type}</p></div><div><p class="lab">Written for</p><p>${esc((p.course||"").split(" · ")[0])}</p></div><div><p class="lab">Date</p><p>${esc((p.course||"").split(" · ")[1]||p.yr)}</p></div><div><p class="lab">Author</p><p>Lauren Wheeler</p></div></div>
  ${nav}
- <section class="ch brief" id="ch-a"><div class="ch-h rv"><p class="lab">The assignment</p><h2>What was asked.</h2></div>
-  <div class="bf rv"><div class="bf-ask"><p class="lab">The prompt</p><p style="margin-top:16px"><span class="add">Add: the assignment prompt for this paper, word for word or as close as you remember it.</span></p></div>
-  <dl class="bf-d"><div><dt class="lab">Course</dt><dd>${esc((p.course||"").split(" · ")[0])}</dd></div><div><dt class="lab">Objective</dt><dd><span class="add">Add: what the assignment was meant to teach or practice</span></dd></div><div><dt class="lab">Purpose</dt><dd><span class="add">Add: why you chose this topic and what you wanted to find out</span></dd></div><div><dt class="lab">Length</dt><dd><span class="add">Add: required length or format</span></dd></div><div><dt class="lab">Timeline</dt><dd><span class="add">Add: how long you had</span></dd></div></dl></div></section>
  <section class="ch" id="ch-0"><div class="ch-h rv"><p class="lab">The question</p><h2>${esc(p.rq)}</h2></div>
   ${p.body.map((t,k)=>`<div class="col rv"><p${k?"":` class="dc"`}>${esc(t)}</p></div>`).join("")}
   ${p.imgs?`<div class="pair c2 rv">${p.imgs.map(f=>`<figure>${img(f[0],f[1])}<figcaption>${esc(f[1])}</figcaption></figure>`).join("")}</div>`:""}</section>
  <section class="ch" id="ch-1"><div class="ch-h rv"><p class="lab">The research trail</p><h2>How I found the answer.</h2></div>
   <ol class="rs-trail rv">${(p.trail||[]).map(t=>`<li><div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div></li>`).join("")}</ol>
-  ${(p.adds||[]).length>1?`<div class="phd pair rv">${p.adds.map(x=>`<div class="box" style="aspect-ratio:4/3"><b>Placeholder</b><span>${esc(x)}</span></div>`).join("")}</div>`:(p.adds||[]).map(x=>`<div class="phd rv"><div class="box" style="aspect-ratio:16/9"><b>Placeholder</b><span>${esc(x)}</span></div></div>`).join("")}
   <blockquote class="pq rv"><p>${esc(p.q)}</p></blockquote></section>
  <section class="ch" id="ch-2"><div class="ch-h rv"><p class="lab">Method</p><h2>Where the evidence came from.</h2></div>
   <div class="col rv"><p>${esc(p.method)}</p></div>
-  <div class="todo rv"><b>Add here</b>What was hardest about researching this, and what would you do differently next time?</div></section>
+</section>
  <section class="ch" id="ch-3"><div class="ch-h rv"><p class="lab">Read the paper</p><h2>The full paper.</h2></div>
   <div class="read-wrap">${full?`<div class="rd" data-paper="${p.slug}"><article class="sheet-full"><div class="hd2"><p class="lab">Lauren Wheeler · ${esc(p.course||"")}</p><h2>${esc(p.title)}</h2></div>${text}</article><aside class="mg"><p class="lab">Your margin</p><p class="mg-hint">Select any passage to highlight it and leave a note. Your marks stay in this browser.</p><div class="mg-notes"></div></aside><button class="hl-btn" type="button" hidden>Highlight + note</button></div>`:`<div class="todo" style="max-width:820px"><b>Add here</b>The full text of this paper is ready to go in. It's waiting on your OK, because it includes a very personal part of the story.</div>`}</div>
   <p class="cta rv"><a class="btn" href="#/writing">All papers</a></p></section>`;
