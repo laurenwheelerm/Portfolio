@@ -832,6 +832,41 @@ h1,h2,h3,.pq p,.ft-h,.hero .sub,.cs-hero .q{text-wrap:balance}
 .qs b{font:400 clamp(18px,1.5vw,21px)/1.4 var(--serif);color:var(--ink)}
 .qs span{font:400 12px/1 var(--sans);letter-spacing:.04em;color:var(--mu);white-space:nowrap}
 @media (max-width:820px){.qs ul{grid-template-columns:1fr}}
+
+/* exhibition: selected work */
+.exh{background:#000}
+.exh-h{display:flex;justify-content:space-between;padding:120px var(--pad) 22px;border-bottom:1px solid var(--rule);margin:0 var(--pad);padding-left:0;padding-right:0}
+.exh-h .lab{margin:0;color:var(--mu)}
+.pn.ex{display:flex;grid-column:auto;min-height:88vh;margin:0;padding:0 var(--pad) 72px;align-items:flex-start;justify-content:flex-end;text-align:left;border-top:0}
+.pn.ex.full{min-height:100vh;justify-content:flex-end;padding-bottom:88px}
+.pn.ex+.pn.ex{margin-top:2px}
+.pn.ex .tx{max-width:620px;text-align:left}
+.pn.ex.full .tx{max-width:720px}
+.pn.ex .exm{display:flex;gap:18px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);margin:0 0 22px}
+.pn.ex .exm span+span::before{content:"";display:inline-block;width:18px;height:1px;background:rgba(255,255,255,.4);vertical-align:middle;margin:0 18px 0 0;position:relative;top:-1px}
+.pn.ex h3,.pn.ex.full h3,.pn.ex:not(.full) h3{font:400 clamp(40px,5vw,80px)/1.0 var(--sans)!important;letter-spacing:-.025em!important;text-transform:none!important;margin:0 0 20px!important;color:#fff}
+.pn.ex p.q,.pn.ex.full p.q,.pn.ex:not(.full) p.q{font:400 clamp(19px,1.5vw,22px)/1.5 var(--serif);color:rgba(255,255,255,.82);margin:0 0 34px;max-width:520px;text-wrap:balance}
+.pn.ex .exl{display:inline-flex;gap:12px;align-items:center;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.5);transition:border-color .3s,gap .3s}
+.pn.ex .exl i{font-style:normal}
+.pn.ex:hover .exl{border-color:#fff;gap:18px}
+.pn.ex .im::after{background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.78) 100%)}
+.pn.ex.full .im::after{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.3) 26%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.92) 100%)}
+.pn.ex .num{display:none}
+.exh-p{margin:0 var(--pad);padding:110px 0 40px}
+.exh-p>.lab{color:var(--mu);margin:0 0 18px}
+.exr{display:grid;grid-template-columns:60px minmax(200px,1fr) 2fr auto;gap:24px;align-items:baseline;padding:26px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.exr:last-child{border-bottom:1px solid var(--rule)}
+.exn{font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--mu)}
+.exr b{font:400 22px/1.2 var(--sans);letter-spacing:-.01em}
+.exq{font:400 17px/1.5 var(--serif);color:var(--ink2)}
+.exg{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);white-space:nowrap}
+a.exr .exg{color:var(--ink)}
+a.exr:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media(max-width:760px){.exr{grid-template-columns:40px 1fr}.exq,.exg{grid-column:2}.pn.ex{min-height:78vh;padding-bottom:48px}}
+/* plain nav, no blur */
+.hd::before{display:none!important}
+.hd.solid{background:#000!important;border-color:var(--rule)!important}
+.hd.solid.ink{background:#EEEAE2!important;border-color:#D6D0C4!important}
 </style>
 </head>
 <body>
@@ -877,7 +912,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const img=(k,alt)=>{const d=DIMS[k]||[4,3];return `<img src="${I(k)}" width="${d[0]}" height="${d[1]}" alt="${esc(alt||"")}" loading="lazy" decoding="async" class="zoom">`};
 
 const CASES=[
-{slug:"the-universe-looking-back",n:"01",part:"Part One",disc:"Data visualization",title:"The Universe Looking Back at Itself",theme:"ulb",
+{slug:"the-universe-looking-back",n:"01",part:"Part One",disc:"Data visualization",title:"The Universe Looking Back at Itself",hook:"Every fiber and structure of my own iris, encoded with data to tell four stories.",theme:"ulb",
  brief:{h:"What was asked.",ask:"Explain a story, a concept, recent news or a historical event using data in a long portrait poster. Tell it with charts, and/or with a visual metaphor: an object or form that belongs to the story, shaped by the data.",
   rows:[["Course","IXD 404, Data Visualization and Digital Storytelling, University of Kansas"],["Timeline","Nov 5 to Dec 3, 2026: four weeks, with three rounds of table-group feedback"],["Asked to make","A long portrait poster, about 18 × 48 inches, plus a design process document and a record of feedback given"],["Constraints","A small, focused topic told with reliable data, through charts or a visual metaphor shaped by the data"],["What I made","A 35 × 48 inch print, a placard, and a website"]],
   first:"That much creative freedom was exciting and a little scary. I decided to start from a question I have wondered about for most of my life, rather than repeat the kind of visualization I had made before."},
@@ -956,7 +991,7 @@ const CASES=[
   ["pq","It is extraordinary that any of us is here, and every link in the chain held for us to be standing here, looking back."],
   ["cta"]]]
  ]},
-{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hero:"flint-herd-c",panel:"flint-herd-c",theme:"flint",heroPos:"12% 50%",cred:"From the FLINT launch",
+{slug:"flint",n:"02",part:"Part Two",disc:"Product design",title:"FLINT",hook:"An ear tag holds a number. I designed what it could hold instead.",hero:"flint-herd-c",panel:"flint-herd-c",theme:"flint",heroPos:"12% 50%",cred:"From the FLINT launch",
  blurb:"An ear tag holds a number. I designed what it could hold instead: a tool, a record and an app that keep an animal's story from the day it's born to the day it sells, launched like a real product.",
  brief:{h:"What was asked.",ask:"Conceptualize, design and launch a smart product anchored in emerging tech, as a complete ecosystem: the physical object, its companion app, and a marketing engine across web, social and email. Learn to use AI in the workflow, and navigate what's hard about it, both in process and morally.",
   rows:[["Course","IXD 402, Interaction Design 2, University of Kansas"],["Timeline","Oct 22 to Dec 8, 2026: seven weeks"],["Asked to make","A brand foundation, 3 to 5 AI product renderings, companion app screens, a scroll-driven launch page, an Instagram story kit, a welcome email, a 7-minute keynote and a case study"],["Constraints","Use AI tools for the product renderings, and say early in the case study how AI was used"],["What I made","FLINT Apply (the tool), FLINT Series (the record that stays with the animal), the FLINT App, a launch site, a social kit, a welcome email and a 30-second film"]]},
@@ -1041,13 +1076,13 @@ const CASES=[
   ["p","Could I have done things differently? A thousand percent. But I really tried with the time I had. The most important lesson from FLINT: the value of a product often lies not in the object itself, but in the stories, systems and relationships it makes possible."],
   ["fig","fl-x-orange","FLINT Apply, finished.","wide"]]]
  ]},
-{slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"um-road",
+{slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",hook:"How a few grains of powder reached every town in America.",theme:"um",hero:"um-road",
  blurb:"Fentanyl reaches small towns the same way everything else does: down the interstate. With two teammates, I followed it from where it's made to the off-ramp, and to who it takes, in a five-chapter story built from CDC, DEA, and HIDTA data.",
  brief:{h:"What was asked.",ask:"In a team, turn a public dataset into a data-driven story in the spirit of The New York Times, The Pudding or Reuters Graphics. Find something surprising, important or human, then guide readers through a narrative with a clear point of view: a hook, context, evidence, a turning point, and a takeaway.",
   rows:[["Course","IXD 404, Data Visualization and Digital Storytelling, University of Kansas"],["Team","With Rebecca Rice and Kaden Gillam"],["Timeline","Oct 6 to Nov 3, 2026: four weeks, from dataset search to final presentation"],["Asked to make","A data story viewable through a link, with at least five data views, an annotated chart and a moment of interaction or motion, plus a methodology note and a case study"],["Constraints","Real, public, credibly sourced data, approved at the pitch"]],
   first:"?How your team landed on fentanyl, and why it mattered to you."},
  tl:[["Teams formed","Oct 6"],["Dataset chosen","Oct 8"],["Pitch","Oct 13"],["Story arc and peer critique","Oct 15"],["Working draft","Oct 22"],["Content freeze","Oct 27"],["Run-through","Oct 29"],["Final presentation","Nov 3"]],
- q:"What happens when fentanyl leaves the interstate and reaches a small town?",
+ q:"How a few grains of powder reached every town in America.",
  panel:"um-road",
  meta:[["Form","Scrollytelling website, five chapters"],["Year","2026"],["Team","With Rebecca Rice and Kaden Gillam"],["Sources","CDC, DEA, HIDTA, U.S. Customs and Border Protection, SAMHSA"]],
  link:["See the live story","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr"],
@@ -1227,9 +1262,11 @@ const PAPERS=[
 /* ---------- views ---------- */
 function panel(c,cls){
  const bg=c.panel||c.hero;
- const style=c.panel==="um-road"?`background-image:url(${I("um-road")});background-size:cover;background-position:50% 70%`:bg?`background-image:url(${I(bg)})${bg==="flint-herd-c"?";background-position:12% 50%":""}`:"";
- return `<a class="pn ${cls}${bg?"":" typ"} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
- <span class="tx"><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Happy to walk you through it</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
+ const pos={"flint-herd-c":"12% 50%","um-road":"50% 70%"}[bg];
+ const style=bg?`background-image:url(${I(bg)})${pos?`;background-position:${pos}`:""}`:"";
+ const yr=(c.meta.find(m=>m[0]==="Year")||[])[1]||"";
+ return `<a class="pn ex ${cls}${bg?"":" typ"} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:""}
+ <span class="tx"><span class="exm"><span>${c.n}</span><span>${esc(c.disc.split(",")[0])}</span>${yr?`<span>${yr}</span>`:""}</span><h3>${esc(c.title)}</h3><p class="q">${esc(c.hook||c.blurb||c.q)}</p><span class="exl">View case study <i>→</i></span></span></a>`;
 }
 function vHome(){
  const c=CASES;
@@ -1239,10 +1276,9 @@ function vHome(){
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
   <a class="obs-tag" href="#/observations"><span class="lab">${HERO[0].date?esc("Observation \u00b7 "+obsDate(HERO[0])):""}</span><span class="op">${esc(HERO[0].place)}</span><span class="ol">${esc(HERO[0].line)}</span></a></section>
- <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
- <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
- <div class="coll-h rv"><h2>In Progress</h2></div>
- <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><b>${esc(x.title)}</b><p>${esc(x.q)}</p><span class="lab ${x.locked?"":"go"}">${x.locked?"Happy to walk you through it":"View work in progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div>
+ <div id="collection" class="exh"><div class="exh-h rv"><p class="lab">Selected work</p><p class="lab">Three projects</p></div>
+ ${panel(c[0],"full")}${panel(c[1],"")}${panel(c[2],"")}
+ <div class="exh-p rv"><p class="lab">Also in progress</p>${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="exr"${x.locked?"":` href="#/work/${x.slug}"`}><span class="exn">${x.n}</span><b>${esc(x.title)}</b><span class="exq">${esc(x.q)}</span><span class="exg">${x.locked?"Shared in conversation":"View progress →"}</span></${x.locked?"div":"a"}>`).join("")}</div></div>
  ${writingList(true)}
  <section class="ab"><figure class="ab-ptw rv"><img src="${I("portrait")}" alt="Lauren Wheeler" style="width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;filter:grayscale(1) contrast(1.04)"></figure>
   <div class="tx rv"><p class="lab">About</p><p class="big">I design for the moments when people need to understand something, whether it's a system, a place, or a piece of their own story.</p>
