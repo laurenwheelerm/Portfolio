@@ -418,7 +418,7 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-flint .sc-fig{background:#EDE8DF}.t-flint .sc-s .card{background:rgba(255,255,255,.94);border-color:#DDD}.t-flint .sc-s .card p:not(.lab){color:#222}
 .t-flint figcaption{color:#777}
 .t-flint .case-body,.t-um .case-body{--ink:#1E2225;--ink2:#3A3F44;--mu:#7A7F84}
-.t-flint .fd-r,.t-um .fd-r,.t-flint .stp li,.t-um .stp li{border-color:#CFC8BB}
+.t-um .trio figcaption{border-color:#CFC8BB}.t-um .trio img{object-fit:contain;background:#16181A}.t-flint .fd-r,.t-um .fd-r,.t-flint .stp li,.t-um .stp li{border-color:#CFC8BB}
 .t-flint .sp-f .box,.t-um .sp-f .box{background:#E6E1D6;border-color:#C9C1B2;color:#7A766D}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);max-width:var(--wide,1300px);margin:56px auto;padding:0 var(--pad);align-items:start}
 .trio figure{margin:0}.trio img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
@@ -1053,6 +1053,7 @@ const CASES=[
  link:["See the live story","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr"],
  ch:[
  ["At a glance","One road, five chapters.",[
+  ["note","This is a story about overdose deaths. It was made with care, for the people behind the numbers."],
   ["fd",[["?What most people picture when they hear “fentanyl.”","?What the data actually showed."]],["Most people picture","The data shows"]],
   ["glance",[["Audience","?Who you wrote it for."],["Central question","What happens when fentanyl leaves the interstate and reaches a small town?"],["Key message","?The one thing you want readers to leave with."],["Impact","?A reaction from the presentation, a reader, or your instructor."]]],
   ["split","Why a road","Fentanyl reaches small towns the same way everything else does: down the interstate. The road gave the story a shape readers already know: a starting point far away, a long drive, and an exit that looks a lot like home.","umtown",""]]],
@@ -1062,34 +1063,38 @@ const CASES=[
   ["split","The surprise, in one sentence","?The one-sentence surprise from your pitch, and what your instructor said about it.","","flip"],
   ["split","Why scrollytelling","?Why this format served the story better than a slideshow, an explainer or a video essay.","",""]]],
  ["Research","Government reports before anything was drawn.",[
-  ["p","HIDTA assessments for Kansas and the Midwest, DEA intelligence reports, and CDC data went onto one board so we could see what the numbers actually said. Interstate maps, Kansas HIDTA counties, and DEA flow maps sat next to notebook wireframes for hovering over highways and a split-screen timeline."],
-  ["pair",[["umhidta","The research board: HIDTA, DEA, and Kansas reports."],["umnotes","Notebook wireframes beside the maps."]]],
+  ["p","HIDTA assessments for Kansas and the Midwest, DEA intelligence reports and CDC data went onto one board, so we could see what the numbers actually said before deciding how to show them."],
+  ["pair",[["umhidta","The research board: HIDTA, DEA and Kansas reports."],["umnotes","Notebook wireframes beside the maps."]]],
   ["legend",[["CDC","Overdose deaths, by state and over time."],["DEA","How fentanyl is made, moved and sold."],["HIDTA","Threat assessments for Kansas and the Midwest."],["U.S. Customs and Border Protection","What is seized at the border."],["SAMHSA","Treatment, recovery, and where to find help."]]],
   ["steps",[["01","Found","?Where the datasets came from."],["02","Cleaned","?What you had to fix or combine."],["03","Checked","?How you made sure the numbers were right."],["04","Planned","?The five data views you planned on Oct 15."]]],
   ["todo","Which number stopped you? What did the data tell you that surprised you?"]]],
- ["Design","Every view has a job.",[
+ ["Design","Every chapter has one job.",[
   ["pq","This is a story about fentanyl. But really, it's about people."],
   ["p","Behind every number is a person, a family, a hometown. So the story had to keep the person in frame from the first chapter to the last. We mapped it to the arc the brief asked for, and gave every chapter one idea."],
   ["legend",[["Hook","A dark highway, and a simple question: what is fentanyl?"],["Context","Where it starts, and how it crosses the border."],["Evidence","The interstates, and the off-ramp into a small town."],["Turning point","What a few grains do to the body, and each dot as a life."],["Takeaway","Your own state's numbers, how to help, and the Quiet Wall."]]],
-  ["ph2",["Notebook wireframes, early.","The first Figma frames."]],
   ["fig","umboard","The Figma board: every chapter, tried more than once.","col"],
+  ["pair",[["umframes","Early frames, chapter by chapter."],["umframes2","Later frames, as the pacing settled."]],"narrow"],
   ["fd",[["?Oct 15, peer critique on the story arc.","?What you changed."],["?Oct 22, draft critique.","?Your prioritized revision list, and what made the cut."],["?Oct 27, desk critiques before the content freeze.","?What you polished, and what you let go."]],["What we heard","What we changed"]]]],
- ["The work","Five chapters. Quiet, then personal.",[
-  ["p","It opens on a dark highway and asks what fentanyl is, then follows it across the border and up the interstates into small towns. It shows what a few grains do to the body, what to do if someone won't wake up, and who it takes."],
+ ["The work","Quiet, then personal.",[
+  ["p","It opens on a dark highway and asks what fentanyl is. Then it follows it across the border and up the interstates, until it takes an off-ramp into a small town."],
   ["sc",[["umchina","","It starts far away.","Where it starts"],["umborder","","Then it crosses the border.","The border"],["umroads","","It moves up the same interstates everyone drives.","The interstates",1],["umtown","","And then it takes an off-ramp.","The off-ramp"]]],
-  ["fig","umbreath","Breathing, and what fentanyl turns off.","wide"],
-  ["pair",[["umminutes","What to do if someone won't wake up."],["umstats","Who it takes."]]],
-  ["fig","umdots","Each dot is a life.","wide"],
-  ["p","Near the end, readers find the numbers for their own state, learn how to help, and can leave a note on the Quiet Wall, in memory or in recovery."],
-  ["pair",[["umyours","Here's yours: the reader's own state."],["umwall","The Quiet Wall."]]],
+  ["split","What a few grains do","A line rises and falls like a breath. Breathing is something your body does without asking you. Fentanyl turns that switch off, and the line goes flat. This was the moment of motion the brief asked for, and the quietest chapter in the story.","umbreath","flip"],
+  ["split","Each dot is a life","The annotated chart. Each dot is 1,000 people who died of a drug overdose. The annotation holds the hard part and the hopeful part at once: in 2025, about 38,000 fewer families lost someone than at the peak in 2022, as more everyday people carry naloxone and know the warning signs.","umdots",""],
+  ["fig","umstats","Who it takes: they weren't statistics.","col"],
+  ["split","Here's yours","Near the end, readers choose their own state and see its numbers. The story stops being about somewhere else.","umyours","flip"],
   ["live","The Unmarked Mile, live","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr","Scroll the full five-chapter story without leaving this page."],
   ["ph","The methodology note: sources, how the data was cleaned, and its limits.","","16/7"]]],
- ["Reflection","Told with care.",[
+ ["Care","Telling it with care.",[
+  ["p","A story like this can be read by someone who just lost a person. Every choice had to hold that in mind."],
+  ["trio",[["umminutes","Honest numbers","“You've been reading for two minutes.” It's an average, not a live count, and it says so, with the source and that the data is provisional."],["umwall","A private Quiet Wall","Readers can leave a note in memory or in recovery, with a first name or initials only, and a reminder to leave out anything they'd want kept private."],["umsurvived","Room for everyone","Whether you survived, lost someone, held someone's hand, or are still fighting your way back, the ending makes space for you."]]],
+  ["todo","Any other choices your team made out of respect: words you chose or avoided, images you left out, what you checked with each other."]]],
+ ["Reflection","Behind every number.",[
   ["p","On a team of three, this is what I owned."],
   ["glance",[["Research","?What you researched."],["Design","?What you designed."],["Build","?What you built."],["Writing","?What you wrote."]]],
   ["ph","The final presentation on Nov 3.","","16/9"],
   ["todo","What you learned, and what you'd do differently next time."],
   ["pq","This one is close to my heart. Behind every number is a person, a family, a hometown. I wanted the story told with that kind of care."],
+  ["note","If you or someone you love is struggling with substance use, the SAMHSA National Helpline is free, confidential and open every day, all day: 1-800-662-4357. In a crisis, call or text 988."],
   ["cta"]]]
  ]},
 {slug:"healthcare",n:"04",part:"Part Four",disc:"Service design",title:"Healthcare Service Design",locked:true,
