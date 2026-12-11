@@ -873,6 +873,7 @@ a.exr:hover b{text-decoration:underline;text-underline-offset:6px;text-decoratio
 .exh-2 .pn.ex h3{font-size:clamp(36px,3.8vw,60px)!important}
 .exh-2 .pn.ex p.q{max-width:440px}
 @media(max-width:860px){.exh-2{grid-template-columns:1fr}}
+.exh-h{border-bottom:0!important}
 </style>
 </head>
 <body>
@@ -1282,7 +1283,7 @@ function vHome(){
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
   <a class="obs-tag" href="#/observations"><span class="lab">${HERO[0].date?esc("Observation \u00b7 "+obsDate(HERO[0])):""}</span><span class="op">${esc(HERO[0].place)}</span><span class="ol">${esc(HERO[0].line)}</span></a></section>
- <div id="collection" class="exh"><div class="exh-h rv"><p class="lab">Selected work</p><p class="lab">Three projects</p></div>
+ <div id="collection" class="exh"><div class="exh-h rv"><p class="lab">Selected work</p></div>
  ${panel(c[0],"full")}<div class="exh-2">${panel(c[1],"")}${panel(c[2],"")}</div></div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
  <div class="prog">${[c[3],c[4]].map(x=>`<${x.locked?"div":"a"} class="pg rv"${x.locked?"":` href="#/work/${x.slug}"`}><b>${esc(x.title)}</b><p>${esc(x.q)}</p>${x.locked?"":`<span class="lab go">View work in progress →</span>`}</${x.locked?"div":"a"}>`).join("")}</div>
