@@ -507,10 +507,10 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .hero .lab.nm{color:#E6E6E6;margin-bottom:6px}
 /* The Unmarked Mile: its own paper-and-slate-blue room */
 .t-um{--um-bg:#EFEBE3;--um-ink:#1F2328;--um-mu:#6B6A66;--um-acc:#3E6E8E;--um-rule:#D8D2C6}
-.t-um .cs-hero{background:var(--um-bg)}
-.t-um .cs-hero .bg{filter:none}
-.t-um .cs-hero .bg::after{background:linear-gradient(90deg,rgba(239,235,227,.97) 0%,rgba(239,235,227,.82) 45%,rgba(239,235,227,.15) 100%)}
-.t-um .cs-hero h1{color:var(--um-ink)}.t-um .cs-hero .q{color:#3A3D42}.t-um .cs-hero .cred{color:var(--um-mu)}
+.t-um .cs-hero{background:#000}
+.t-um .cs-hero .bg{filter:none;background-position:50% 70%}
+.t-um .cs-hero .bg::after{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.1) 100%)}
+.t-um .cs-hero h1{color:#F4F1EA}.t-um .cs-hero .q{color:rgba(244,241,234,.86)}.t-um .cs-hero .cred{color:rgba(244,241,234,.6)}
 .t-um .case-body,.t-um .wl-wrap,.t-um .chn{background:var(--um-bg)}
 .t-um .wl-wrap{max-width:none}.t-um .wl{background:#FFFFFF;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 .t-um .chn .bar{background:var(--um-acc)}
@@ -1041,10 +1041,10 @@ const CASES=[
   ["p","Could I have done things differently? A thousand percent. But I really tried with the time I had. The most important lesson from FLINT: the value of a product often lies not in the object itself, but in the stories, systems and relationships it makes possible."],
   ["fig","fl-x-orange","FLINT Apply, finished.","wide"]]]
  ]},
-{slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"umroads",
+{slug:"the-unmarked-mile",n:"03",part:"Part Three",disc:"Data visualization, scrollytelling",title:"The Unmarked Mile",theme:"um",hero:"um-road",
  blurb:"Fentanyl reaches small towns the same way everything else does: down the interstate. With two teammates, I followed it from where it's made to the off-ramp, and to who it takes, in a five-chapter story built from CDC, DEA, and HIDTA data.",
  brief:{h:"What was asked.",ask:"In a team, turn a public dataset into a data-driven story in the spirit of The New York Times, The Pudding or Reuters Graphics. Find something surprising, important or human, then guide readers through a narrative with a clear point of view: a hook, context, evidence, a turning point, and a takeaway.",
-  rows:[["Course","IXD 404, Data Visualization and Digital Storytelling, University of Kansas"],["Team","With Rebecca Rice and Kaden Gillam"],["Timeline","Oct 6 to Nov 3, 2026: four weeks, from dataset search to final presentation"],["Asked to make","A data story viewable through a link, with at least five data views, an annotated chart and a moment of interaction or motion, plus a methodology note and a case study"],["Constraints","Real, public, credibly sourced data, approved at the pitch"],["My role","?What you owned: research, design, build, writing"]],
+  rows:[["Course","IXD 404, Data Visualization and Digital Storytelling, University of Kansas"],["Team","With Rebecca Rice and Kaden Gillam"],["Timeline","Oct 6 to Nov 3, 2026: four weeks, from dataset search to final presentation"],["Asked to make","A data story viewable through a link, with at least five data views, an annotated chart and a moment of interaction or motion, plus a methodology note and a case study"],["Constraints","Real, public, credibly sourced data, approved at the pitch"]],
   first:"?How your team landed on fentanyl, and why it mattered to you."},
  tl:[["Teams formed","Oct 6"],["Dataset chosen","Oct 8"],["Pitch","Oct 13"],["Story arc and peer critique","Oct 15"],["Working draft","Oct 22"],["Content freeze","Oct 27"],["Run-through","Oct 29"],["Final presentation","Nov 3"]],
  q:"What happens when fentanyl leaves the interstate and reaches a small town?",
@@ -1089,8 +1089,6 @@ const CASES=[
   ["trio",[["umminutes","Honest numbers","“You've been reading for two minutes.” It's an average, not a live count, and it says so, with the source and that the data is provisional."],["umwall","A private Quiet Wall","Readers can leave a note in memory or in recovery, with a first name or initials only, and a reminder to leave out anything they'd want kept private."],["umsurvived","Room for everyone","Whether you survived, lost someone, held someone's hand, or are still fighting your way back, the ending makes space for you."]]],
   ["todo","Any other choices your team made out of respect: words you chose or avoided, images you left out, what you checked with each other."]]],
  ["Reflection","Behind every number.",[
-  ["p","On a team of three, this is what I owned."],
-  ["glance",[["Research","?What you researched."],["Design","?What you designed."],["Build","?What you built."],["Writing","?What you wrote."]]],
   ["ph","The final presentation on Nov 3.","","16/9"],
   ["todo","What you learned, and what you'd do differently next time."],
   ["pq","This one is close to my heart. Behind every number is a person, a family, a hometown. I wanted the story told with that kind of care."],
