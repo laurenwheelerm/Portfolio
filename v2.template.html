@@ -1048,7 +1048,7 @@ const CASES=[
   first:"?How your team landed on fentanyl, and why it mattered to you."},
  tl:[["Teams formed","Oct 6"],["Dataset chosen","Oct 8"],["Pitch","Oct 13"],["Story arc and peer critique","Oct 15"],["Working draft","Oct 22"],["Content freeze","Oct 27"],["Run-through","Oct 29"],["Final presentation","Nov 3"]],
  q:"What happens when fentanyl leaves the interstate and reaches a small town?",
- panel:"umroads",
+ panel:"um-road",
  meta:[["Form","Scrollytelling website, five chapters"],["Year","2026"],["Team","With Rebecca Rice and Kaden Gillam"],["Sources","CDC, DEA, HIDTA, U.S. Customs and Border Protection, SAMHSA"]],
  link:["See the live story","https://claude.ai/artifact/M5X3ZaACmgrC36DntouGDr"],
  ch:[
@@ -1227,7 +1227,7 @@ const PAPERS=[
 /* ---------- views ---------- */
 function panel(c,cls){
  const bg=c.panel||c.hero;
- const style=c.panel==="umroads"?`background-image:url(${I("umroads")});background-size:cover;background-position:58% 40%;filter:grayscale(1) invert(1) contrast(1.25) brightness(.9)`:bg?`background-image:url(${I(bg)})${bg==="flint-herd-c"?";background-position:12% 50%":""}`:"";
+ const style=c.panel==="um-road"?`background-image:url(${I("um-road")});background-size:cover;background-position:50% 70%`:bg?`background-image:url(${I(bg)})${bg==="flint-herd-c"?";background-position:12% 50%":""}`:"";
  return `<a class="pn ${cls}${bg?"":" typ"} rv" href="#/work/${c.slug}">${bg?`<span class="im" style="${style}"></span>`:`<span class="num">${c.n}</span>`}
  <span class="tx"><h3>${cls==="full"?esc(c.title).replace(" Back at Itself","<br>Back at Itself"):esc(c.title)}</h3><p class="q">${esc(c.blurb||c.q)}</p>${c.locked?`<span class="lock">Happy to walk you through it</span>`:`<span class="btn">${/progress/i.test(c.meta.map(m=>m[1]).join())?"View work in progress":"View case study"}</span>`}</span></a>`;
 }
@@ -1314,7 +1314,7 @@ function vCase(slug){
  const nav=n>1?`<nav class="chn" aria-label="Chapters"><div class="l">${names.map((h,k)=>`<a href="#ch-${k}" data-ch="${k}"><span>0${k+1}</span>${h}</a>`).join("")}</div><div class="bar" id="bar"></div></nav>`:"";
  const body=(c.brief?briefSec(c,n):"")+c.ch.map((h,k0)=>{const k=k0+off;return `<section class="ch" id="ch-${k}"><div class="ch-h rv">${mark(c,k,n)}<p class="lab">${h[0]}</p><h2>${esc(h[1])}</h2></div>${h[2].map(b=>block(b,c)).join("")}</section>`}).join("");
  const nb=nx.hero||nx.panel;
- const next=`<a class="next" href="#/work/${nx.slug}">${nb?`<span class="im" style="background-image:url(${I(nb)})${nb==="umroads"?";filter:grayscale(1) invert(1) contrast(1.25)":""}"></span>`:""}<span class="in"><span class="lab">Next</span><b>${esc(nx.title)}</b><span class="btn">Continue</span></span></a>`;
+ const next=`<a class="next" href="#/work/${nx.slug}">${nb?`<span class="im" style="background-image:url(${I(nb)})"></span>`:""}<span class="in"><span class="lab">Next</span><b>${esc(nx.title)}</b><span class="btn">Continue</span></span></a>`;
  return `<div class="case t-${c.theme||"x"}">`+hero+meta+nav+`<div class="case-body">`+body.replace('<div class="col rv"><p>','<div class="col rv"><p class="dc">')+`</div>`+next+`</div>`;
 }
 function vPaper(slug){
