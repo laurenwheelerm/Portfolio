@@ -1149,7 +1149,7 @@ function obsList(){const dated=OBS.filter(o=>o.date).sort((a,b)=>b.date.localeCo
 /* The daily practice, newest first: one day, one sentence, up to three photos. */
 const DAILY=[
  {date:"2026-12-09",place:"Watson Library, University of Kansas",line:"My spot at Watson, the escape I keep coming back to.",
-  photos:[["obs-1209-aisle","Down the stacks, to the window."],["obs-1209-desk","My setup."],["obs-1209-tooter","The campus power plant, home of Big Tooter."]],
+  photos:[["obs-1209-aisle","Down the stacks, to the window."],["obs-1209-desk","My view."],["obs-1209-tooter","The campus power plant, home of Big Tooter."]],
   context:"Big Tooter is the steam whistle on top of the campus power plant, powered by high-pressure steam. It sounds to mark class schedules, and early on it was the 7:45 a.m. wake-up call and the nightly curfew signal. When the original cracked under pressure in 2003, a custom 250-pound bronze and steel replacement, modeled after a 1920s steamboat whistle, kept the tradition going."}
 ];
 const HERO=[...DAILY.slice(0,1).map(o=>({img:o.photos.find(p=>p[0].endsWith("desk"))?.[0]||o.photos[0][0],place:o.place,line:o.line,date:o.date}))];
