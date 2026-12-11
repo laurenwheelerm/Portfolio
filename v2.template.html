@@ -605,6 +605,9 @@ a.pg:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration
 .t-um .wl{border-color:#CFC7B8}.t-um .wl dt{color:#8A857B}.t-um .wl dd{color:var(--um-ink)}
 .chn{height:0!important}.chn .bar{position:absolute;top:0;left:0}
 
+.hero .bg{opacity:0;transition:opacity 1.8s ease}.hero .bg.on{opacity:1}
+.hero .obs-tag{transition:opacity .6s}.hero .obs-tag.swap{opacity:0}
+.obs-soon{min-height:70vh}.obs-soon .wr-h p.soon{margin-top:40px;color:var(--mu);font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .obs-tag{position:absolute;left:var(--pad);bottom:26px;z-index:2;display:flex;flex-direction:column;gap:6px;max-width:min(440px,70vw);text-align:left;text-decoration:none;color:#D9D9D9}
 .obs-tag .lab{color:#BDBDBD;font-size:10px}
 .obs-tag .ol{font:400 15px/1.45 var(--serif);color:#E6E6E6}
@@ -1127,7 +1130,10 @@ function obsItem(o,mode){const meta=[o.place,o.context].filter(Boolean);
 function obsList(){const dated=OBS.filter(o=>o.date).sort((a,b)=>b.date.localeCompare(a.date)),und=OBS.filter(o=>!o.date);const groups={};dated.forEach(o=>{(groups[o.date.slice(0,7)]=groups[o.date.slice(0,7)]||[]).push(o)});
  let h=Object.keys(groups).sort().reverse().map(ym=>{const [y,m]=ym.split("-").map(Number),w=obsWorking(ym);return `<section class="og"><div class="og-h"><h3>${MONTHS[m-1]} ${y}</h3>${w.length?`<p class="ow">Around this time I was working on ${w.map(x=>`<a href="${x.href}">${esc(x.what)}</a>`).join(" and ")}</p>`:""}</div><ol>${groups[ym].map(o=>obsItem(o,"list")).join("")}</ol></section>`}).join("");
  if(und.length)h+=`<section class="og"><div class="og-h"><h3>Undated</h3><p class="ow">From before the daily practice began.</p></div><ol>${und.map(o=>obsItem(o,"list")).join("")}</ol></section>`;return h}
-function vObs(){let mode="gallery";try{mode=localStorage.getItem("lw-obs")||"gallery"}catch(e){}
+const HERO=["wyfog","wybarn","mehero","wycanoe","wyhouse"].map(k=>OBS.find(o=>o.img===k)).filter(Boolean);
+setInterval(()=>{const bs=document.querySelectorAll(".hero .bg");if(bs.length<2||document.hidden)return;let c=[...bs].findIndex(b=>b.classList.contains("on"));bs[c].classList.remove("on");c=(c+1)%bs.length;bs[c].classList.add("on");const t=document.querySelector(".hero .obs-tag");if(t){t.classList.add("swap");setTimeout(()=>{t.querySelector(".op").textContent=HERO[c].place;t.querySelector(".ol").textContent=HERO[c].line;t.classList.remove("swap")},600)}},7000);
+function vObs(){return `<section class="obs-pg obs-soon"><div class="wr-h rv"><h2>Observations</h2><p>Small things that caught my attention, one day at a time. Over time, a visual record of how I think.</p><p class="lab soon">Coming soon</p></div></section>`}
+function vObsFull(){let mode="gallery";try{mode=localStorage.getItem("lw-obs")||"gallery"}catch(e){}
  return `<section class="obs-pg" data-mode="${mode}"><div class="wr-h rv"><h2>Observations</h2><p>Small things that caught my attention, one day at a time. Over time, a visual record of how I think.</p></div><div class="obs-tg" role="group" aria-label="View"><button type="button" data-v="gallery" aria-pressed="${mode==="gallery"}">Gallery</button><button type="button" data-v="list" aria-pressed="${mode==="list"}">By date</button></div><div class="obs-grid">${OBS.map(o=>obsItem(o,"gallery")).join("")}</div><div class="obs-list">${obsList()}</div></section>`}
 const PAPERS=[
 {slug:"art-in-tragedy",title:"Art in Tragedy",type:"Research paper",yr:"2025",course:"ENGL 102, University of Kansas · September 2025",
@@ -1169,12 +1175,12 @@ function panel(c,cls){
 }
 function vHome(){
  const c=CASES;
- return `<section class="hero"><span class="bg" style="background-image:url(${I(OBS[0].img)})"></span>
+ return `<section class="hero">${HERO.map((o,i)=>`<span class="bg${i?"":" on"}" data-i="${i}" style="background-image:url(${I(o.img)})"></span>`).join("")}
   <div class="in"><p class="lab nm">Lauren Wheeler</p>
   <h1>The work of understanding.</h1>
   <p class="sub">Through research, observation, and interaction design, I create experiences that uncover the human stories, systems, and connections shaping everyday life.</p>
   <a class="btn" href="#collection" data-scroll="collection">See the work</a></div>
-  <a class="obs-tag" href="#/observations"><span class="lab">${esc(obsLabel(OBS[0],0))}</span>${OBS[0].place?`<span class="op">${esc(OBS[0].place)}</span>`:""}<span class="ol">${esc(OBS[0].line)}</span><span class="oa">All observations \u2192</span></a></section>
+  <div class="obs-tag" aria-live="off"><span class="op">${esc(HERO[0].place)}</span><span class="ol">${esc(HERO[0].line)}</span></div></section>
  <div id="collection" class="panels" style="padding-top:6px">${panel(c[0],"full")}</div>
  <div class="panels" style="padding-top:12px">${panel(c[1],"")}${panel(c[2],"")}</div>
  <div class="coll-h rv"><h2>In Progress</h2></div>
